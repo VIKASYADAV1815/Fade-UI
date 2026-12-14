@@ -580,6 +580,54 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/blocks/billing-console-block/types.ts",
     ],
   },
+  {
+    slug: "inbox-workspace-block",
+    name: "Unified Inbox Workspace",
+    summary:
+      "Two-pane Linear & Superhuman inspired triage inbox featuring segmented Inbox-Zero progress, live search & gliding category filters, colored Git/Deploy/Billing context cards, Double-Bezel thread view with Bayer dither top wave, Fade Canvas pixel dispersion on Archive (E) with Undo, and quick-reply coalescence.",
+    pillar: "blocks",
+    domains: ["workflows", "agents"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/inbox-workspace-block",
+    mcpPrompt:
+      "Install Fade UI's Unified Inbox Workspace block with two-pane triage, segmented Inbox-Zero gauge, Double-Bezel conversation pane with Bayer dither aura, Fade pixel dispersion on archive with Undo, and keyboard shortcuts (E/S/R).",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/blocks/inbox-workspace-block/inbox-workspace-block.tsx",
+      "src/registry/blocks/inbox-workspace-block/inbox-list-pane.tsx",
+      "src/registry/blocks/inbox-workspace-block/thread-detail-pane.tsx",
+      "src/registry/blocks/inbox-workspace-block/constants.ts",
+      "src/registry/blocks/inbox-workspace-block/types.ts",
+    ],
+  },
+  {
+    slug: "calendar-schedule-block",
+    name: "Calendar Schedule Workspace",
+    summary:
+      "Full-bleed workspace calendar uniting a recessed mini-month rail, 1-click unscheduled task slotting, track visibility filters, and double-boxed 16-segment focus-balance gauge with floating Week/Day/Agenda views, live time needle, spring-morphing Split Event Inspector, Bayer 4x4 silky dither top aura, and Fade Canvas pixel dispersion on cancel with Undo.",
+    pillar: "blocks",
+    domains: ["workflows", "agents"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/calendar-schedule-block",
+    mcpPrompt:
+      "Install Fade UI's Calendar Schedule Workspace block with recessed mini-month rail, 1-click unscheduled task slotting, Week/Day/Agenda views, spring Split Event Inspector with live rescheduling, Bayer 4x4 top aura, and Fade pixel dispersion on cancel.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/blocks/calendar-schedule-block/calendar-schedule-block.tsx",
+      "src/registry/blocks/calendar-schedule-block/calendar-rail.tsx",
+      "src/registry/blocks/calendar-schedule-block/schedule-canvas.tsx",
+      "src/registry/blocks/calendar-schedule-block/event-inspector-pane.tsx",
+      "src/registry/blocks/calendar-schedule-block/quick-event-modal.tsx",
+      "src/registry/blocks/calendar-schedule-block/constants.ts",
+      "src/registry/blocks/calendar-schedule-block/types.ts",
+    ],
+  },
 ];
 
 export function filterRegistry(

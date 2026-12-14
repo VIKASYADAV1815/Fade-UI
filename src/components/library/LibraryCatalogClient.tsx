@@ -80,6 +80,8 @@ const SINGLE_TILE_HEIGHT: Record<string, string> = {
   "analytics-overview-block": "min-h-[290px]",
   "onboarding-flow-block": "min-h-[290px]",
   "billing-console-block": "min-h-[290px]",
+  "inbox-workspace-block": "min-h-[290px]",
+  "calendar-schedule-block": "min-h-[290px]",
 };
 
 function distributeIntoColumns<T>(items: T[], columnCount: number): T[][] {

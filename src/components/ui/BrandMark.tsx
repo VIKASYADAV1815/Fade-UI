@@ -14,9 +14,9 @@ const WORDMARK_TOKENS: { ch: string; isSecondary?: boolean }[] = [
 ];
 
 /**
- * Unboxed Sculpted Fade Mark — Two interlocking translucent optical lenses
- * with calibrated currentColor metallic fade gradients, inner top-left specular
- * catch-light, and subtle overlap glass refraction. Renders cleanly in Light & Dark.
+ * Unboxed Sculpted Fade Mark — Two interlocking translucent geometric planes
+ * rendered with calibrated currentColor metallic fade gradients + crisp rim strokes.
+ * Works cleanly across Light & Dark modes with zero outer box.
  */
 export function BrandMark({
   size = "md",
@@ -30,8 +30,8 @@ export function BrandMark({
     size === "sm"
       ? "size-[18px]"
       : size === "lg"
-        ? "size-[24px]"
-        : "size-[21px]";
+        ? "size-[23px]"
+        : "size-[20px]";
 
   return (
     <svg
@@ -44,33 +44,32 @@ export function BrandMark({
         {/* Rear translucent fading ghost plane */}
         <linearGradient
           id={`${uid}-rear`}
-          x1="8.5"
+          x1="9"
           y1="2"
           x2="22"
-          y2="16.5"
+          y2="16"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.52" />
-          <stop offset="52%" stopColor="currentColor" stopOpacity="0.2" />
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.48" />
+          <stop offset="55%" stopColor="currentColor" stopOpacity="0.16" />
           <stop offset="100%" stopColor="currentColor" stopOpacity="0.03" />
         </linearGradient>
 
         {/* Front sculpted metallic-fade primary lens */}
         <linearGradient
           id={`${uid}-front`}
-          x1="2.2"
+          x1="2"
           y1="7"
-          x2="16.5"
+          x2="17"
           y2="22"
           gradientUnits="userSpaceOnUse"
         >
           <stop offset="0%" stopColor="currentColor" stopOpacity="1" />
-          <stop offset="48%" stopColor="currentColor" stopOpacity="0.72" />
-          <stop offset="86%" stopColor="currentColor" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.12" />
+          <stop offset="58%" stopColor="currentColor" stopOpacity="0.62" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0.16" />
         </linearGradient>
 
-        {/* Crisp specular edge stroke fading smoothly around the contour */}
+        {/* Crisp specular edge stroke fading softly around the contour */}
         <linearGradient
           id={`${uid}-rim`}
           x1="2"
@@ -79,63 +78,42 @@ export function BrandMark({
           y2="22"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.92" />
-          <stop offset="55%" stopColor="currentColor" stopOpacity="0.32" />
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.85" />
+          <stop offset="65%" stopColor="currentColor" stopOpacity="0.22" />
           <stop offset="100%" stopColor="currentColor" stopOpacity="0.02" />
-        </linearGradient>
-
-        {/* Soft specular crown glaze along top-left bevel */}
-        <linearGradient
-          id={`${uid}-glaze`}
-          x1="3"
-          y1="8"
-          x2="12"
-          y2="14"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
       </defs>
 
-      {/* Rear Phased Ghost Plane (separates smoothly on hover lerp!) */}
+      {/* Rear Phased Ghost Facet (glides smoothly on hover lerp!) */}
       <g
         data-fade-plane="rear"
         className="transition-transform duration-300 ease-out group-hover/brand:translate-x-[1.2px] group-hover/brand:-translate-y-[0.8px]"
       >
         <path
-          d="M12.4 2.2H18.4C20.28 2.2 21.8 3.72 21.8 5.6V11.6C21.8 14.25 19.65 16.4 17.0 16.4H11.4C9.47 16.4 7.9 14.83 7.9 12.9V6.7C7.9 4.21 9.91 2.2 12.4 2.2Z"
+          d="M12.2 2.4H18.4C20.2 2.4 21.6 3.8 21.6 5.6V11.8C21.6 14.3 19.6 16.3 17.1 16.3H11.4C9.5 16.3 8.0 14.8 8.0 12.9V6.6C8.0 4.3 9.9 2.4 12.2 2.4Z"
           fill={`url(#${uid}-rear)`}
         />
         <path
-          d="M12.4 2.55H18.4C20.08 2.55 21.45 3.92 21.45 5.6V11.6C21.45 14.06 19.46 16.05 17.0 16.05H11.4C9.66 16.05 8.25 14.64 8.25 12.9V6.7C8.25 4.41 10.11 2.55 12.4 2.55Z"
+          d="M12.2 2.75H18.4C20.0 2.75 21.25 4.0 21.25 5.6V11.8C21.25 14.1 19.4 15.95 17.1 15.95H11.4C9.7 15.95 8.35 14.6 8.35 12.9V6.6C8.35 4.5 10.1 2.75 12.2 2.75Z"
           stroke={`url(#${uid}-rim)`}
-          strokeOpacity="0.6"
-          strokeWidth="0.72"
+          strokeOpacity="0.55"
+          strokeWidth="0.7"
         />
       </g>
 
       {/* Front Sculpted Optical Lens */}
       <g
         data-fade-plane="front"
-        className="transition-transform duration-300 ease-out group-hover/brand:-translate-x-[0.55px] group-hover/brand:translate-y-[0.45px]"
+        className="transition-transform duration-300 ease-out group-hover/brand:-translate-x-[0.5px] group-hover/brand:translate-y-[0.4px]"
       >
         <path
-          d="M6.8 7.4H12.8C14.68 7.4 16.2 8.92 16.2 10.8V16.8C16.2 19.56 13.96 21.8 11.2 21.8H5.6C3.72 21.8 2.2 20.28 2.2 18.4V12.0C2.2 9.46 4.26 7.4 6.8 7.4Z"
+          d="M6.8 7.5H12.9C14.7 7.5 16.2 9.0 16.2 10.8V17.0C16.2 19.5 14.2 21.6 11.7 21.6H5.6C3.8 21.6 2.4 20.2 2.4 18.4V11.9C2.4 9.5 4.4 7.5 6.8 7.5Z"
           fill={`url(#${uid}-front)`}
         />
         <path
-          d="M6.8 7.75H12.8C14.48 7.75 15.85 9.12 15.85 10.8V16.8C15.85 19.37 13.77 21.45 11.2 21.45H5.6C3.92 21.45 2.55 20.08 2.55 18.4V12.0C2.55 9.65 4.45 7.75 6.8 7.75Z"
+          d="M6.8 7.85H12.9C14.5 7.85 15.85 9.2 15.85 10.8V17.0C15.85 19.3 14.0 21.25 11.7 21.25H5.6C4.0 21.25 2.75 20.0 2.75 18.4V11.9C2.75 9.7 4.6 7.85 6.8 7.85Z"
           stroke={`url(#${uid}-rim)`}
-          strokeWidth="0.78"
-        />
-        {/* Crisp top-left optical specular catch-light */}
-        <path
-          d="M3.55 11.9C3.55 10.1 5.0 8.65 6.8 8.65H11.5"
-          stroke={`url(#${uid}-glaze)`}
-          strokeOpacity="0.55"
-          strokeWidth="0.85"
-          strokeLinecap="round"
+          strokeWidth="0.75"
         />
       </g>
     </svg>
@@ -150,10 +128,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Unboxed Fade UI Brand Logo with confident semibold typography & silky 120fps fading lerp:
- * - Two interlocking sculpted translucent optical lenses (`BrandMark`) separating smoothly on hover
- * - Bolder `Fade` (semibold 600, -0.036em) paired with refined `UI` (medium 500)
- * - Smooth damped inertia opacity-fade wave tracking pointer lerp across the wordmark
+ * Unboxed Fade UI Brand Logo with confident semibold typography & silky 120fps fading lerp.
  */
 export function BrandLogo({
   size = "md",
@@ -199,11 +174,10 @@ export function BrandLogo({
         s.targetWave += 0.025;
         if (s.targetWave > 1.32) {
           s.autoSweeping = false;
-          s.targetIntensity = s.hovered ? 0.5 : 0;
+          s.targetIntensity = s.hovered ? 0.48 : 0;
         }
       }
 
-      // Silky damped exponential lerp
       s.wave += (s.targetWave - s.wave) * 0.095;
       s.intensity += (s.targetIntensity - s.intensity) * 0.095;
 
@@ -222,19 +196,18 @@ export function BrandLogo({
         el.style.opacity = nextAlpha.toFixed(3);
       }
 
-      // Smoothly glide the overlapping translucent planes in lockstep with text lerp
       if (hostRef.current) {
         const rear = hostRef.current.querySelector<SVGGElement>('[data-fade-plane="rear"]');
         const front = hostRef.current.querySelector<SVGGElement>('[data-fade-plane="front"]');
         if (rear) {
-          const rx = s.intensity * 1.65;
-          const ry = -s.intensity * 1.2;
+          const rx = s.intensity * 1.5;
+          const ry = -s.intensity * 1.1;
           rear.style.transform =
             s.intensity > 0.01 ? `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)` : "";
         }
         if (front) {
-          const fx = -s.intensity * 0.65;
-          const fy = s.intensity * 0.5;
+          const fx = -s.intensity * 0.6;
+          const fy = s.intensity * 0.45;
           front.style.transform =
             s.intensity > 0.01 ? `translate3d(${fx.toFixed(2)}px, ${fy.toFixed(2)}px, 0)` : "";
         }

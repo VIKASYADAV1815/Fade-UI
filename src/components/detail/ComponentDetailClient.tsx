@@ -808,7 +808,9 @@ export function ComponentDetailClient({
                         item.slug === "task-manager-block" ||
                         item.slug === "analytics-overview-block" ||
                         item.slug === "onboarding-flow-block" ||
-                        item.slug === "billing-console-block"
+                        item.slug === "billing-console-block" ||
+                        item.slug === "inbox-workspace-block" ||
+                        item.slug === "calendar-schedule-block"
                       ? "overflow-hidden p-0"
                       : "overflow-hidden p-6 sm:p-10"
               }`}

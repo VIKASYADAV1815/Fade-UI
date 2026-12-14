@@ -30,3 +30,5 @@ export { default as TaskManagerBlock } from "../blocks/task-manager-block/task-m
 export { default as AnalyticsOverviewBlock } from "../blocks/analytics-overview-block/analytics-overview-block";
 export { default as OnboardingFlowBlock } from "../blocks/onboarding-flow-block/onboarding-flow-block";
 export { default as BillingConsoleBlock } from "../blocks/billing-console-block/billing-console-block";
+export { default as InboxWorkspaceBlock } from "../blocks/inbox-workspace-block/inbox-workspace-block";
+export { default as CalendarScheduleBlock } from "../blocks/calendar-schedule-block/calendar-schedule-block";

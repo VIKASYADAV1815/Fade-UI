@@ -16,6 +16,7 @@ import {
   AnalyticsOverviewBlock,
   AppleNotificationStack,
   BillingConsoleBlock,
+  CalendarScheduleBlock,
   CommentThread,
   ConfettiButton,
   CoreStack,
@@ -24,6 +25,7 @@ import {
   EditorialBentoBlock,
   EventScheduler,
   GravityToastStack,
+  InboxWorkspaceBlock,
   InteractiveFileTree,
   KanbanBoard,
   MechanicalKeyboard,
@@ -90,6 +92,8 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "analytics-overview-block": "#2563eb",
   "onboarding-flow-block": "#2563eb",
   "billing-console-block": "#2563eb",
+  "inbox-workspace-block": "#2563eb",
+  "calendar-schedule-block": "#2563eb",
 };
 
 function AutoFitPreview({
@@ -672,6 +676,46 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ) : (
       <div className="w-full">
         <BillingConsoleBlock
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "inbox-workspace-block": (opts) =>
+    opts?.compact ? (
+      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+        <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <InboxWorkspaceBlock
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </AutoFitPreview>
+    ) : (
+      <div className="w-full">
+        <InboxWorkspaceBlock
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "calendar-schedule-block": (opts) =>
+    opts?.compact ? (
+      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+        <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <CalendarScheduleBlock
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </AutoFitPreview>
+    ) : (
+      <div className="w-full">
+        <CalendarScheduleBlock
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -1683,6 +1727,74 @@ export function Example() {
         type: "boolean",
         defaultValue: "true",
         description: "When false, renders a clean static console snapshot for catalog cards.",
+      },
+    ],
+  },
+  "inbox-workspace-block": {
+    code: `"use client";
+
+import InboxWorkspaceBlock from "@/components/blocks/inbox-workspace-block";
+
+export function TeamInbox() {
+  return <InboxWorkspaceBlock accent="#2563eb" />;
+}`,
+    usageCode: `import InboxWorkspaceBlock from "@/components/blocks/inbox-workspace-block";
+
+export function Example() {
+  return <InboxWorkspaceBlock accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      {
+        name: "accent",
+        type: "string",
+        defaultValue: '"#2563eb"',
+        description: "Accent color for unread indicators, triage progress segments, and send controls.",
+      },
+      {
+        name: "soundEnabled",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Plays subtle Web Audio cues on thread selection, snooze, replies, and Fade dispersion archive.",
+      },
+      {
+        name: "interactive",
+        type: "boolean",
+        defaultValue: "true",
+        description: "When false, renders a clean static inbox snapshot for catalog tiles.",
+      },
+    ],
+  },
+  "calendar-schedule-block": {
+    code: `"use client";
+
+import CalendarScheduleBlock from "@/components/blocks/calendar-schedule-block";
+
+export function TeamCalendar() {
+  return <CalendarScheduleBlock accent="#2563eb" />;
+}`,
+    usageCode: `import CalendarScheduleBlock from "@/components/blocks/calendar-schedule-block";
+
+export function Example() {
+  return <CalendarScheduleBlock accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      {
+        name: "accent",
+        type: "string",
+        defaultValue: '"#2563eb"',
+        description: "Primary accent hue for today highlights, active mini-day pill, and default top dither aura.",
+      },
+      {
+        name: "soundEnabled",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Plays subtle Web Audio cues on view switch, 1-click task slotting, rescheduling, and Fade dispersion cancel.",
+      },
+      {
+        name: "interactive",
+        type: "boolean",
+        defaultValue: "true",
+        description: "When false, renders a clean static schedule snapshot for library catalog tiles.",
       },
     ],
   },
