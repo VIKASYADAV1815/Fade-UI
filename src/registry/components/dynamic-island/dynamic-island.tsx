@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useId, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { playSound } from '@/lib/sound'
 import { cn } from '@/lib/utils'
@@ -51,7 +51,12 @@ interface DynamicIslandProps {
   /** Hide the side activity control deck for compact showcase tiles */
   hideControls?: boolean
   soundEnabled?: boolean
+  /** "device" pins the island to the top of a phone screen, controls below */
+  placement?: 'inline' | 'device'
 }
+
+/** Widest state ("calling"); the island is scaled down when there is less room */
+const MAX_ISLAND_WIDTH = 356
 
 function getIslandGeometry(
   state: IslandState,
@@ -90,8 +95,22 @@ export default function DynamicIsland({
   controlledState,
   hideControls = false,
   soundEnabled = true,
+  placement = 'inline',
 }: DynamicIslandProps) {
   const deckId = useId()
+  const onDevice = placement === 'device'
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [fit, setFit] = useState(1)
+
+  useEffect(() => {
+    const el = stageRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth > 0) setFit(Math.min(1, (el.clientWidth - 8) / MAX_ISLAND_WIDTH))
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const [internalState, setInternalState] = useState<IslandState>(defaultState)
   const [navStep, setNavStep] = useState<0 | 1 | 2>(0)
 
@@ -119,14 +138,35 @@ export default function DynamicIsland({
   return (
     <div
       className={cn(
-        'relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden bg-transparent font-sans',
-        hideControls ? 'px-2 py-2' : 'px-4 py-5 md:flex-row md:gap-8',
+        'relative flex w-full flex-col items-center gap-6 overflow-hidden bg-transparent font-sans',
+        onDevice
+          ? 'h-full justify-between px-3 pb-4'
+          : cn('justify-center', hideControls ? 'px-2 py-2' : 'px-4 py-5 md:flex-row md:gap-8'),
         className,
       )}
     >
       {/* --- LEFT: DYNAMIC ISLAND DISPLAY (True Numeric Spring Morph — 120fps even under CSS scale!) --- */}
-      <div className="flex w-full max-w-[380px] flex-1 flex-col items-center justify-center">
-        <div className="relative flex min-h-[192px] w-full items-center justify-center">
+      <div
+        ref={stageRef}
+        className={cn(
+          'flex w-full max-w-[380px] flex-col items-center',
+          onDevice ? 'justify-start pt-[6px]' : 'flex-1 justify-center',
+        )}
+      >
+        <div
+          className={cn(
+            'relative flex min-h-[192px] w-full justify-center',
+            onDevice ? 'items-start' : 'items-center',
+          )}
+        >
+          <div
+            className="flex shrink-0 justify-center"
+            style={{
+              width: MAX_ISLAND_WIDTH,
+              transform: fit < 1 ? `scale(${fit})` : undefined,
+              transformOrigin: onDevice ? 'top center' : 'center',
+            }}
+          >
           <motion.div
             initial={false}
             animate={{
@@ -167,6 +207,7 @@ export default function DynamicIsland({
               </motion.div>
             </AnimatePresence>
           </motion.div>
+          </div>
         </div>
       </div>
 

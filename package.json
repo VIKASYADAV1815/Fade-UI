@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "registry:build": "node scripts/build-registry.mjs"
+    "registry:build": "node scripts/build-registry.mjs",
+    "predev": "npm run registry:build",
+    "prebuild": "npm run registry:build",
+    "registry:check": "npm run registry:build && node scripts/check-registry.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

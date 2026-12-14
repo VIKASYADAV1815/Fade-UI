@@ -354,13 +354,26 @@ export function McpCliSection() {
             style={{ perspective: "1500px" }}
           >
             <div
-              className="py-4 transition-transform duration-500 ease-out lg:pl-6 lg:[transform:rotateX(5.5deg)_rotateY(-8.5deg)_rotateZ(1.35deg)] lg:hover:[transform:rotateX(2.5deg)_rotateY(-4.5deg)_rotateZ(0.55deg)]"
-              style={{ transformOrigin: "18% 45%", transformStyle: "preserve-3d" }}
+              className="py-4 pl-2 transition-transform duration-500 ease-out sm:pl-6 lg:[transform:rotateX(5.5deg)_rotateY(-8.5deg)_rotateZ(1.35deg)] lg:hover:[transform:rotateX(2.5deg)_rotateY(-4.5deg)_rotateZ(0.55deg)]"
+              style={{
+                transformOrigin: "18% 45%",
+                transformStyle: "preserve-3d",
+                maskImage:
+                  "linear-gradient(to right, black 0%, black 76%, rgba(0,0,0,0.68) 87%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, black 0%, black 76%, rgba(0,0,0,0.68) 87%, transparent 100%)",
+              }}
             >
-              {/* Phones and tablets: the whole mock is zoomed to fit. Edge fades are desktop only. */}
-              <div className="[zoom:0.45] min-[480px]:[zoom:0.6] sm:[zoom:0.8] md:[zoom:0.95] lg:[zoom:1] lg:[mask-image:linear-gradient(to_bottom,black_0%,black_76%,rgba(0,0,0,0.58)_90%,transparent_100%)]">
+              <div
+                style={{
+                  maskImage:
+                    "linear-gradient(to bottom, black 0%, black 76%, rgba(0,0,0,0.58) 90%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 0%, black 76%, rgba(0,0,0,0.58) 90%, transparent 100%)",
+                }}
+              >
                 {/* OUTER MATTE APP SHELL — Untouched Bezels, Matched to Real Tactile Workspace Theme */}
-                <div className="grid min-h-[536px] w-full min-w-[740px] max-lg:rounded-[18px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] shadow-[-12px_8px_46px_-14px_rgba(0,0,0,0.09),0_26px_68px_-24px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-[#0b0b0d] dark:shadow-[-14px_10px_52px_-12px_rgba(0,0,0,0.72)]">
+                <div className="grid min-h-[536px] w-full min-w-[740px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] shadow-[-12px_8px_46px_-14px_rgba(0,0,0,0.09),0_26px_68px_-24px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-[#0b0b0d] dark:shadow-[-14px_10px_52px_-12px_rgba(0,0,0,0.72)]">
                   {/* ========================================================
                       INNER LEFT SIDEBAR — Matched to Our Monochrome Commit-Tree Sidebar
                      ======================================================== */}

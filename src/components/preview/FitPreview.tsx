@@ -1,6 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
+
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
  * True while the element is on (or near) screen. Uses the workspace scroll
@@ -36,6 +45,7 @@ export function FitPreview({
   naturalWidth,
   naturalHeight,
   maxScale = 1,
+  lazy = true,
   lazyMargin = 240,
   children,
 }: {
@@ -43,18 +53,23 @@ export function FitPreview({
   /** Estimate used until the content has been measured. */
   naturalHeight: number;
   maxScale?: number;
+  /** false = the parent decides when to mount, and nothing unmounts on scroll. */
+  lazy?: boolean;
   lazyMargin?: number;
   children: ReactNode;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const near = useNearViewport(hostRef, lazyMargin);
+  const nearViewport = useNearViewport(hostRef, lazyMargin);
+  const near = lazy ? nearViewport : true;
   const [hostWidth, setHostWidth] = useState(0);
   const [contentHeight, setContentHeight] = useState(naturalHeight);
 
-  useEffect(() => {
+  // Measured before paint, so content is never drawn off-centre while waiting
+  useBrowserLayoutEffect(() => {
     const host = hostRef.current;
     if (!host) return;
+    if (host.clientWidth > 0) setHostWidth(host.clientWidth);
     const ro = new ResizeObserver(() => {
       if (host.clientWidth > 0) setHostWidth(host.clientWidth);
     });
@@ -72,7 +87,7 @@ export function FitPreview({
     });
     ro.observe(content);
     return () => ro.disconnect();
-  }, [near]);
+  }, [near, hostWidth > 0]);
 
   const scale = Math.min(maxScale, (hostWidth || 300) / naturalWidth);
 
@@ -82,7 +97,7 @@ export function FitPreview({
       style={{ height: Math.ceil(contentHeight * scale) }}
       className="pointer-events-none relative w-full select-none overflow-hidden"
     >
-      {near && (
+      {near && hostWidth > 0 && (
         <div
           ref={contentRef}
           style={{

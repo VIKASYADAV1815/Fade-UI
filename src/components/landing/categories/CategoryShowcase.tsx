@@ -10,19 +10,9 @@ import {
   type CollectionDirectoryCard,
 } from "@/registry/collections";
 
-function distributeIntoColumns<T>(items: T[], columnCount: number): T[][] {
-  const cols: T[][] = Array.from({ length: columnCount }, () => []);
-  items.forEach((item, index) => {
-    cols[index % columnCount].push(item);
-  });
-  return cols;
-}
-
 export function CategoryShowcase() {
   const router = useRouter();
   const collections = useMemo(() => getAutoCollectionCards(), []);
-  const desktopCols = useMemo(() => distributeIntoColumns(collections, 3), [collections]);
-  const tabletCols = useMemo(() => distributeIntoColumns(collections, 2), [collections]);
 
   const renderCard = (card: CollectionDirectoryCard) => {
     const handleOpen = () => {
@@ -42,7 +32,7 @@ export function CategoryShowcase() {
             handleOpen();
           }
         }}
-        className="group flex w-full cursor-pointer flex-col rounded-[16px] border border-black/[0.08] bg-tile/80 p-[3.5px] text-left transition-colors duration-150 hover:border-black/[0.13] hover:bg-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/25 dark:border-white/[0.065] dark:bg-[#0e0e10] dark:hover:border-white/[0.11] dark:hover:bg-[#111114]"
+        className="group flex h-full w-full cursor-pointer flex-col rounded-[16px] border border-black/[0.08] bg-tile/80 p-[3.5px] text-left transition-colors duration-150 hover:border-black/[0.13] hover:bg-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/25 dark:border-white/[0.065] dark:bg-[#0e0e10] dark:hover:border-white/[0.11] dark:hover:bg-[#111114]"
       >
         {/* Top Quiet Collection Label + Count */}
         <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-2.5">
@@ -64,7 +54,7 @@ export function CategoryShowcase() {
 
         {/* Bottom Inner Crisp Bordered Preview Box */}
         <div
-          className={`flex w-full items-center justify-center overflow-hidden rounded-[12.5px] border border-black/[0.055] bg-surface px-3.5 py-5 shadow-[0_1px_2px_rgba(0,0,0,0.025)] dark:border-white/[0.05] dark:bg-[#09090b] dark:shadow-none ${card.heightClass}`}
+          className={`flex w-full items-center justify-center overflow-hidden rounded-[12.5px] border border-black/[0.055] bg-surface px-3.5 py-5 shadow-[0_1px_2px_rgba(0,0,0,0.025)] dark:border-white/[0.05] dark:bg-[#09090b] dark:shadow-none min-h-[220px] flex-1`}
         >
           <div className="pointer-events-none flex w-full items-center justify-center">
             {renderRegistryPreview(card.previewSlug, { compact: true })}
@@ -93,25 +83,9 @@ export function CategoryShowcase() {
           </p>
         </div>
 
-        {/* Auto-Generated 3-Column Variable-Height Double-Box Collection Masonry (4px Gaps) */}
-        <div className="flex flex-col gap-1 sm:hidden">
+        {/* Equal-height grid: every card in a row lines up */}
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
           {collections.map((card) => renderCard(card))}
-        </div>
-
-        <div className="hidden grid-cols-2 items-start gap-1 sm:grid lg:hidden">
-          {tabletCols.map((col, colIdx) => (
-            <div key={colIdx} className="flex flex-col gap-1">
-              {col.map((card) => renderCard(card))}
-            </div>
-          ))}
-        </div>
-
-        <div className="hidden grid-cols-3 items-start gap-1 lg:grid">
-          {desktopCols.map((col, colIdx) => (
-            <div key={colIdx} className="flex flex-col gap-1">
-              {col.map((card) => renderCard(card))}
-            </div>
-          ))}
         </div>
       </div>
     </section>

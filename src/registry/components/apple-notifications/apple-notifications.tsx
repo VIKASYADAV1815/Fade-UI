@@ -643,8 +643,8 @@ export function AppleNotificationStack({
           )}
       </AnimatePresence>
 
-      {/* Free-Floating Notification Stack Stream with Silky Bottom Alpha Fade */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden px-0.5 pb-12 pt-0.5 [mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Free-floating notification stack */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden px-0.5 pb-12 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <AnimatePresence initial={false}>
           {visibleItems.map((item) => {
             const isParent = item.groupId === "ig-group" && !item.isGroupChild;

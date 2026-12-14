@@ -37,7 +37,7 @@ import {
   StackCarousel,
   TagInput,
   TaskManagerBlock,
-} from "@/registry/components";
+} from "@/registry";
 import { FitPreview } from "@/components/preview/FitPreview";
 
 export interface PropDocRow {
@@ -58,6 +58,8 @@ export interface RegistryPreviewOptions {
   interactive?: boolean;
   accentHex?: string;
   soundEnabled?: boolean;
+  /** Rendered as the whole screen of a phone frame */
+  onDevice?: boolean;
 }
 
 export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
@@ -229,8 +231,12 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full max-w-[700px]">
-        <DynamicIsland defaultState="idle" soundEnabled={opts?.soundEnabled} />
+      <div className={opts?.onDevice ? "h-full w-full" : "w-full max-w-[700px]"}>
+        <DynamicIsland
+          defaultState="idle"
+          soundEnabled={opts?.soundEnabled}
+          placement={opts?.onDevice ? "device" : "inline"}
+        />
       </div>
     ),
   "gravity-toast-stack": (opts) =>
@@ -678,7 +684,7 @@ export const REGISTRY_DOCS_MAP: Record<string, RegistryDocsMeta> = {
     code: `"use client";
 
 import { motion } from "motion/react";
-import { DEFAULT_CORE_STACK, type CoreStackProps } from "@/components/ui/core-stack";
+import { DEFAULT_CORE_STACK, type CoreStackProps } from "@/components/fade-ui/core-stack/core-stack";
 
 const POPUP_3D_SPRING = { type: "spring" as const, stiffness: 340, damping: 20, mass: 0.85 };
 const BOUNCE_RETURN_SPRING = { type: "spring" as const, stiffness: 430, damping: 11, mass: 0.9 };
@@ -721,7 +727,7 @@ export function CoreStack({ items = DEFAULT_CORE_STACK, showHeader = true }: Cor
     </div>
   );
 }`,
-    usageCode: `import { CoreStack } from "@/components/ui/core-stack";
+    usageCode: `import { CoreStack } from "@/components/fade-ui/core-stack/core-stack";
 
 export function StackSection() {
   return (
@@ -778,7 +784,7 @@ export function ConfettiButton({ label = "Launch Project", successLabel = "Launc
     </button>
   );
 }`,
-    usageCode: `import { ConfettiButton } from "@/components/ui/confetti-button";
+    usageCode: `import { ConfettiButton } from "@/components/fade-ui/confetti-button/confetti-button";
 
 export function LaunchCta() {
   return (
@@ -801,12 +807,12 @@ export function LaunchCta() {
   "stack-carousel": {
     code: `"use client";
 
-import { StackCarousel } from "@/registry/components/stack-carousel";
+import { StackCarousel } from "@/components/fade-ui/stack-carousel/stack-carousel";
 
 // Full swipeable 3D card stack with spring drag-throw physics,
 // bespoke architectural SVG cards, and synchronized expandable inspector.
 export { StackCarousel };`,
-    usageCode: `import { StackCarousel } from "@/components/ui/stack-carousel";
+    usageCode: `import { StackCarousel } from "@/components/fade-ui/stack-carousel/stack-carousel";
 
 export function ShowcaseDeck() {
   return <StackCarousel soundEnabled />;
@@ -821,12 +827,12 @@ export function ShowcaseDeck() {
   "tag-input": {
     code: `"use client";
 
-import { TagInput } from "@/registry/components/tag-input";
+import { TagInput } from "@/components/fade-ui/tag-input/tag-input";
 
 // Recessed double-bordered tag composer with spring popLayout chips,
 // Enter / comma commit, Backspace removal, and tabular limit counter.
 export { TagInput };`,
-    usageCode: `import { TagInput } from "@/components/ui/tag-input";
+    usageCode: `import { TagInput } from "@/components/fade-ui/tag-input/tag-input";
 
 export function StackTags() {
   return (
@@ -848,12 +854,12 @@ export function StackTags() {
   "event-scheduler": {
     code: `"use client";
 
-import { EventScheduler } from "@/registry/components/event-scheduler";
+import { EventScheduler } from "@/components/fade-ui/event-scheduler/event-scheduler";
 
 // Interactive Month & Agenda calendar with day indicators,
 // inline spring event creation modal, deletion, and CSV export.
 export { EventScheduler };`,
-    usageCode: `import { EventScheduler } from "@/components/ui/event-scheduler";
+    usageCode: `import { EventScheduler } from "@/components/fade-ui/event-scheduler/event-scheduler";
 
 export function TeamCalendar() {
   return <EventScheduler soundEnabled />;
@@ -868,12 +874,12 @@ export function TeamCalendar() {
   "dynamic-checkout": {
     code: `"use client";
 
-import { DynamicCheckout } from "@/registry/components/dynamic-checkout";
+import { DynamicCheckout } from "@/components/fade-ui/dynamic-checkout/dynamic-checkout";
 
 // 4-step morphing checkout flow with directional blur-slide transitions
 // and an interactive 3D flipping payment card on CVV focus.
 export { DynamicCheckout };`,
-    usageCode: `import { DynamicCheckout } from "@/components/ui/dynamic-checkout";
+    usageCode: `import { DynamicCheckout } from "@/components/fade-ui/dynamic-checkout/dynamic-checkout";
 
 export function ProCheckout() {
   return (
@@ -894,12 +900,12 @@ export function ProCheckout() {
   "smart-code-diff": {
     code: `"use client";
 
-import { SmartCodeDiff } from "@/registry/components/smart-code-diff";
+import { SmartCodeDiff } from "@/components/fade-ui/smart-code-diff/smart-code-diff";
 
 // Adaptive Light & Dark split/unified code diff inspector
 // with file tabs, copy action, and sliding spring terminal drawer.
 export { SmartCodeDiff };`,
-    usageCode: `import { SmartCodeDiff } from "@/components/ui/smart-code-diff";
+    usageCode: `import { SmartCodeDiff } from "@/components/fade-ui/smart-code-diff/smart-code-diff";
 
 export function DiffWorkbench() {
   return <SmartCodeDiff soundEnabled />;
@@ -913,12 +919,12 @@ export function DiffWorkbench() {
   "signature-pad": {
     code: `"use client";
 
-import { SignaturePad } from "@/registry/components/signature-pad";
+import { SignaturePad } from "@/components/fade-ui/signature-pad/signature-pad";
 
 // Pressure-reactive HiDPI canvas signature pad with pixel-dust evaporation,
 // floating confirm dock, verification overlay, and PNG download.
 export { SignaturePad };`,
-    usageCode: `import { SignaturePad } from "@/components/ui/signature-pad";
+    usageCode: `import { SignaturePad } from "@/components/fade-ui/signature-pad/signature-pad";
 
 export function ContractSign() {
   return (
@@ -938,10 +944,10 @@ export function ContractSign() {
   "apple-notifications": {
     code: `"use client";
 
-import { AppleNotificationStack } from "@/registry/components/apple-notifications/apple-notifications";
+import { AppleNotificationStack } from "@/components/fade-ui/apple-notifications/apple-notifications";
 
 export { AppleNotificationStack };`,
-    usageCode: `import { AppleNotificationStack } from "@/components/ui/apple-notifications";
+    usageCode: `import { AppleNotificationStack } from "@/components/fade-ui/apple-notifications/apple-notifications";
 
 export function LockScreenDemo() {
   return <AppleNotificationStack soundEnabled />;
@@ -964,10 +970,10 @@ export function LockScreenDemo() {
   "kanban-board": {
     code: `"use client";
 
-import KanbanBoard from "@/registry/components/kanban-board/kanban-board";
+import KanbanBoard from "@/components/fade-ui/kanban-board/kanban-board";
 
 export default KanbanBoard;`,
-    usageCode: `import KanbanBoard from "@/components/ui/kanban-board";
+    usageCode: `import KanbanBoard from "@/components/fade-ui/kanban-board/kanban-board";
 
 export function SprintBoard() {
   return (
@@ -1000,10 +1006,10 @@ export function SprintBoard() {
   "dynamic-island": {
     code: `"use client";
 
-import DynamicIsland from "@/registry/components/dynamic-island/dynamic-island";
+import DynamicIsland from "@/components/fade-ui/dynamic-island/dynamic-island";
 
 export default DynamicIsland;`,
-    usageCode: `import DynamicIsland from "@/components/ui/dynamic-island";
+    usageCode: `import DynamicIsland from "@/components/fade-ui/dynamic-island/dynamic-island";
 
 export function IslandShowcase() {
   return <DynamicIsland defaultState="music" />;
@@ -1026,10 +1032,10 @@ export function IslandShowcase() {
   "gravity-toast-stack": {
     code: `"use client";
 
-import GravityToastStack from "@/registry/components/gravity-toast-stack/gravity-toast-stack";
+import GravityToastStack from "@/components/fade-ui/gravity-toast-stack/gravity-toast-stack";
 
 export default GravityToastStack;`,
-    usageCode: `import GravityToastStack from "@/components/ui/gravity-toast-stack";
+    usageCode: `import GravityToastStack from "@/components/fade-ui/gravity-toast-stack/gravity-toast-stack";
 
 export function AlertsDemo() {
   return <GravityToastStack soundEnabled />;
@@ -1052,10 +1058,10 @@ export function AlertsDemo() {
   "file-tree": {
     code: `"use client";
 
-import InteractiveFileTree from "@/registry/components/file-tree/file-tree";
+import InteractiveFileTree from "@/components/fade-ui/file-tree/file-tree";
 
 export default InteractiveFileTree;`,
-    usageCode: `import InteractiveFileTree from "@/components/ui/file-tree";
+    usageCode: `import InteractiveFileTree from "@/components/fade-ui/file-tree/file-tree";
 
 export function ProjectExplorer() {
   return <InteractiveFileTree soundEnabled />;
@@ -1078,10 +1084,10 @@ export function ProjectExplorer() {
   "comment-thread": {
     code: `"use client";
 
-import CommentThread from "@/registry/components/comment-thread/comment-thread";
+import CommentThread from "@/components/fade-ui/comment-thread/comment-thread";
 
 export default CommentThread;`,
-    usageCode: `import CommentThread from "@/components/ui/comment-thread";
+    usageCode: `import CommentThread from "@/components/fade-ui/comment-thread/comment-thread";
 
 export function FeedbackPanel() {
   return <CommentThread soundEnabled />;
@@ -1104,10 +1110,10 @@ export function FeedbackPanel() {
   "pocket-wallet": {
     code: `"use client";
 
-import PocketWallet from "@/registry/components/pocket-wallet/pocket-wallet";
+import PocketWallet from "@/components/fade-ui/pocket-wallet/pocket-wallet";
 
 export default PocketWallet;`,
-    usageCode: `import PocketWallet from "@/components/ui/pocket-wallet";
+    usageCode: `import PocketWallet from "@/components/fade-ui/pocket-wallet/pocket-wallet";
 
 export function WalletShowcase() {
   return <PocketWallet soundEnabled />;
@@ -1130,10 +1136,10 @@ export function WalletShowcase() {
   "mechanical-keyboard": {
     code: `"use client";
 
-import MechanicalKeyboard from "@/registry/components/mechanical-keyboard/mechanical-keyboard";
+import MechanicalKeyboard from "@/components/fade-ui/mechanical-keyboard/mechanical-keyboard";
 
 export default MechanicalKeyboard;`,
-    usageCode: `import MechanicalKeyboard from "@/components/ui/mechanical-keyboard";
+    usageCode: `import MechanicalKeyboard from "@/components/fade-ui/mechanical-keyboard/mechanical-keyboard";
 
 export function KeyboardDemo() {
   return <MechanicalKeyboard soundEnabled />;
@@ -1156,10 +1162,10 @@ export function KeyboardDemo() {
   "agent-run-pipeline": {
     code: `"use client";
 
-import AgentRunPipeline from "@/registry/components/agent-run-pipeline/agent-run-pipeline";
+import AgentRunPipeline from "@/components/fade-ui/agent-run-pipeline/agent-run-pipeline";
 
 export default AgentRunPipeline;`,
-    usageCode: `import AgentRunPipeline from "@/components/ui/agent-run-pipeline";
+    usageCode: `import AgentRunPipeline from "@/components/fade-ui/agent-run-pipeline/agent-run-pipeline";
 
 export function WorkflowDemo() {
   return <AgentRunPipeline soundEnabled />;
@@ -1188,10 +1194,10 @@ export function WorkflowDemo() {
   "agent-branch-timeline": {
     code: `"use client";
 
-import AgentBranchTimeline from "@/registry/components/agent-branch-timeline/agent-branch-timeline";
+import AgentBranchTimeline from "@/components/fade-ui/agent-branch-timeline/agent-branch-timeline";
 
 export default AgentBranchTimeline;`,
-    usageCode: `import AgentBranchTimeline from "@/components/ui/agent-branch-timeline";
+    usageCode: `import AgentBranchTimeline from "@/components/fade-ui/agent-branch-timeline/agent-branch-timeline";
 
 export function AgentTimelineDemo() {
   return <AgentBranchTimeline soundEnabled />;
@@ -1220,10 +1226,10 @@ export function AgentTimelineDemo() {
   "agent-waterfall-trace": {
     code: `"use client";
 
-import AgentWaterfallTrace from "@/registry/components/agent-waterfall-trace/agent-waterfall-trace";
+import AgentWaterfallTrace from "@/components/fade-ui/agent-waterfall-trace/agent-waterfall-trace";
 
 export default AgentWaterfallTrace;`,
-    usageCode: `import AgentWaterfallTrace from "@/components/ui/agent-waterfall-trace";
+    usageCode: `import AgentWaterfallTrace from "@/components/fade-ui/agent-waterfall-trace/agent-waterfall-trace";
 
 export function WaterfallDemo() {
   return <AgentWaterfallTrace soundEnabled />;
@@ -1252,10 +1258,10 @@ export function WaterfallDemo() {
   "agent-state-loop": {
     code: `"use client";
 
-import AgentStateLoop from "@/registry/components/agent-state-loop/agent-state-loop";
+import AgentStateLoop from "@/components/fade-ui/agent-state-loop/agent-state-loop";
 
 export default AgentStateLoop;`,
-    usageCode: `import AgentStateLoop from "@/components/ui/agent-state-loop";
+    usageCode: `import AgentStateLoop from "@/components/fade-ui/agent-state-loop/agent-state-loop";
 
 export function AgentLoopDemo() {
   return <AgentStateLoop soundEnabled />;
@@ -1284,10 +1290,10 @@ export function AgentLoopDemo() {
   "agent-context-router": {
     code: `"use client";
 
-import AgentContextRouter from "@/registry/components/agent-context-router/agent-context-router";
+import AgentContextRouter from "@/components/fade-ui/agent-context-router/agent-context-router";
 
 export default AgentContextRouter;`,
-    usageCode: `import AgentContextRouter from "@/components/ui/agent-context-router";
+    usageCode: `import AgentContextRouter from "@/components/fade-ui/agent-context-router/agent-context-router";
 
 export function ContextRouterDemo() {
   return <AgentContextRouter soundEnabled />;
@@ -1316,10 +1322,10 @@ export function ContextRouterDemo() {
   "agent-model-arena": {
     code: `"use client";
 
-import AgentModelArena from "@/registry/components/agent-model-arena/agent-model-arena";
+import AgentModelArena from "@/components/fade-ui/agent-model-arena/agent-model-arena";
 
 export default AgentModelArena;`,
-    usageCode: `import AgentModelArena from "@/components/ui/agent-model-arena";
+    usageCode: `import AgentModelArena from "@/components/fade-ui/agent-model-arena/agent-model-arena";
 
 export function ModelArenaDemo() {
   return <AgentModelArena soundEnabled />;
@@ -1348,12 +1354,12 @@ export function ModelArenaDemo() {
   "agent-approval-gate": {
     code: `"use client";
 
-import AgentApprovalGate from "@/components/ui/agent-approval-gate";
+import AgentApprovalGate from "@/components/fade-ui/agent-approval-gate/agent-approval-gate";
 
 export function ProductionGate() {
   return <AgentApprovalGate accent="#2563eb" />;
 }`,
-    usageCode: `import { AgentApprovalGate } from "@/components/ui/agent-approval-gate";
+    usageCode: `import { AgentApprovalGate } from "@/components/fade-ui/agent-approval-gate/agent-approval-gate";
 
 export function Example() {
   return <AgentApprovalGate accent="#2563eb" soundEnabled />;
@@ -1382,12 +1388,12 @@ export function Example() {
   "agent-memory-graph": {
     code: `"use client";
 
-import AgentMemoryGraph from "@/components/ui/agent-memory-graph";
+import AgentMemoryGraph from "@/components/fade-ui/agent-memory-graph/agent-memory-graph";
 
 export function SemanticRecall() {
   return <AgentMemoryGraph accent="#2563eb" />;
 }`,
-    usageCode: `import { AgentMemoryGraph } from "@/components/ui/agent-memory-graph";
+    usageCode: `import { AgentMemoryGraph } from "@/components/fade-ui/agent-memory-graph/agent-memory-graph";
 
 export function Example() {
   return <AgentMemoryGraph accent="#2563eb" soundEnabled />;
@@ -1416,12 +1422,12 @@ export function Example() {
   "milestone-task-card": {
     code: `"use client";
 
-import MilestoneTaskCard from "@/components/blocks/milestone-task-card";
+import MilestoneTaskCard from "@/components/fade-ui/milestone-task-card/milestone-task-card";
 
 export function SprintMilestone() {
   return <MilestoneTaskCard />;
 }`,
-    usageCode: `import { MilestoneTaskCard } from "@/components/blocks/milestone-task-card";
+    usageCode: `import { MilestoneTaskCard } from "@/components/fade-ui/milestone-task-card/milestone-task-card";
 
 export function Example() {
   return <MilestoneTaskCard soundEnabled />;
@@ -1444,12 +1450,12 @@ export function Example() {
   "editorial-bento-block": {
     code: `"use client";
 
-import EditorialBentoBlock from "@/components/blocks/editorial-bento-block";
+import EditorialBentoBlock from "@/components/fade-ui/editorial-bento-block/editorial-bento-block";
 
 export function FeaturesSection() {
   return <EditorialBentoBlock accent="#2563eb" />;
 }`,
-    usageCode: `import { EditorialBentoBlock } from "@/components/blocks/editorial-bento-block";
+    usageCode: `import { EditorialBentoBlock } from "@/components/fade-ui/editorial-bento-block/editorial-bento-block";
 
 export function LandingSection() {
   return <EditorialBentoBlock accent="#2563eb" soundEnabled />;
@@ -1478,12 +1484,12 @@ export function LandingSection() {
   "ai-chatbot-block": {
     code: `"use client";
 
-import AiChatbotBlock from "@/components/blocks/ai-chatbot-block";
+import AiChatbotBlock from "@/components/fade-ui/ai-chatbot-block/ai-chatbot-block";
 
 export function AiWorkspaceView() {
   return <AiChatbotBlock accent="#2563eb" />;
 }`,
-    usageCode: `import AiChatbotBlock from "@/components/blocks/ai-chatbot-block";
+    usageCode: `import AiChatbotBlock from "@/components/fade-ui/ai-chatbot-block/ai-chatbot-block";
 
 export function Example() {
   return <AiChatbotBlock accent="#2563eb" soundEnabled />;
@@ -1512,12 +1518,12 @@ export function Example() {
   "ai-chat-ui": {
     code: `"use client";
 
-import AiChatUi from "@/components/blocks/ai-chat-ui";
+import AiChatUi from "@/components/fade-ui/ai-chat-ui/ai-chat-ui";
 
 export function ChatPage() {
   return <AiChatUi accent="#2563eb" />;
 }`,
-    usageCode: `import AiChatUi from "@/components/blocks/ai-chat-ui";
+    usageCode: `import AiChatUi from "@/components/fade-ui/ai-chat-ui/ai-chat-ui";
 
 export function Example() {
   return <AiChatUi accent="#2563eb" soundEnabled />;
@@ -1546,12 +1552,12 @@ export function Example() {
   "task-manager-block": {
     code: `"use client";
 
-import TaskManagerBlock from "@/components/blocks/task-manager-block";
+import TaskManagerBlock from "@/components/fade-ui/task-manager-block/task-manager-block";
 
 export function SprintWorkspace() {
   return <TaskManagerBlock accent="#2563eb" />;
 }`,
-    usageCode: `import TaskManagerBlock from "@/components/blocks/task-manager-block";
+    usageCode: `import TaskManagerBlock from "@/components/fade-ui/task-manager-block/task-manager-block";
 
 export function Example() {
   return <TaskManagerBlock accent="#2563eb" soundEnabled />;
@@ -1580,12 +1586,12 @@ export function Example() {
   "analytics-overview-block": {
     code: `"use client";
 
-import AnalyticsOverviewBlock from "@/components/blocks/analytics-overview-block";
+import AnalyticsOverviewBlock from "@/components/fade-ui/analytics-overview-block/analytics-overview-block";
 
 export function ExecutiveTelemetry() {
   return <AnalyticsOverviewBlock accent="#2563eb" />;
 }`,
-    usageCode: `import AnalyticsOverviewBlock from "@/components/blocks/analytics-overview-block";
+    usageCode: `import AnalyticsOverviewBlock from "@/components/fade-ui/analytics-overview-block/analytics-overview-block";
 
 export function Example() {
   return <AnalyticsOverviewBlock accent="#2563eb" soundEnabled />;
@@ -1614,12 +1620,12 @@ export function Example() {
   "onboarding-flow-block": {
     code: `"use client";
 
-import OnboardingFlowBlock from "@/components/blocks/onboarding-flow-block";
+import OnboardingFlowBlock from "@/components/fade-ui/onboarding-flow-block/onboarding-flow-block";
 
 export function WorkspaceSetup() {
   return <OnboardingFlowBlock accent="#2563eb" />;
 }`,
-    usageCode: `import OnboardingFlowBlock from "@/components/blocks/onboarding-flow-block";
+    usageCode: `import OnboardingFlowBlock from "@/components/fade-ui/onboarding-flow-block/onboarding-flow-block";
 
 export function Example() {
   return <OnboardingFlowBlock accent="#2563eb" soundEnabled />;
@@ -1648,12 +1654,12 @@ export function Example() {
   "billing-console-block": {
     code: `"use client";
 
-import BillingConsoleBlock from "@/components/blocks/billing-console-block";
+import BillingConsoleBlock from "@/components/fade-ui/billing-console-block/billing-console-block";
 
 export function BillingAccessConsole() {
   return <BillingConsoleBlock accent="#2563eb" />;
 }`,
-    usageCode: `import BillingConsoleBlock from "@/components/blocks/billing-console-block";
+    usageCode: `import BillingConsoleBlock from "@/components/fade-ui/billing-console-block/billing-console-block";
 
 export function Example() {
   return <BillingConsoleBlock accent="#2563eb" soundEnabled />;
@@ -1682,12 +1688,12 @@ export function Example() {
   "inbox-workspace-block": {
     code: `"use client";
 
-import InboxWorkspaceBlock from "@/components/blocks/inbox-workspace-block";
+import InboxWorkspaceBlock from "@/components/fade-ui/inbox-workspace-block/inbox-workspace-block";
 
 export function TeamInbox() {
   return <InboxWorkspaceBlock accent="#2563eb" />;
 }`,
-    usageCode: `import InboxWorkspaceBlock from "@/components/blocks/inbox-workspace-block";
+    usageCode: `import InboxWorkspaceBlock from "@/components/fade-ui/inbox-workspace-block/inbox-workspace-block";
 
 export function Example() {
   return <InboxWorkspaceBlock accent="#2563eb" soundEnabled />;
@@ -1716,12 +1722,12 @@ export function Example() {
   "calendar-schedule-block": {
     code: `"use client";
 
-import CalendarScheduleBlock from "@/components/blocks/calendar-schedule-block";
+import CalendarScheduleBlock from "@/components/fade-ui/calendar-schedule-block/calendar-schedule-block";
 
 export function TeamCalendar() {
   return <CalendarScheduleBlock accent="#2563eb" />;
 }`,
-    usageCode: `import CalendarScheduleBlock from "@/components/blocks/calendar-schedule-block";
+    usageCode: `import CalendarScheduleBlock from "@/components/fade-ui/calendar-schedule-block/calendar-schedule-block";
 
 export function Example() {
   return <CalendarScheduleBlock accent="#2563eb" soundEnabled />;

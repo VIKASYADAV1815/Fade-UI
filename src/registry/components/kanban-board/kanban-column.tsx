@@ -54,7 +54,7 @@ export function KanbanColumn({
         }
       }}
       className={cn(
-        "flex w-[248px] shrink-0 flex-col rounded-[14px] border bg-[#f2f2f4] p-[3px] transition-[border-color,background-color] duration-200 dark:border-transparent dark:bg-[#0e0e10]",
+        "flex w-[248px] shrink-0 snap-center flex-col @max-[560px]:w-[84cqw] rounded-[14px] border bg-[#f2f2f4] p-[3px] transition-[border-color,background-color] duration-200 dark:border-transparent dark:bg-[#0e0e10]",
         isDropOver
           ? "border-foreground/25 bg-[#ececf0] dark:bg-[#18181c]"
           : "border-black/[0.075]"

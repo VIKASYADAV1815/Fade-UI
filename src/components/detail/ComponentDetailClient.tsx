@@ -60,6 +60,9 @@ const ACCENT_SWATCHES = [
 /** Fixed-geometry pieces that are scaled down (not reflowed) on the phone frame. */
 const SCALE_ON_PHONE = new Set(["mechanical-keyboard", "pocket-wallet", "core-stack"]);
 
+const PROP_COLUMNS =
+  "grid-cols-[minmax(0,150px)_minmax(0,200px)_minmax(0,100px)_minmax(0,1fr)]";
+
 const DEVICE_MORPH_SPRING = {
   type: "spring" as const,
   stiffness: 240,
@@ -499,16 +502,16 @@ export function ComponentDetailClient({
     const mq = window.matchMedia("(max-width: 767px)");
     const sync = () => {
       setIsPhone(mq.matches);
-      setViewport(mq.matches ? "mobile" : "full");
+      setViewport(mq.matches || item.slug === "dynamic-island" ? "mobile" : "full");
     };
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
-  }, []);
+  }, [item.slug]);
 
   const resetControls = () => {
     setAccentHex(defaultAccent);
-    setViewport(isPhone ? "mobile" : "full");
+    setViewport(isPhone || item.slug === "dynamic-island" ? "mobile" : "full");
     setPreviewScale(1);
     setStageSurface("auto");
     setReplayKey((k) => k + 1);
@@ -530,6 +533,8 @@ export function ComponentDetailClient({
     const isDeviceFrame = viewport !== "full";
     // Workspace blocks fill the whole screen, like a real app
     const isFullBleed = item.pillar === "blocks" && item.slug !== "editorial-bento-block";
+    // The island demo lives in the phone's own Dynamic Island
+    const isIslandOnPhone = viewport === "mobile" && item.slug === "dynamic-island";
     const screenThemeClass = resolvedStageDark
       ? "dark bg-[#0b0b0d] text-white"
       : "bg-tile text-[#09090b]";
@@ -755,18 +760,22 @@ export function ComponentDetailClient({
                   animate={{ opacity: 1, height: 48 }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={DEVICE_MORPH_SPRING}
-                  className="relative flex shrink-0 items-center justify-between overflow-hidden px-6 pt-2"
+                  className={`pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between overflow-hidden px-6 pt-2 ${
+                    isIslandOnPhone ? "z-0" : "device-status-fade z-20"
+                  }`}
                 >
                   <span className="text-[11px] font-semibold tracking-[-0.01em] opacity-75 tabular-nums">
                     9:41
                   </span>
 
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-1/2 top-3 flex h-[20px] w-[82px] -translate-x-1/2 items-center justify-end rounded-full bg-black/[0.09] px-2 dark:bg-white/[0.1]"
-                  >
-                    <span className="size-1.5 rounded-full bg-black/[0.22] dark:bg-white/[0.26]" />
-                  </span>
+                  {!isIslandOnPhone && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 top-3 flex h-[20px] w-[82px] -translate-x-1/2 items-center justify-end rounded-full bg-black/[0.09] px-2 dark:bg-white/[0.1]"
+                    >
+                      <span className="size-1.5 rounded-full bg-black/[0.22] dark:bg-white/[0.26]" />
+                    </span>
+                  )}
 
                   <div className="flex items-center gap-1.5 opacity-65" aria-hidden="true">
                     <span className="flex items-end gap-[1.5px]">
@@ -789,7 +798,7 @@ export function ComponentDetailClient({
                   animate={{ opacity: 1, height: 36 }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={DEVICE_MORPH_SPRING}
-                  className="relative flex shrink-0 items-center justify-between overflow-hidden px-5 text-[10.5px]"
+                  className="device-status-fade pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between overflow-hidden px-5 text-[10.5px]"
                 >
                   <div className="flex items-center gap-2 font-medium opacity-65 tabular-nums">
                     <span>9:41</span>
@@ -817,25 +826,30 @@ export function ComponentDetailClient({
 
             {/* Persistent Live Component Stage (Never Remounts on Device Switch!) */}
             <div
-              className={`flex min-h-0 flex-1 justify-center transition-[padding] duration-300 [align-items:safe_center] ${
-                isFullBleed
-                  ? "overflow-y-auto p-0"
+              className={`relative z-10 flex min-h-0 flex-1 justify-center transition-[padding] duration-300 [align-items:safe_center] ${
+                isIslandOnPhone
+                  ? "items-stretch overflow-hidden p-0"
+                  : isFullBleed
+                  ? `overflow-y-auto ${viewport === "mobile" ? "pt-12" : viewport === "tablet" ? "pt-9" : "p-0"}`
                   : viewport === "mobile"
-                    ? "overflow-auto px-3 py-5"
+                    ? "overflow-auto px-3 pb-5 pt-14"
                     : viewport === "tablet"
-                      ? "overflow-auto p-6"
+                      ? "overflow-auto px-6 pb-6 pt-11"
                       : "overflow-x-auto p-3 sm:p-10"
               }`}
             >
               <div
                 key={`${replayKey}-${stageSurface}`}
                 style={{ transform: `scale(${previewScale})` }}
-                className="flex w-full min-w-0 origin-center items-center justify-center transition-transform duration-200"
+                className={`flex w-full min-w-0 origin-center justify-center transition-transform duration-200 ${
+                  isIslandOnPhone ? "items-stretch" : "items-center"
+                }`}
               >
                 {renderRegistryPreview(item.slug, {
                   accentHex,
                   soundEnabled,
                   compact: viewport === "mobile" && SCALE_ON_PHONE.has(item.slug),
+                  onDevice: isIslandOnPhone,
                 })}
               </div>
             </div>
@@ -1414,7 +1428,7 @@ export function ComponentDetailClient({
                 <div className="single-tile flex min-w-0 flex-1 flex-col justify-between gap-2.5 px-4 py-3 text-[11.5px]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="shrink-0 text-muted-foreground">Writes to</span>
-                    <span className="truncate font-medium text-foreground">{item.files[0]}</span>
+                    <span className="truncate font-medium text-foreground">components/fade-ui/{item.slug}/</span>
                   </div>
 
                   <div className="flex items-center justify-between gap-3">
@@ -1529,38 +1543,44 @@ export function ComponentDetailClient({
                 </span>
               </div>
 
-              {/* Flat props list: stacked on phones, four columns when there is room */}
+              {/* Closed table with a tinted header; each prop stacks on narrow screens */}
               <div className="@container mt-3.5">
-                <dl className="divide-y divide-black/[0.06] border-y border-black/[0.06] dark:divide-white/[0.06] dark:border-white/[0.06]">
+                <div className="border border-black/[0.1] dark:border-white/[0.1]">
                   <div
                     aria-hidden="true"
-                    className="hidden grid-cols-[minmax(0,150px)_minmax(0,210px)_minmax(0,100px)_minmax(0,1fr)] gap-4 py-2 text-[11px] font-medium text-muted-foreground @min-[640px]:grid"
+                    className={`hidden bg-[#2563eb]/[0.07] text-[11px] font-semibold text-[#1d4ed8] @min-[640px]:grid dark:bg-[#2563eb]/[0.16] dark:text-[#93c5fd] ${PROP_COLUMNS}`}
                   >
-                    <span>Prop</span>
-                    <span>Type</span>
-                    <span>Default</span>
-                    <span>Description</span>
+                    {["Prop", "Type", "Default", "Description"].map((h) => (
+                      <span key={h} className="px-3.5 py-2.5">
+                        {h}
+                      </span>
+                    ))}
                   </div>
 
-                  {docs.props.map((prop) => (
-                    <div
-                      key={prop.name}
-                      className="grid grid-cols-1 gap-1.5 py-3 text-[12px] @min-[640px]:grid-cols-[minmax(0,150px)_minmax(0,210px)_minmax(0,100px)_minmax(0,1fr)] @min-[640px]:gap-4"
-                    >
-                      <dt className="break-words font-medium text-foreground">{prop.name}</dt>
-                      <dd className="break-words font-mono text-[11px] leading-[1.55] text-foreground/75">
-                        {prop.type}
-                      </dd>
-                      <dd className="break-words font-mono text-[11px] text-foreground/70">
-                        <span className="font-sans text-muted-foreground @min-[640px]:hidden">
-                          Default:{" "}
-                        </span>
-                        {prop.defaultValue === "undefined" ? "—" : prop.defaultValue}
-                      </dd>
-                      <dd className="leading-[1.58] text-muted-foreground">{prop.description}</dd>
-                    </div>
-                  ))}
-                </dl>
+                  <dl className="divide-y divide-black/[0.08] border-black/[0.08] @min-[640px]:border-t dark:divide-white/[0.08] dark:border-white/[0.08]">
+                    {docs.props.map((prop) => (
+                      <div
+                        key={prop.name}
+                        className={`flex flex-wrap text-[12px] @min-[640px]:grid @min-[640px]:divide-x @min-[640px]:divide-black/[0.08] dark:@min-[640px]:divide-white/[0.08] ${PROP_COLUMNS}`}
+                      >
+                        <dt className="w-full break-words bg-[#2563eb]/[0.07] px-3.5 py-2 font-semibold text-foreground @min-[640px]:w-auto @min-[640px]:bg-transparent @min-[640px]:py-3 dark:bg-[#2563eb]/[0.16] dark:@min-[640px]:bg-transparent">
+                          {prop.name}
+                        </dt>
+                        <dd className="w-full break-words px-3.5 pt-2.5 font-mono text-[11px] leading-[1.6] text-foreground/80 @min-[640px]:w-auto @min-[640px]:py-3">
+                          <span className="font-sans text-muted-foreground @min-[640px]:hidden">Type: </span>
+                          {prop.type}
+                        </dd>
+                        <dd className="w-full break-words px-3.5 pt-1 font-mono text-[11px] text-foreground/70 @min-[640px]:w-auto @min-[640px]:py-3">
+                          <span className="font-sans text-muted-foreground @min-[640px]:hidden">Default: </span>
+                          {prop.defaultValue === "undefined" ? "—" : prop.defaultValue}
+                        </dd>
+                        <dd className="w-full px-3.5 pb-3 pt-1.5 leading-[1.58] text-muted-foreground @min-[640px]:w-auto @min-[640px]:py-3">
+                          {prop.description}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </div>
             </section>
 
