@@ -342,12 +342,12 @@ export function ScheduleCanvas({
 
   return (
     /* EXACT AI WORKSPACE FLOATING PURE-WHITE / MATTE RIGHT SHEET */
-    <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-white md:my-1.5 md:mr-1.5 md:h-[calc(100%-12px)] md:rounded-[10px] md:shadow-[0_1px_2px_rgba(15,23,42,0.035)] md:ring-1 md:ring-black/[0.045] dark:bg-[#16161b] dark:shadow-none dark:ring-0">
+    <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-white @min-[700px]:my-1.5 @min-[700px]:mr-1.5 @min-[700px]:h-[calc(100%-12px)] @min-[700px]:rounded-[10px] @min-[700px]:shadow-[0_1px_2px_rgba(15,23,42,0.035)] @min-[700px]:ring-1 @min-[700px]:ring-black/[0.045] dark:bg-[#16161b] dark:shadow-none dark:ring-0">
       {/* Bayer 4x4 Silky Wave Aura — ZERO beam on load, ripples gently on interactions */}
       <DitherTopAura
         stamp={auraStamp}
         accentColor={auraColor}
-        roundedClassName="md:rounded-[10px]"
+        roundedClassName="@min-[700px]:rounded-[10px]"
       />
 
       {/* Minimal Top Toolbar */}
@@ -357,7 +357,7 @@ export function ScheduleCanvas({
             <h2 className="truncate text-[12.5px] font-medium tracking-[-0.02em] text-foreground">
               December 2026
             </h2>
-            <span className="hidden rounded-[5px] bg-black/[0.045] px-1.5 py-0.5 text-[9.5px] font-medium text-muted-foreground/85 tabular-nums sm:inline-block dark:bg-white/[0.06]">
+            <span className="hidden rounded-[5px] bg-black/[0.045] px-1.5 py-0.5 text-[9.5px] font-medium text-muted-foreground/85 tabular-nums @min-[640px]:inline-block dark:bg-white/[0.06]">
               IST · +5:30
             </span>
           </div>
@@ -444,7 +444,7 @@ export function ScheduleCanvas({
             whileTap={{ scale: 0.94 }}
             onClick={() => interactive && onOpenCreate()}
             style={{ backgroundColor: accentColor }}
-            className="hidden h-6.5 cursor-pointer items-center gap-1 rounded-[6.5px] px-2.5 text-[10.5px] font-medium text-white shadow-[0_1px_2px_rgba(37,99,235,0.24)] transition-opacity hover:opacity-92 sm:inline-flex"
+            className="hidden h-6.5 cursor-pointer items-center gap-1 rounded-[6.5px] px-2.5 text-[10.5px] font-medium text-white shadow-[0_1px_2px_rgba(37,99,235,0.24)] transition-opacity hover:opacity-92 @min-[640px]:inline-flex"
           >
             <Plus className="size-3" strokeWidth={2.2} />
             <span>New</span>
@@ -697,7 +697,7 @@ export function ScheduleCanvas({
                   </div>
 
                   {/* Quick Weekday Pills */}
-                  <div className="hidden items-center gap-1 sm:flex">
+                  <div className="hidden items-center gap-1 @min-[640px]:flex">
                     {WEEK_DAYS.map((d) => (
                       <button
                         key={d.index}
@@ -924,7 +924,7 @@ export function ScheduleCanvas({
 
                                 <div className="flex shrink-0 items-center gap-2.5">
                                   <AvatarStack attendees={ev.attendees} max={3} />
-                                  <span className="hidden items-center gap-1 rounded-[5px] bg-black/[0.04] px-1.5 py-0.5 text-[9.5px] text-muted-foreground tabular-nums sm:inline-flex dark:bg-white/[0.06]">
+                                  <span className="hidden items-center gap-1 rounded-[5px] bg-black/[0.04] px-1.5 py-0.5 text-[9.5px] text-muted-foreground tabular-nums @min-[640px]:inline-flex dark:bg-white/[0.06]">
                                     <Clock className="size-2.5" />
                                     {Math.round(ev.duration * 60)}m
                                   </span>

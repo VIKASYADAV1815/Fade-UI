@@ -244,7 +244,7 @@ export function ProvisionStep({
               <span className="truncate font-medium text-foreground">
                 HEAD · {workspaceName.trim() || "Workspace"} live
               </span>
-              <span className="hidden text-muted-foreground/75 sm:inline">
+              <span className="hidden text-muted-foreground/75 @min-[640px]:inline">
                 4/4 commits · {stackCount} modules · {teamCount + 1} seats · 504ms
               </span>
             </div>

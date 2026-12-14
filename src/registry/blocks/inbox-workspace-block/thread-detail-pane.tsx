@@ -363,12 +363,12 @@ export function ThreadDetailPane({
 
   return (
     /* EXACT AI WORKSPACE FLOATING PURE-WHITE SHEET: TIGHT 6PX MARGIN + 10PX RADIUS + SUBTLE RING */
-    <div className="relative flex h-full min-w-0 overflow-hidden bg-white md:my-1.5 md:mr-1.5 md:ml-0 md:h-[calc(100%-12px)] md:rounded-[10px] md:shadow-[0_1px_2px_rgba(15,23,42,0.035)] md:ring-1 md:ring-black/[0.045] dark:bg-[#16161b] dark:shadow-none dark:ring-0">
+    <div className="relative flex h-full min-w-0 overflow-hidden bg-white @min-[700px]:my-1.5 @min-[700px]:mr-1.5 @min-[700px]:ml-0 @min-[700px]:h-[calc(100%-12px)] @min-[700px]:rounded-[10px] @min-[700px]:shadow-[0_1px_2px_rgba(15,23,42,0.035)] @min-[700px]:ring-1 @min-[700px]:ring-black/[0.045] dark:bg-[#16161b] dark:shadow-none dark:ring-0">
       {/* Zero initial beam — Bayer 4x4 silky dither wave ONLY on triage / mode toggle / reply */}
       <DitherTopAura
         stamp={auraStamp}
         accentColor={thread?.streamDot || accentColor}
-        roundedClassName="md:rounded-[10px]"
+        roundedClassName="@min-[700px]:rounded-[10px]"
       />
 
       {!thread ? (
@@ -411,7 +411,7 @@ export function ThreadDetailPane({
 
               <div className="flex shrink-0 items-center gap-1">
                 {thread.status === "snoozed" && (
-                  <span className="hidden rounded-[5px] bg-amber-500/[0.12] px-1.5 py-[1px] text-[9px] font-medium text-amber-700 sm:inline dark:text-amber-300">
+                  <span className="hidden rounded-[5px] bg-amber-500/[0.12] px-1.5 py-[1px] text-[9px] font-medium text-amber-700 @min-[640px]:inline dark:text-amber-300">
                     Snoozed
                   </span>
                 )}
@@ -474,7 +474,7 @@ export function ThreadDetailPane({
                 maskImage:
                   "linear-gradient(to bottom, transparent 0%, black 5%, black 90%, transparent 100%)",
               }}
-              className="no-scrollbar flex-1 overflow-y-auto px-4 py-4 sm:px-6"
+              className="no-scrollbar flex-1 overflow-y-auto px-4 py-4 @min-[640px]:px-6"
             >
               <div className="mx-auto max-w-[530px] space-y-4">
                 {thread.messages.map((msg) => (
@@ -679,7 +679,7 @@ export function ThreadDetailPane({
                 animate={{ width: 214, opacity: 1 }}
                 exit={{ width: 0, opacity: 0 }}
                 transition={{ duration: 0.24, ease: SILK_EASE }}
-                className="relative z-10 hidden h-full shrink-0 flex-col justify-between overflow-hidden border-l border-black/[0.05] bg-[#fafbfc] p-3 lg:flex dark:border-white/[0.05] dark:bg-[#121217]"
+                className="relative z-10 hidden h-full shrink-0 flex-col justify-between overflow-hidden border-l border-black/[0.05] bg-[#fafbfc] p-3 @min-[740px]:flex dark:border-white/[0.05] dark:bg-[#121217]"
               >
                 <div className="space-y-3.5">
                   <div>

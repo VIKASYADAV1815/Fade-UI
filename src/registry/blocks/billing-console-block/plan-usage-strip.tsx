@@ -132,9 +132,9 @@ export function PlanUsageStrip({
   ];
 
   return (
-    <div className="grid shrink-0 grid-cols-1 gap-2 lg:grid-cols-12">
+    <div className="grid shrink-0 grid-cols-1 gap-2 @min-[740px]:grid-cols-12">
       {/* ARCHETYPE A (5 cols): Signature Double-Bezel Active Plan Card with Deep-Edge Bloom Aura */}
-      <div className="flex h-[176px] flex-col overflow-hidden rounded-[13px] bg-[#e5e7ee]/90 p-[3px] lg:col-span-5 dark:bg-[#14141a]">
+      <div className="flex h-[176px] flex-col overflow-hidden rounded-[13px] bg-[#e5e7ee]/90 p-[3px] @min-[740px]:col-span-5 dark:bg-[#14141a]">
         <div className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[10px] bg-white px-3 py-2.5 shadow-[0_2px_7px_-3px_rgba(15,23,42,0.09),0_1px_2px_rgba(15,23,42,0.04)] dark:bg-[#1c1c25] dark:shadow-none">
           {/* Zero beam initially — blended lighter wash + bouncing dithered micro-pixels ONLY on toggle! */}
           <DitherTopAura
@@ -289,7 +289,7 @@ export function PlanUsageStrip({
       </div>
 
       {/* ARCHETYPE B (7 cols): Borderless Precision Segmented Quota Card */}
-      <div className="flex h-[176px] flex-col justify-between overflow-hidden rounded-[12px] bg-white px-3.5 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-7 dark:bg-[#16161d] dark:shadow-none">
+      <div className="flex h-[176px] flex-col justify-between overflow-hidden rounded-[12px] bg-white px-3.5 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.04)] @min-[740px]:col-span-7 dark:bg-[#16161d] dark:shadow-none">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h4 className="text-[12px] font-medium tracking-[-0.014em] text-foreground">
@@ -300,7 +300,7 @@ export function PlanUsageStrip({
             </p>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="hidden rounded-[5.5px] bg-emerald-500/[0.09] px-1.5 py-[1.5px] text-[9px] font-medium text-emerald-700 sm:inline dark:bg-emerald-400/[0.12] dark:text-emerald-300">
+            <span className="hidden rounded-[5.5px] bg-emerald-500/[0.09] px-1.5 py-[1.5px] text-[9px] font-medium text-emerald-700 @min-[640px]:inline dark:bg-emerald-400/[0.12] dark:text-emerald-300">
               Healthy
             </span>
             <span className="rounded-[5.5px] bg-[#f3f4f7] px-2 py-[1.5px] text-[9.5px] font-medium text-foreground/80 tabular-nums dark:bg-[#22222d]">
@@ -323,7 +323,7 @@ export function PlanUsageStrip({
                     <span className="truncate font-medium text-foreground/90">
                       {meter.label}
                     </span>
-                    <span className="hidden text-[9px] text-muted-foreground/70 sm:inline">
+                    <span className="hidden text-[9px] text-muted-foreground/70 @min-[640px]:inline">
                       · {meterHints[idx]}
                     </span>
                   </div>

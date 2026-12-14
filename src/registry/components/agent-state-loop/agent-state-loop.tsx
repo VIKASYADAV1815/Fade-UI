@@ -459,513 +459,515 @@ export default function AgentStateLoop({
 
   return (
     /* PURE OPEN-CANVAS 2-PANE ARCHITECTURE — ZERO BOTTOM MOVING BAR, ZERO CHEAP FLAT GRID */
-    <div
-      className={cn(
-        "relative mx-auto flex w-full max-w-[688px] flex-col font-sans select-none",
-        className
-      )}
-    >
-      {/* MINIMAL FLOATING TOP HEADER */}
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
-        <div className="flex items-center gap-2">
-          <span className="text-[13px] font-medium tracking-[-0.018em] text-foreground">
-            Agent Loop
-          </span>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={
-                isBoot
-                  ? "boot"
-                  : isComplete
-                    ? "done"
-                    : showingVerifyError
-                      ? "err"
-                      : showingHealReturn
-                        ? "heal"
-                        : activeSpec.id
-              }
-              initial={{ opacity: 0, y: 2 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -2 }}
-              transition={{ duration: 0.18 }}
-              style={
-                !isBoot && !isComplete && !showingVerifyError && !showingHealReturn
-                  ? {
-                      backgroundColor: `color-mix(in srgb, ${activeSpec.color} 11%, transparent)`,
-                      color: activeSpec.color,
-                    }
-                  : undefined
-              }
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-[6px] px-2 py-[2.5px] text-[10.5px] font-medium",
-                isBoot && "bg-black/[0.045] text-muted-foreground dark:bg-white/[0.06]",
-                (showingVerifyError || showingHealReturn) &&
-                  "bg-rose-500/12 text-rose-600 dark:text-rose-400",
-                isComplete &&
-                  "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
-              )}
-            >
-              {isComplete ? (
-                <Check className="size-3" strokeWidth={2.4} />
-              ) : (
-                <MiniSpinner />
-              )}
-              <span>
-                {isBoot
-                  ? "Mapping loop..."
-                  : isComplete
-                    ? "Verified · Shipped"
-                    : showingVerifyError
-                      ? "Assertion failed · looping"
-                      : showingHealReturn
-                        ? "Self-healing retry 2×"
-                        : activeSpec.activeTitle}
-              </span>
-            </motion.span>
-          </AnimatePresence>
-        </div>
-
-        {/* Clean Gliding Mode Switch */}
-        <div className="relative flex items-center rounded-[7px] bg-black/[0.045] p-0.5 dark:bg-white/[0.06]">
-          {(
-            [
-              { id: "heal", label: "Self-heal loop" },
-              { id: "direct", label: "Direct pass" },
-            ] as const
-          ).map((opt) => {
-            const active = mode === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleModeSwitch(opt.id)}
+    <div className="@container w-full">
+      <div
+        className={cn(
+          "relative mx-auto flex w-full max-w-[688px] flex-col font-sans select-none",
+          className
+        )}
+      >
+        {/* MINIMAL FLOATING TOP HEADER */}
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+          <div className="flex items-center gap-2">
+            <span className="text-[13px] font-medium tracking-[-0.018em] text-foreground">
+              Agent Loop
+            </span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={
+                  isBoot
+                    ? "boot"
+                    : isComplete
+                      ? "done"
+                      : showingVerifyError
+                        ? "err"
+                        : showingHealReturn
+                          ? "heal"
+                          : activeSpec.id
+                }
+                initial={{ opacity: 0, y: 2 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -2 }}
+                transition={{ duration: 0.18 }}
+                style={
+                  !isBoot && !isComplete && !showingVerifyError && !showingHealReturn
+                    ? {
+                        backgroundColor: `color-mix(in srgb, ${activeSpec.color} 11%, transparent)`,
+                        color: activeSpec.color,
+                      }
+                    : undefined
+                }
                 className={cn(
-                  "relative h-5.5 cursor-pointer rounded-[5px] px-2 text-[10px] font-medium transition-colors",
-                  active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                  "inline-flex items-center gap-1.5 rounded-[6px] px-2 py-[2.5px] text-[10.5px] font-medium",
+                  isBoot && "bg-black/[0.045] text-muted-foreground dark:bg-white/[0.06]",
+                  (showingVerifyError || showingHealReturn) &&
+                    "bg-rose-500/12 text-rose-600 dark:text-rose-400",
+                  isComplete &&
+                    "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
                 )}
               >
-                {active && (
-                  <motion.span
-                    layoutId={`${uid}-loopmode`}
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="pointer-events-none absolute inset-0 rounded-[5px] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] dark:bg-[#222228]"
-                  />
+                {isComplete ? (
+                  <Check className="size-3" strokeWidth={2.4} />
+                ) : (
+                  <MiniSpinner />
                 )}
-                <span className="relative z-10">{opt.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                <span>
+                  {isBoot
+                    ? "Mapping loop..."
+                    : isComplete
+                      ? "Verified · Shipped"
+                      : showingVerifyError
+                        ? "Assertion failed · looping"
+                        : showingHealReturn
+                          ? "Self-healing retry 2×"
+                          : activeSpec.activeTitle}
+                </span>
+              </motion.span>
+            </AnimatePresence>
+          </div>
 
-      {/* 2-COLUMN SYNCHRONIZED LOOP CIRCUIT (LEFT) + LIVE STREAMING TOOL INSPECTOR (RIGHT) */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[266px_1fr]">
-        {/* LEFT: VERTICAL STATE SPINE WITH CURVED SELF-HEAL RETURN ARC */}
-        <div className="relative pl-[34px]" style={{ minHeight: STATES.length * ROW_H }}>
-          {/* Precision SVG Circuit Spine + Left Return Loop Arc (Verify -> Patch) */}
-          <svg
-            aria-hidden="true"
-            width={34}
-            height={STATES.length * ROW_H}
-            viewBox={`0 0 34 ${STATES.length * ROW_H}`}
-            className="pointer-events-none absolute left-0 top-0 overflow-visible"
-            fill="none"
-          >
-            {/* Quiet Vertical Spine */}
-            <line
-              x1="24"
-              y1={rowCenter(0)}
-              x2="24"
-              y2={rowCenter(STATES.length - 1)}
-              className="stroke-black/[0.1] dark:stroke-white/[0.1]"
-              strokeWidth="1.25"
-            />
-
-            {/* Curved Left Self-Heal Return Arc: Verify (idx 3) -> Patch (idx 2) */}
-            <motion.path
-              d={`M 24 ${rowCenter(3)} C 4 ${rowCenter(3)}, 4 ${rowCenter(2)}, 22 ${rowCenter(2)}`}
-              stroke={showHealLoopPath ? "#e11d48" : "currentColor"}
-              strokeOpacity={showHealLoopPath ? 0.8 : 0.14}
-              strokeWidth={showHealLoopPath ? 1.4 : 1.15}
-              strokeDasharray={showHealLoopPath ? undefined : "3 3"}
-              strokeLinecap="round"
-              initial={false}
-              animate={{ pathLength: showHealLoopPath ? 1 : 1 }}
-              className={!showHealLoopPath ? "text-foreground" : undefined}
-            />
-
-            {/* Curvature-Aware Razor Tapered Rose Comet Along Return Arc During Self-Heal */}
-            {showingHealReturn && (
-              <CurvatureBeam
-                d={`M 24 ${rowCenter(3)} C 4 ${rowCenter(3)}, 4 ${rowCenter(2)}, 22 ${rowCenter(2)}`}
-                color="#f43f5e"
-                duration={0.95}
-                repeatDelay={0.25}
-                emphasized
-                curveSlowdown={20}
-                tailLength={34}
-              />
-            )}
-
-            {/* Spine Node Dots */}
-            {STATES.map((st, idx) => {
-              const reached = visits[st.id] > 0;
-              const isCurrent = !isBoot && activeNodeId === st.id;
-              const dotCol =
-                showingVerifyError && st.id === "verify"
-                  ? "#e11d48"
-                  : showingHealReturn && st.id === "patch"
-                    ? "#e11d48"
-                    : st.color;
-
-              return (
-                <g key={st.id}>
-                  {isCurrent && !isComplete && (
-                    <motion.circle
-                      cx="24"
-                      cy={rowCenter(idx)}
-                      r="4"
-                      stroke={dotCol}
-                      strokeWidth="1.2"
-                      initial={{ r: 3.5, opacity: 0.75 }}
-                      animate={{ r: 9.5, opacity: 0 }}
-                      transition={{ duration: 1.15, repeat: Infinity, ease: "easeOut" }}
-                    />
-                  )}
-                  <circle
-                    cx="24"
-                    cy={rowCenter(idx)}
-                    r={isCurrent ? 3.8 : 2.9}
-                    fill={reached || isCurrent ? dotCol : "currentColor"}
-                    fillOpacity={reached || isCurrent ? 1 : 0.2}
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    className="text-background dark:text-[#0b0b0d]"
-                  />
-                </g>
-              );
-            })}
-          </svg>
-
-          {/* Tiny Return Loop Counter Badge ON the Curved Arc */}
-          <span
-            style={{ left: 9, top: (rowCenter(2) + rowCenter(3)) / 2 }}
-            className={cn(
-              "pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border bg-white px-1 py-[0.5px] text-[8.5px] font-semibold tabular-nums transition-colors dark:border-transparent dark:bg-[#1e1e24]",
-              showHealLoopPath
-                ? "border-rose-500/35 text-rose-600 dark:text-rose-400"
-                : "border-black/[0.08] text-muted-foreground/50"
-            )}
-          >
-            {loopCount}×
-          </span>
-
-          {/* 5 Vertical State Nodes */}
-          <div className="flex flex-col">
-            {STATES.map((st, idx) => {
-              const vCount = visits[st.id];
-              const isReached = vCount > 0;
-              const isCurrent = !isBoot && activeNodeId === st.id;
-              const isNodeErr = showingVerifyError && st.id === "verify";
-              const isNodeHeal = showingHealReturn && st.id === "patch";
-
-              if (isBoot) {
-                return (
-                  <div
-                    key={`sk-${st.id}`}
-                    style={{ height: ROW_H }}
-                    className="flex items-center px-2"
-                  >
-                    <div className="relative h-9 w-full overflow-hidden rounded-[10px] bg-black/[0.045] dark:bg-white/[0.05]">
-                      <motion.span
-                        aria-hidden="true"
-                        animate={{ x: ["-100%", "220%"] }}
-                        transition={{
-                          duration: 1.2,
-                          repeat: Infinity,
-                          delay: idx * 0.08,
-                          ease: "easeInOut",
-                        }}
-                        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/75 to-transparent dark:via-white/[0.1]"
-                      />
-                    </div>
-                  </div>
-                );
-              }
-
+          {/* Clean Gliding Mode Switch */}
+          <div className="relative flex items-center rounded-[7px] bg-black/[0.045] p-0.5 dark:bg-white/[0.06]">
+            {(
+              [
+                { id: "heal", label: "Self-heal loop" },
+                { id: "direct", label: "Direct pass" },
+              ] as const
+            ).map((opt) => {
+              const active = mode === opt.id;
               return (
                 <button
-                  key={st.id}
-                  ref={st.id === "verify" ? verifyRowRef : undefined}
+                  key={opt.id}
                   type="button"
-                  onClick={() => {
-                    if (!interactive) return;
-                    if (soundEnabled) playSound("tick");
-                    setSelectedId((prev) => (prev === st.id ? null : st.id));
-                  }}
-                  style={{ height: ROW_H }}
+                  onClick={() => handleModeSwitch(opt.id)}
                   className={cn(
-                    "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[11px] px-2.5 text-left transition-opacity duration-200 outline-none",
-                    !isReached && !isCurrent && "opacity-48 hover:opacity-80"
+                    "relative h-5.5 cursor-pointer rounded-[5px] px-2 text-[10px] font-medium transition-colors",
+                    active
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {/* Smooth Gliding Shared-Element Active Card */}
-                  {isCurrent && (
+                  {active && (
                     <motion.span
-                      layoutId={`${uid}-active-row`}
-                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="pointer-events-none absolute inset-y-[3px] inset-x-0 rounded-[11px] border border-black/[0.08] bg-white shadow-[0_6px_18px_-10px_rgba(15,23,42,0.14),0_1px_2px_rgba(15,23,42,0.04)] dark:border-transparent dark:bg-[#19191f] dark:shadow-none"
+                      layoutId={`${uid}-loopmode`}
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="pointer-events-none absolute inset-0 rounded-[5px] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] dark:bg-[#222228]"
                     />
                   )}
-
-                  <div className="relative z-10 flex min-w-0 items-center gap-2">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-[7px] bg-black/[0.04] dark:bg-white/[0.06]">
-                      <StateGlyph
-                        id={st.id}
-                        color={st.color}
-                        isError={isNodeErr}
-                        isHealing={isNodeHeal}
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <ShimmerHeadline
-                        text={st.title}
-                        active={isCurrent && !isComplete && !selectedId}
-                      />
-                      <span className="block truncate text-[10px] text-muted-foreground/80">
-                        {isNodeErr
-                          ? "1 spec failed · auth.spec.ts"
-                          : isNodeHeal
-                            ? "Re-patching flaky mock"
-                            : st.subtitle}
-                      </span>
-                    </div>
-                  </div>
-
-                  <span className="relative z-10 shrink-0 text-[10px] font-medium text-muted-foreground/75 tabular-nums">
-                    {vCount > 1 ? (
-                      <span className="rounded-[4px] bg-rose-500/10 px-1 py-[0.5px] text-rose-600 dark:text-rose-400">
-                        {vCount}×
-                      </span>
-                    ) : isReached && !isCurrent ? (
-                      <Check className="size-3 text-emerald-500" strokeWidth={2.3} />
-                    ) : isCurrent && !isComplete ? (
-                      <MiniSpinner className="text-foreground/70" />
-                    ) : (
-                      st.duration
-                    )}
-                  </span>
+                  <span className="relative z-10">{opt.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* RIGHT: DETAILED LIVE MORPHING TOOL & TRACE INSPECTOR CARD */}
-        <div className="relative flex min-h-[260px] flex-col justify-between overflow-visible rounded-[14px] border border-black/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_12px_30px_-16px_rgba(15,23,42,0.08)] dark:border-transparent dark:bg-[#141416] dark:shadow-none">
-          {/* Microscopic 52-Mote Rose Mist Evaporation When Self-Heal Dissolves the Failure */}
-          {showingHealReturn && (
-            <span
-              key={`heal-mist-${evapKey}`}
+        {/* 2-COLUMN SYNCHRONIZED LOOP CIRCUIT (LEFT) + LIVE STREAMING TOOL INSPECTOR (RIGHT) */}
+        <div className="grid grid-cols-1 gap-4 @min-[768px]:grid-cols-[266px_1fr]">
+          {/* LEFT: VERTICAL STATE SPINE WITH CURVED SELF-HEAL RETURN ARC */}
+          <div className="relative pl-[34px]" style={{ minHeight: STATES.length * ROW_H }}>
+            {/* Precision SVG Circuit Spine + Left Return Loop Arc (Verify -> Patch) */}
+            <svg
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-40 overflow-visible"
+              width={34}
+              height={STATES.length * ROW_H}
+              viewBox={`0 0 34 ${STATES.length * ROW_H}`}
+              className="pointer-events-none absolute left-0 top-0 overflow-visible"
+              fill="none"
             >
-              {HEAL_MOTES.map((m, idx) => (
-                <motion.span
-                  key={idx}
-                  initial={{ opacity: 0.92, x: 0, y: 0, scale: 1 }}
-                  animate={{ opacity: 0, x: m.dx, y: m.dy, scale: 0.12 }}
-                  transition={{
-                    duration: m.duration,
-                    delay: m.delay,
-                    ease: SILK_EASE,
-                  }}
-                  style={{
-                    left: `${m.leftPct}%`,
-                    top: `${m.topPct}%`,
-                    width: m.size,
-                    height: m.size,
-                    backgroundColor: "#f43f5e",
-                  }}
-                  className="absolute rounded-full"
-                />
-              ))}
-            </span>
-          )}
+              {/* Quiet Vertical Spine */}
+              <line
+                x1="24"
+                y1={rowCenter(0)}
+                x2="24"
+                y2={rowCenter(STATES.length - 1)}
+                className="stroke-black/[0.1] dark:stroke-white/[0.1]"
+                strokeWidth="1.25"
+              />
 
-          <AnimatePresence mode="wait" initial={false}>
-            {isBoot ? (
-              <motion.div
-                key="ins-skel"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
-                className="space-y-3"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="h-4 w-32 rounded-[5px] bg-black/[0.06] dark:bg-white/[0.07]" />
-                  <div className="h-4 w-16 rounded-[5px] bg-black/[0.045] dark:bg-white/[0.05]" />
-                </div>
-                {[0, 1, 2].map((r) => (
-                  <div
-                    key={r}
-                    className="relative h-8 w-full overflow-hidden rounded-[8px] bg-black/[0.04] dark:bg-white/[0.045]"
-                  >
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{ x: ["-100%", "220%"] }}
-                      transition={{
-                        duration: 1.2,
-                        repeat: Infinity,
-                        delay: r * 0.1,
-                        ease: "easeInOut",
-                      }}
-                      className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/75 to-transparent dark:via-white/[0.1]"
+              {/* Curved Left Self-Heal Return Arc: Verify (idx 3) -> Patch (idx 2) */}
+              <motion.path
+                d={`M 24 ${rowCenter(3)} C 4 ${rowCenter(3)}, 4 ${rowCenter(2)}, 22 ${rowCenter(2)}`}
+                stroke={showHealLoopPath ? "#e11d48" : "currentColor"}
+                strokeOpacity={showHealLoopPath ? 0.8 : 0.14}
+                strokeWidth={showHealLoopPath ? 1.4 : 1.15}
+                strokeDasharray={showHealLoopPath ? undefined : "3 3"}
+                strokeLinecap="round"
+                initial={false}
+                animate={{ pathLength: showHealLoopPath ? 1 : 1 }}
+                className={!showHealLoopPath ? "text-foreground" : undefined}
+              />
+
+              {/* Curvature-Aware Razor Tapered Rose Comet Along Return Arc During Self-Heal */}
+              {showingHealReturn && (
+                <CurvatureBeam
+                  d={`M 24 ${rowCenter(3)} C 4 ${rowCenter(3)}, 4 ${rowCenter(2)}, 22 ${rowCenter(2)}`}
+                  color="#f43f5e"
+                  duration={0.95}
+                  repeatDelay={0.25}
+                  emphasized
+                  curveSlowdown={20}
+                  tailLength={34}
+                />
+              )}
+
+              {/* Spine Node Dots */}
+              {STATES.map((st, idx) => {
+                const reached = visits[st.id] > 0;
+                const isCurrent = !isBoot && activeNodeId === st.id;
+                const dotCol =
+                  showingVerifyError && st.id === "verify"
+                    ? "#e11d48"
+                    : showingHealReturn && st.id === "patch"
+                      ? "#e11d48"
+                      : st.color;
+
+                return (
+                  <g key={st.id}>
+                    {isCurrent && !isComplete && (
+                      <motion.circle
+                        cx="24"
+                        cy={rowCenter(idx)}
+                        r="4"
+                        stroke={dotCol}
+                        strokeWidth="1.2"
+                        initial={{ r: 3.5, opacity: 0.75 }}
+                        animate={{ r: 9.5, opacity: 0 }}
+                        transition={{ duration: 1.15, repeat: Infinity, ease: "easeOut" }}
+                      />
+                    )}
+                    <circle
+                      cx="24"
+                      cy={rowCenter(idx)}
+                      r={isCurrent ? 3.8 : 2.9}
+                      fill={reached || isCurrent ? dotCol : "currentColor"}
+                      fillOpacity={reached || isCurrent ? 1 : 0.2}
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      className="text-background dark:text-[#0b0b0d]"
                     />
-                  </div>
-                ))}
-              </motion.div>
-            ) : (
-              <motion.div
-                key={`ins-${activeSpec.id}-${showingVerifyError ? "err" : showingHealReturn ? "heal" : visits[activeSpec.id]}`}
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -5 }}
-                transition={{ duration: 0.24, ease: SILK_EASE }}
-                className="flex h-full flex-col justify-between gap-3"
-              >
-                <div>
-                  {/* Inspector Header */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="grid size-6 shrink-0 place-items-center rounded-[7px] bg-black/[0.045] dark:bg-white/[0.07]">
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Tiny Return Loop Counter Badge ON the Curved Arc */}
+            <span
+              style={{ left: 9, top: (rowCenter(2) + rowCenter(3)) / 2 }}
+              className={cn(
+                "pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border bg-white px-1 py-[0.5px] text-[8.5px] font-semibold tabular-nums transition-colors dark:border-transparent dark:bg-[#1e1e24]",
+                showHealLoopPath
+                  ? "border-rose-500/35 text-rose-600 dark:text-rose-400"
+                  : "border-black/[0.08] text-muted-foreground/50"
+              )}
+            >
+              {loopCount}×
+            </span>
+
+            {/* 5 Vertical State Nodes */}
+            <div className="flex flex-col">
+              {STATES.map((st, idx) => {
+                const vCount = visits[st.id];
+                const isReached = vCount > 0;
+                const isCurrent = !isBoot && activeNodeId === st.id;
+                const isNodeErr = showingVerifyError && st.id === "verify";
+                const isNodeHeal = showingHealReturn && st.id === "patch";
+
+                if (isBoot) {
+                  return (
+                    <div
+                      key={`sk-${st.id}`}
+                      style={{ height: ROW_H }}
+                      className="flex items-center px-2"
+                    >
+                      <div className="relative h-9 w-full overflow-hidden rounded-[10px] bg-black/[0.045] dark:bg-white/[0.05]">
+                        <motion.span
+                          aria-hidden="true"
+                          animate={{ x: ["-100%", "220%"] }}
+                          transition={{
+                            duration: 1.2,
+                            repeat: Infinity,
+                            delay: idx * 0.08,
+                            ease: "easeInOut",
+                          }}
+                          className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/75 to-transparent dark:via-white/[0.1]"
+                        />
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <button
+                    key={st.id}
+                    ref={st.id === "verify" ? verifyRowRef : undefined}
+                    type="button"
+                    onClick={() => {
+                      if (!interactive) return;
+                      if (soundEnabled) playSound("tick");
+                      setSelectedId((prev) => (prev === st.id ? null : st.id));
+                    }}
+                    style={{ height: ROW_H }}
+                    className={cn(
+                      "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[11px] px-2.5 text-left transition-opacity duration-200 outline-none",
+                      !isReached && !isCurrent && "opacity-48 hover:opacity-80"
+                    )}
+                  >
+                    {/* Smooth Gliding Shared-Element Active Card */}
+                    {isCurrent && (
+                      <motion.span
+                        layoutId={`${uid}-active-row`}
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className="pointer-events-none absolute inset-y-[3px] inset-x-0 rounded-[11px] border border-black/[0.08] bg-white shadow-[0_6px_18px_-10px_rgba(15,23,42,0.14),0_1px_2px_rgba(15,23,42,0.04)] dark:border-transparent dark:bg-[#19191f] dark:shadow-none"
+                      />
+                    )}
+
+                    <div className="relative z-10 flex min-w-0 items-center gap-2">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-[7px] bg-black/[0.04] dark:bg-white/[0.06]">
                         <StateGlyph
-                          id={activeSpec.id}
-                          color={activeSpec.color}
-                          isError={showingVerifyError}
-                          isHealing={showingHealReturn}
+                          id={st.id}
+                          color={st.color}
+                          isError={isNodeErr}
+                          isHealing={isNodeHeal}
                         />
                       </span>
-                      <ShimmerHeadline
-                        text={
-                          showingVerifyError
-                            ? "AssertionError in auth.spec.ts"
-                            : showingHealReturn
-                              ? "Self-Healing Flaky Clock Mock"
-                              : activeSpec.title
-                        }
-                        active={!isComplete && !selectedId}
+                      <div className="min-w-0">
+                        <ShimmerHeadline
+                          text={st.title}
+                          active={isCurrent && !isComplete && !selectedId}
+                        />
+                        <span className="block truncate text-[10px] text-muted-foreground/80">
+                          {isNodeErr
+                            ? "1 spec failed · auth.spec.ts"
+                            : isNodeHeal
+                              ? "Re-patching flaky mock"
+                              : st.subtitle}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span className="relative z-10 shrink-0 text-[10px] font-medium text-muted-foreground/75 tabular-nums">
+                      {vCount > 1 ? (
+                        <span className="rounded-[4px] bg-rose-500/10 px-1 py-[0.5px] text-rose-600 dark:text-rose-400">
+                          {vCount}×
+                        </span>
+                      ) : isReached && !isCurrent ? (
+                        <Check className="size-3 text-emerald-500" strokeWidth={2.3} />
+                      ) : isCurrent && !isComplete ? (
+                        <MiniSpinner className="text-foreground/70" />
+                      ) : (
+                        st.duration
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* RIGHT: DETAILED LIVE MORPHING TOOL & TRACE INSPECTOR CARD */}
+          <div className="relative flex min-h-[260px] flex-col justify-between overflow-visible rounded-[14px] border border-black/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_12px_30px_-16px_rgba(15,23,42,0.08)] dark:border-transparent dark:bg-[#141416] dark:shadow-none">
+            {/* Microscopic 52-Mote Rose Mist Evaporation When Self-Heal Dissolves the Failure */}
+            {showingHealReturn && (
+              <span
+                key={`heal-mist-${evapKey}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-40 overflow-visible"
+              >
+                {HEAL_MOTES.map((m, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={{ opacity: 0.92, x: 0, y: 0, scale: 1 }}
+                    animate={{ opacity: 0, x: m.dx, y: m.dy, scale: 0.12 }}
+                    transition={{
+                      duration: m.duration,
+                      delay: m.delay,
+                      ease: SILK_EASE,
+                    }}
+                    style={{
+                      left: `${m.leftPct}%`,
+                      top: `${m.topPct}%`,
+                      width: m.size,
+                      height: m.size,
+                      backgroundColor: "#f43f5e",
+                    }}
+                    className="absolute rounded-full"
+                  />
+                ))}
+              </span>
+            )}
+
+            <AnimatePresence mode="wait" initial={false}>
+              {isBoot ? (
+                <motion.div
+                  key="ins-skel"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="space-y-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="h-4 w-32 rounded-[5px] bg-black/[0.06] dark:bg-white/[0.07]" />
+                    <div className="h-4 w-16 rounded-[5px] bg-black/[0.045] dark:bg-white/[0.05]" />
+                  </div>
+                  {[0, 1, 2].map((r) => (
+                    <div
+                      key={r}
+                      className="relative h-8 w-full overflow-hidden rounded-[8px] bg-black/[0.04] dark:bg-white/[0.045]"
+                    >
+                      <motion.span
+                        aria-hidden="true"
+                        animate={{ x: ["-100%", "220%"] }}
+                        transition={{
+                          duration: 1.2,
+                          repeat: Infinity,
+                          delay: r * 0.1,
+                          ease: "easeInOut",
+                        }}
+                        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/75 to-transparent dark:via-white/[0.1]"
                       />
                     </div>
-                    <span className="rounded-[5px] bg-black/[0.045] px-1.5 py-[1.5px] text-[10px] font-medium text-muted-foreground dark:bg-white/[0.07]">
-                      {activeSpec.model}
-                    </span>
-                  </div>
-
-                  {/* Live Failure Diagnostic Banner (Appears on Verify Pass 1, Dissolves on Self-Heal) */}
-                  {showingVerifyError && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, x: [0, -3, 3, -1.5, 1.5, 0], scale: 1 }}
-                      transition={{ duration: 0.34 }}
-                      className="mt-3 rounded-[9px] bg-rose-500/[0.09] px-3 py-2 text-[11px] text-rose-700 dark:bg-rose-500/[0.14] dark:text-rose-300"
-                    >
-                      <span className="font-medium">Expected expiry delta &lt; 50ms, got 142ms</span>
-                      <span className="mt-0.5 block opacity-80">
-                        <StreamWords
-                          text="Routing back to Apply Tool Edits via Self-Heal loop (1×)..."
-                          animate={interactive}
-                          wordDelay={0.042}
-                          showCursor
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`ins-${activeSpec.id}-${showingVerifyError ? "err" : showingHealReturn ? "heal" : visits[activeSpec.id]}`}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: 0.24, ease: SILK_EASE }}
+                  className="flex h-full flex-col justify-between gap-3"
+                >
+                  <div>
+                    {/* Inspector Header */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="grid size-6 shrink-0 place-items-center rounded-[7px] bg-black/[0.045] dark:bg-white/[0.07]">
+                          <StateGlyph
+                            id={activeSpec.id}
+                            color={activeSpec.color}
+                            isError={showingVerifyError}
+                            isHealing={showingHealReturn}
+                          />
+                        </span>
+                        <ShimmerHeadline
+                          text={
+                            showingVerifyError
+                              ? "AssertionError in auth.spec.ts"
+                              : showingHealReturn
+                                ? "Self-Healing Flaky Clock Mock"
+                                : activeSpec.title
+                          }
+                          active={!isComplete && !selectedId}
                         />
+                      </div>
+                      <span className="rounded-[5px] bg-black/[0.045] px-1.5 py-[1.5px] text-[10px] font-medium text-muted-foreground dark:bg-white/[0.07]">
+                        {activeSpec.model}
                       </span>
-                    </motion.div>
-                  )}
+                    </div>
 
-                  {/* Detailed Progressive Sub-Operations */}
-                  <div className="mt-3 space-y-1.5">
-                    {displayedSubSteps.map((sub, sIdx) => {
-                      const isLastAndRunning =
-                        !isComplete && !selectedId && sIdx === displayedSubSteps.length - 1;
-                      return (
-                        <motion.div
-                          key={sub.label}
-                          initial={{ opacity: 0, x: -4 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{
-                            duration: 0.24,
-                            delay: sIdx * 0.09,
-                            ease: SILK_EASE,
-                          }}
-                          className="flex items-center justify-between gap-2 rounded-[8px] bg-black/[0.025] px-2.5 py-1.5 text-[11.5px] dark:bg-white/[0.035]"
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            {isLastAndRunning ? (
-                              <MiniSpinner
-                                className="text-foreground/75"
-                              />
-                            ) : (
-                              <Check
-                                className="size-3 shrink-0 text-emerald-500"
-                                strokeWidth={2.3}
-                              />
-                            )}
-                            <span className="truncate text-foreground/85">
-                              <StreamWords
-                                key={`sub-${activeSpec.id}-${sub.label}`}
-                                text={sub.label}
-                                animate={interactive}
-                                wordDelay={0.036}
-                                startDelay={sIdx * 0.14}
-                                showCursor={isLastAndRunning}
-                              />
-                            </span>
-                          </span>
-                          <span className="shrink-0 text-[10px] text-muted-foreground/75 tabular-nums">
-                            <MorphText text={sub.meta} />
-                          </span>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Bottom File Chips & Telemetry Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.055] pt-2.5 dark:border-white/[0.055]">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {activeSpec.files.map((f) => (
-                      <span
-                        key={f}
-                        className="inline-flex items-center gap-1 rounded-[5px] bg-black/[0.045] px-1.5 py-[2px] text-[10px] text-muted-foreground dark:bg-white/[0.06]"
+                    {/* Live Failure Diagnostic Banner (Appears on Verify Pass 1, Dissolves on Self-Heal) */}
+                    {showingVerifyError && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.98 }}
+                        animate={{ opacity: 1, x: [0, -3, 3, -1.5, 1.5, 0], scale: 1 }}
+                        transition={{ duration: 0.34 }}
+                        className="mt-3 rounded-[9px] bg-rose-500/[0.09] px-3 py-2 text-[11px] text-rose-700 dark:bg-rose-500/[0.14] dark:text-rose-300"
                       >
-                        <FileCode2 className="size-2.5 opacity-65" />
-                        <span>{f}</span>
-                      </span>
-                    ))}
+                        <span className="font-medium">Expected expiry delta &lt; 50ms, got 142ms</span>
+                        <span className="mt-0.5 block opacity-80">
+                          <StreamWords
+                            text="Routing back to Apply Tool Edits via Self-Heal loop (1×)..."
+                            animate={interactive}
+                            wordDelay={0.042}
+                            showCursor
+                          />
+                        </span>
+                      </motion.div>
+                    )}
+
+                    {/* Detailed Progressive Sub-Operations */}
+                    <div className="mt-3 space-y-1.5">
+                      {displayedSubSteps.map((sub, sIdx) => {
+                        const isLastAndRunning =
+                          !isComplete && !selectedId && sIdx === displayedSubSteps.length - 1;
+                        return (
+                          <motion.div
+                            key={sub.label}
+                            initial={{ opacity: 0, x: -4 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.24,
+                              delay: sIdx * 0.09,
+                              ease: SILK_EASE,
+                            }}
+                            className="flex items-center justify-between gap-2 rounded-[8px] bg-black/[0.025] px-2.5 py-1.5 text-[11.5px] dark:bg-white/[0.035]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              {isLastAndRunning ? (
+                                <MiniSpinner
+                                  className="text-foreground/75"
+                                />
+                              ) : (
+                                <Check
+                                  className="size-3 shrink-0 text-emerald-500"
+                                  strokeWidth={2.3}
+                                />
+                              )}
+                              <span className="truncate text-foreground/85">
+                                <StreamWords
+                                  key={`sub-${activeSpec.id}-${sub.label}`}
+                                  text={sub.label}
+                                  animate={interactive}
+                                  wordDelay={0.036}
+                                  startDelay={sIdx * 0.14}
+                                  showCursor={isLastAndRunning}
+                                />
+                              </span>
+                            </span>
+                            <span className="shrink-0 text-[10px] text-muted-foreground/75 tabular-nums">
+                              <MorphText text={sub.meta} />
+                            </span>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[10.5px] text-muted-foreground tabular-nums">
-                    {activeSpec.diff && (
-                      <span className="inline-flex items-center gap-1 font-medium">
-                        <span className="text-emerald-600 dark:text-emerald-400">
-                          +{activeSpec.diff.added}
+                  {/* Bottom File Chips & Telemetry Footer */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.055] pt-2.5 dark:border-white/[0.055]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {activeSpec.files.map((f) => (
+                        <span
+                          key={f}
+                          className="inline-flex items-center gap-1 rounded-[5px] bg-black/[0.045] px-1.5 py-[2px] text-[10px] text-muted-foreground dark:bg-white/[0.06]"
+                        >
+                          <FileCode2 className="size-2.5 opacity-65" />
+                          <span>{f}</span>
                         </span>
-                        <span className="text-rose-600 dark:text-rose-400">
-                          −{activeSpec.diff.removed}
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2 text-[10.5px] text-muted-foreground tabular-nums">
+                      {activeSpec.diff && (
+                        <span className="inline-flex items-center gap-1 font-medium">
+                          <span className="text-emerald-600 dark:text-emerald-400">
+                            +{activeSpec.diff.added}
+                          </span>
+                          <span className="text-rose-600 dark:text-rose-400">
+                            −{activeSpec.diff.removed}
+                          </span>
                         </span>
-                      </span>
-                    )}
-                    <MorphText text={activeSpec.tokens} />
-                    <span className="opacity-35">·</span>
-                    <MorphText text={activeSpec.duration} />
+                      )}
+                      <MorphText text={activeSpec.tokens} />
+                      <span className="opacity-35">·</span>
+                      <MorphText text={activeSpec.duration} />
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </div>

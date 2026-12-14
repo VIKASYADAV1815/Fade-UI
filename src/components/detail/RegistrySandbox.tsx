@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Blocks, Cpu, GitBranch, Layers, LayoutTemplate } from "lucide-react";
 import {
   AgentApprovalGate,
@@ -38,6 +38,7 @@ import {
   TagInput,
   TaskManagerBlock,
 } from "@/registry/components";
+import { FitPreview } from "@/components/preview/FitPreview";
 
 export interface PropDocRow {
   name: string;
@@ -96,105 +97,53 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "calendar-schedule-block": "#2563eb",
 };
 
-function AutoFitPreview({
-  naturalWidth,
-  naturalHeight,
-  maxScale = 1,
-  children,
-}: {
-  naturalWidth: number;
-  naturalHeight: number;
-  maxScale?: number;
-  children: ReactNode;
-}) {
-  const hostRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(() => Math.min(maxScale, 300 / naturalWidth));
-
-  useEffect(() => {
-    const el = hostRef.current;
-    if (!el) return;
-    const measure = () => {
-      const w = el.clientWidth;
-      if (w > 0) {
-        const next = Math.min(maxScale, w / naturalWidth);
-        setScale((prev) => (Math.abs(prev - next) > 0.01 ? next : prev));
-      }
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [naturalWidth, maxScale]);
-
-  const fittedHeight = Math.round(naturalHeight * scale);
-
-  return (
-    <div
-      ref={hostRef}
-      style={{ height: fittedHeight }}
-      className="pointer-events-none relative w-full overflow-hidden select-none"
-    >
-      <div
-        style={{
-          width: naturalWidth,
-          height: naturalHeight,
-          transform: `translate(-50%, -50%) scale(${scale})`,
-        }}
-        className="absolute left-1/2 top-1/2 flex items-center justify-center"
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
 export const REGISTRY_PREVIEW_MAP: Record<
   string,
   (options?: RegistryPreviewOptions) => ReactNode
 > = {
   "core-stack": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={580} naturalHeight={190} maxScale={0.86}>
+      <FitPreview naturalWidth={580} naturalHeight={190} maxScale={0.86}>
         <CoreStack className="!py-4" accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <CoreStack accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
     ),
   "confetti-button": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={290} naturalHeight={96} maxScale={1}>
+      <FitPreview naturalWidth={290} naturalHeight={96} maxScale={1}>
         <ConfettiButton accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <ConfettiButton accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
     ),
   "stack-carousel": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={680} naturalHeight={460} maxScale={0.78}>
+      <FitPreview naturalWidth={680} naturalHeight={460} maxScale={0.78}>
         <StackCarousel
           className="!min-h-0 !p-4"
           accent={opts?.accentHex}
           soundEnabled={opts?.soundEnabled}
         />
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <StackCarousel accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
     ),
   "tag-input": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={460} naturalHeight={125} maxScale={0.9}>
+      <FitPreview naturalWidth={460} naturalHeight={125} maxScale={0.9}>
         <TagInput accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <TagInput accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
     ),
   "event-scheduler": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={740} naturalHeight={475} maxScale={0.7}>
+      <FitPreview naturalWidth={740} naturalHeight={475} maxScale={0.7}>
         <div className="w-[720px]">
           <EventScheduler accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[740px]">
         <EventScheduler accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
@@ -202,17 +151,17 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "dynamic-checkout": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={390} naturalHeight={445} maxScale={0.7}>
+      <FitPreview naturalWidth={390} naturalHeight={445} maxScale={0.7}>
         <div className="w-[380px]">
           <DynamicCheckout accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <DynamicCheckout accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
     ),
   "smart-code-diff": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={840} naturalHeight={560} maxScale={0.62}>
+      <FitPreview naturalWidth={840} naturalHeight={560} maxScale={0.62}>
         <div className="w-[820px]">
           <SmartCodeDiff
             accent={opts?.accentHex}
@@ -220,7 +169,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             className="h-[550px]"
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[900px]">
         <SmartCodeDiff accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
@@ -228,11 +177,11 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "signature-pad": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={440} naturalHeight={240} maxScale={0.86}>
+      <FitPreview naturalWidth={440} naturalHeight={240} maxScale={0.86}>
         <div className="w-[420px]">
           <SignaturePad accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[440px]">
         <SignaturePad accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
@@ -240,14 +189,14 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "apple-notifications": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={400} naturalHeight={440} maxScale={0.7}>
+      <FitPreview naturalWidth={400} naturalHeight={440} maxScale={0.7}>
         <div className="w-[390px]">
           <AppleNotificationStack
             accent={opts?.accentHex}
             soundEnabled={opts?.soundEnabled}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <AppleNotificationStack
         accent={opts?.accentHex}
@@ -256,14 +205,14 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "kanban-board": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={800} naturalHeight={400} maxScale={0.64}>
+      <FitPreview naturalWidth={800} naturalHeight={400} maxScale={0.64}>
         <div className="w-[790px]">
           <KanbanBoard
             accent={opts?.accentHex}
             soundEnabled={opts?.soundEnabled}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[820px]">
         <KanbanBoard
@@ -274,11 +223,11 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "dynamic-island": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={700} naturalHeight={360} maxScale={0.68}>
+      <FitPreview naturalWidth={700} naturalHeight={360} maxScale={0.68}>
         <div className="w-[680px]">
           <DynamicIsland defaultState="music" soundEnabled={opts?.soundEnabled} />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[700px]">
         <DynamicIsland defaultState="idle" soundEnabled={opts?.soundEnabled} />
@@ -286,14 +235,14 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "gravity-toast-stack": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={390} naturalHeight={255} maxScale={0.82}>
+      <FitPreview naturalWidth={390} naturalHeight={255} maxScale={0.82}>
         <div className="w-[380px]">
           <GravityToastStack
             accent={opts?.accentHex}
             soundEnabled={opts?.soundEnabled}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <GravityToastStack
         accent={opts?.accentHex}
@@ -302,7 +251,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "file-tree": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={290} naturalHeight={320} maxScale={0.84}>
+      <FitPreview naturalWidth={290} naturalHeight={320} maxScale={0.84}>
         <div className="w-[274px]">
           <InteractiveFileTree
             accent={opts?.accentHex}
@@ -310,7 +259,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <InteractiveFileTree
         accent={opts?.accentHex}
@@ -320,14 +269,14 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "comment-thread": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={390} naturalHeight={350} maxScale={0.78}>
+      <FitPreview naturalWidth={390} naturalHeight={350} maxScale={0.78}>
         <div className="w-[378px]">
           <CommentThread
             accent={opts?.accentHex}
             soundEnabled={opts?.soundEnabled}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <CommentThread
         accent={opts?.accentHex}
@@ -336,17 +285,17 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "pocket-wallet": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={400} naturalHeight={450} maxScale={0.64}>
+      <FitPreview naturalWidth={400} naturalHeight={450} maxScale={0.64}>
         <div className="w-[390px]">
           <PocketWallet soundEnabled={opts?.soundEnabled} />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <PocketWallet soundEnabled={opts?.soundEnabled} />
     ),
   "mechanical-keyboard": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={620} naturalHeight={235} maxScale={0.76}>
+      <FitPreview naturalWidth={620} naturalHeight={235} maxScale={0.76}>
         <div className="w-[610px]">
           <MechanicalKeyboard
             accent={opts?.accentHex}
@@ -354,7 +303,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[620px]">
         <MechanicalKeyboard
@@ -366,7 +315,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-run-pipeline": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={670} naturalHeight={515} maxScale={0.56}>
+      <FitPreview naturalWidth={670} naturalHeight={515} maxScale={0.56}>
         <div className="w-[660px]">
           <AgentRunPipeline
             accent={opts?.accentHex}
@@ -374,7 +323,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[660px]">
         <AgentRunPipeline
@@ -386,7 +335,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-branch-timeline": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={500} naturalHeight={420} maxScale={0.68}>
+      <FitPreview naturalWidth={500} naturalHeight={420} maxScale={0.68}>
         <div className="w-[492px]">
           <AgentBranchTimeline
             accent={opts?.accentHex}
@@ -394,7 +343,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[492px]">
         <AgentBranchTimeline
@@ -406,7 +355,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-waterfall-trace": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={700} naturalHeight={390} maxScale={0.6}>
+      <FitPreview naturalWidth={700} naturalHeight={390} maxScale={0.6}>
         <div className="w-[688px]">
           <AgentWaterfallTrace
             accent={opts?.accentHex}
@@ -414,7 +363,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[688px]">
         <AgentWaterfallTrace
@@ -426,7 +375,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-state-loop": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={700} naturalHeight={340} maxScale={0.62}>
+      <FitPreview naturalWidth={700} naturalHeight={340} maxScale={0.62}>
         <div className="w-[688px]">
           <AgentStateLoop
             accent={opts?.accentHex}
@@ -434,7 +383,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[688px]">
         <AgentStateLoop
@@ -446,7 +395,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-context-router": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={706} naturalHeight={355} maxScale={0.6}>
+      <FitPreview naturalWidth={706} naturalHeight={355} maxScale={0.6}>
         <div className="w-[696px]">
           <AgentContextRouter
             accent={opts?.accentHex}
@@ -454,7 +403,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[696px]">
         <AgentContextRouter
@@ -466,7 +415,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-model-arena": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={676} naturalHeight={365} maxScale={0.62}>
+      <FitPreview naturalWidth={676} naturalHeight={365} maxScale={0.62}>
         <div className="w-[660px]">
           <AgentModelArena
             accent={opts?.accentHex}
@@ -474,7 +423,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[660px]">
         <AgentModelArena
@@ -486,7 +435,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-approval-gate": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={706} naturalHeight={448} maxScale={0.56}>
+      <FitPreview naturalWidth={706} naturalHeight={448} maxScale={0.56}>
         <div className="w-[696px]">
           <AgentApprovalGate
             accent={opts?.accentHex}
@@ -494,7 +443,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[696px]">
         <AgentApprovalGate
@@ -506,7 +455,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "agent-memory-graph": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={552} naturalHeight={395} maxScale={0.68}>
+      <FitPreview naturalWidth={552} naturalHeight={395} maxScale={0.68}>
         <div className="w-[540px]">
           <AgentMemoryGraph
             accent={opts?.accentHex}
@@ -514,7 +463,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[540px]">
         <AgentMemoryGraph
@@ -526,14 +475,14 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "milestone-task-card": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={422} naturalHeight={395} maxScale={0.68}>
+      <FitPreview naturalWidth={422} naturalHeight={395} maxScale={0.68}>
         <div className="w-[408px]">
           <MilestoneTaskCard
             soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[408px]">
         <MilestoneTaskCard
@@ -544,7 +493,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "editorial-bento-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={940} naturalHeight={645} maxScale={0.44}>
+      <FitPreview naturalWidth={940} naturalHeight={645} maxScale={0.44}>
         <div className="w-[920px]">
           <EditorialBentoBlock
             accent={opts?.accentHex}
@@ -552,7 +501,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full max-w-[920px]">
         <EditorialBentoBlock
@@ -564,7 +513,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "ai-chatbot-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={880} naturalHeight={580} maxScale={0.46}>
+      <FitPreview naturalWidth={880} naturalHeight={580} maxScale={0.46}>
         <div className="w-[860px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <AiChatbotBlock
             accent={opts?.accentHex}
@@ -572,7 +521,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <AiChatbotBlock
@@ -584,7 +533,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "ai-chat-ui": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={840} naturalHeight={580} maxScale={0.46}>
+      <FitPreview naturalWidth={840} naturalHeight={580} maxScale={0.46}>
         <div className="w-[820px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <AiChatUi
             accent={opts?.accentHex}
@@ -592,7 +541,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <AiChatUi
@@ -604,7 +553,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "task-manager-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+      <FitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
         <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <TaskManagerBlock
             accent={opts?.accentHex}
@@ -612,7 +561,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <TaskManagerBlock
@@ -624,7 +573,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "analytics-overview-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+      <FitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
         <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <AnalyticsOverviewBlock
             accent={opts?.accentHex}
@@ -632,7 +581,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <AnalyticsOverviewBlock
@@ -644,7 +593,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "onboarding-flow-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+      <FitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
         <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <OnboardingFlowBlock
             accent={opts?.accentHex}
@@ -652,7 +601,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <OnboardingFlowBlock
@@ -664,7 +613,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "billing-console-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+      <FitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
         <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <BillingConsoleBlock
             accent={opts?.accentHex}
@@ -672,7 +621,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <BillingConsoleBlock
@@ -684,7 +633,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "inbox-workspace-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+      <FitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
         <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <InboxWorkspaceBlock
             accent={opts?.accentHex}
@@ -692,7 +641,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <InboxWorkspaceBlock
@@ -704,7 +653,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "calendar-schedule-block": (opts) =>
     opts?.compact ? (
-      <AutoFitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
+      <FitPreview naturalWidth={920} naturalHeight={580} maxScale={0.43}>
         <div className="w-[900px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
           <CalendarScheduleBlock
             accent={opts?.accentHex}
@@ -712,7 +661,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
             interactive={opts?.interactive ?? false}
           />
         </div>
-      </AutoFitPreview>
+      </FitPreview>
     ) : (
       <div className="w-full">
         <CalendarScheduleBlock

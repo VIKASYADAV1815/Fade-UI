@@ -157,136 +157,138 @@ export default function BillingConsoleBlock({
   };
 
   return (
-    <div
-      className={cn(
-        "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f1f2f5] font-sans select-none dark:bg-[#0f0f12]",
-        className
-      )}
-    >
-      {/* TOP WORKSPACE HEADER */}
-      <header className="flex h-[48px] shrink-0 items-center justify-between gap-2 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:px-4 dark:bg-[#141419] dark:shadow-none">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <div className="leading-[1.2]">
-            <h3 className="truncate text-[12.5px] font-medium tracking-[-0.016em] text-foreground">
-              Billing &amp; API Access
-            </h3>
-            <span className="block text-[9.5px] text-muted-foreground tabular-nums">
-              {pendingCount > 0
-                ? `${pendingCount} upcoming invoice · Auto-pay enabled`
-                : "All invoices settled · Good standing"}
+    <div className="@container w-full">
+      <div
+        className={cn(
+          "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f1f2f5] font-sans select-none dark:bg-[#0f0f12]",
+          className
+        )}
+      >
+        {/* TOP WORKSPACE HEADER */}
+        <header className="flex h-[48px] shrink-0 items-center justify-between gap-2 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] @min-[640px]:px-4 dark:bg-[#141419] dark:shadow-none">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="leading-[1.2]">
+              <h3 className="truncate text-[12.5px] font-medium tracking-[-0.016em] text-foreground">
+                Billing &amp; API Access
+              </h3>
+              <span className="block text-[9.5px] text-muted-foreground tabular-nums">
+                {pendingCount > 0
+                  ? `${pendingCount} upcoming invoice · Auto-pay enabled`
+                  : "All invoices settled · Good standing"}
+              </span>
+            </div>
+
+            <span className="hidden items-center gap-1 rounded-[6px] bg-emerald-500/[0.09] px-2 py-0.5 text-[9.5px] font-medium text-emerald-700 @min-[640px]:inline-flex dark:bg-emerald-400/[0.12] dark:text-emerald-300">
+              <ShieldCheck className="size-3" strokeWidth={2} />
+              <span>Active</span>
             </span>
           </div>
 
-          <span className="hidden items-center gap-1 rounded-[6px] bg-emerald-500/[0.09] px-2 py-0.5 text-[9.5px] font-medium text-emerald-700 sm:inline-flex dark:bg-emerald-400/[0.12] dark:text-emerald-300">
-            <ShieldCheck className="size-3" strokeWidth={2} />
-            <span>Active</span>
-          </span>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.95 }}
+            onClick={handleExportLedger}
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#2a2d36] px-2.5 text-[10.5px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#1f222a] dark:bg-[#eceef2] dark:text-[#141416] dark:hover:bg-white"
+          >
+            {exported ? (
+              <>
+                <Check className="size-3 text-emerald-400 dark:text-emerald-600" strokeWidth={2.4} />
+                <span>Copied CSV</span>
+              </>
+            ) : (
+              <>
+                <Download className="size-3" strokeWidth={2} />
+                <span>Export ledger</span>
+              </>
+            )}
+          </motion.button>
+        </header>
+
+        {/* MAIN CONSOLE STAGE */}
+        <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2.5 @min-[740px]:overflow-hidden">
+          {/* Row 1: Double-Bezel Active Plan Card + Borderless Metered Quota Card */}
+          <PlanUsageStrip
+            planId={planId}
+            cycle={cycle}
+            seats={seats}
+            auraStamp={auraStamp}
+            isRecalculating={isRecalculating}
+            accentColor={primaryColor}
+            interactive={interactive}
+            onTogglePlan={handleTogglePlan}
+            onChangeCycle={handleChangeCycle}
+            onChangeSeats={handleChangeSeats}
+          />
+
+          {/* Row 2: API Keys Vault + Invoices Ledger */}
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 @min-[740px]:grid-cols-12">
+            <div className="@min-[740px]:col-span-6">
+              <ApiKeysPanel
+                keys={apiKeys}
+                justAddedId={justAddedKeyId}
+                accentColor={primaryColor}
+                soundEnabled={soundEnabled}
+                interactive={interactive}
+                onCreateKey={handleCreateKey}
+                onRevokeKey={handleRevokeKey}
+              />
+            </div>
+
+            <div className="@min-[740px]:col-span-6">
+              <InvoicesPanel
+                invoices={invoices}
+                filter={invoiceFilter}
+                selectedId={selectedInvoiceId}
+                interactive={interactive}
+                onFilterChange={(f) => {
+                  if (soundEnabled) playSound("tick");
+                  setInvoiceFilter(f);
+                }}
+                onSelectInvoice={(inv) => {
+                  if (soundEnabled) playSound("tick");
+                  setSelectedInvoiceId(inv.id);
+                }}
+              />
+            </div>
+          </div>
         </div>
 
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.95 }}
-          onClick={handleExportLedger}
-          className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#2a2d36] px-2.5 text-[10.5px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#1f222a] dark:bg-[#eceef2] dark:text-[#141416] dark:hover:bg-white"
-        >
-          {exported ? (
-            <>
-              <Check className="size-3 text-emerald-400 dark:text-emerald-600" strokeWidth={2.4} />
-              <span>Copied CSV</span>
-            </>
-          ) : (
-            <>
-              <Download className="size-3" strokeWidth={2} />
-              <span>Export ledger</span>
-            </>
-          )}
-        </motion.button>
-      </header>
-
-      {/* MAIN CONSOLE STAGE */}
-      <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2.5 lg:overflow-hidden">
-        {/* Row 1: Double-Bezel Active Plan Card + Borderless Metered Quota Card */}
-        <PlanUsageStrip
-          planId={planId}
-          cycle={cycle}
-          seats={seats}
-          auraStamp={auraStamp}
-          isRecalculating={isRecalculating}
-          accentColor={primaryColor}
-          interactive={interactive}
-          onTogglePlan={handleTogglePlan}
-          onChangeCycle={handleChangeCycle}
-          onChangeSeats={handleChangeSeats}
+        {/* SLIDE-OVER RECEIPT DRAWER */}
+        <ReceiptDrawer
+          invoice={selectedInvoice}
+          soundEnabled={soundEnabled}
+          onClose={() => setSelectedInvoiceId(null)}
+          onMarkPaid={handleMarkInvoicePaid}
         />
 
-        {/* Row 2: API Keys Vault + Invoices Ledger */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <ApiKeysPanel
-              keys={apiKeys}
-              justAddedId={justAddedKeyId}
-              accentColor={primaryColor}
-              soundEnabled={soundEnabled}
-              interactive={interactive}
-              onCreateKey={handleCreateKey}
-              onRevokeKey={handleRevokeKey}
-            />
-          </div>
-
-          <div className="lg:col-span-6">
-            <InvoicesPanel
-              invoices={invoices}
-              filter={invoiceFilter}
-              selectedId={selectedInvoiceId}
-              interactive={interactive}
-              onFilterChange={(f) => {
-                if (soundEnabled) playSound("tick");
-                setInvoiceFilter(f);
-              }}
-              onSelectInvoice={(inv) => {
-                if (soundEnabled) playSound("tick");
-                setSelectedInvoiceId(inv.id);
-              }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* SLIDE-OVER RECEIPT DRAWER */}
-      <ReceiptDrawer
-        invoice={selectedInvoice}
-        soundEnabled={soundEnabled}
-        onClose={() => setSelectedInvoiceId(null)}
-        onMarkPaid={handleMarkInvoicePaid}
-      />
-
-      {/* FLOATING UNDO TOAST FOR REVOKED API KEYS */}
-      <AnimatePresence>
-        {lastRevoked && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
-            transition={{ duration: 0.2, ease: SILK_EASE }}
-            className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] bg-white px-3 py-1.5 text-[11px] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2),0_1px_3px_rgba(15,23,42,0.08)] dark:bg-[#23232e] dark:shadow-none"
-          >
-            <span className="max-w-[195px] truncate text-muted-foreground">
-              Revoked{" "}
-              <span className="font-medium text-foreground">
-                {lastRevoked.name}
-              </span>
-            </span>
-            <button
-              type="button"
-              onClick={handleUndoRevoke}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+        {/* FLOATING UNDO TOAST FOR REVOKED API KEYS */}
+        <AnimatePresence>
+          {lastRevoked && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
+              transition={{ duration: 0.2, ease: SILK_EASE }}
+              className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] bg-white px-3 py-1.5 text-[11px] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2),0_1px_3px_rgba(15,23,42,0.08)] dark:bg-[#23232e] dark:shadow-none"
             >
-              <RotateCcw className="size-2.5" strokeWidth={2.1} />
-              <span>Undo</span>
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <span className="max-w-[195px] truncate text-muted-foreground">
+                Revoked{" "}
+                <span className="font-medium text-foreground">
+                  {lastRevoked.name}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={handleUndoRevoke}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+              >
+                <RotateCcw className="size-2.5" strokeWidth={2.1} />
+                <span>Undo</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

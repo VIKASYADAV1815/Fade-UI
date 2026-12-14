@@ -47,7 +47,7 @@ export function AttributionPanel({
           <h4 className="text-[11.5px] font-medium tracking-[-0.012em] text-foreground">
             {tab === "channels" ? "Acquisition Channels" : "Edge Region Mix"}
           </h4>
-          <span className="hidden rounded-[5px] bg-[#f1f2f6] px-1.5 py-[0.5px] text-[9px] font-medium text-muted-foreground tabular-nums sm:inline dark:bg-white/[0.06]">
+          <span className="hidden rounded-[5px] bg-[#f1f2f6] px-1.5 py-[0.5px] text-[9px] font-medium text-muted-foreground tabular-nums @min-[640px]:inline dark:bg-white/[0.06]">
             100% share
           </span>
         </div>

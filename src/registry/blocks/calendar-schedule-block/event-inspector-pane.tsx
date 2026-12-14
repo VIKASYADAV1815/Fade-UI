@@ -62,7 +62,7 @@ export function EventInspectorPane({
       animate={{ width: 236, opacity: 1 }}
       exit={{ width: 0, opacity: 0 }}
       transition={{ duration: 0.24, ease: SILK_EASE }}
-      className="hidden h-full shrink-0 overflow-hidden border-l border-black/[0.05] bg-[#fafafb] lg:block dark:border-white/[0.055] dark:bg-[#121217]"
+      className="hidden h-full shrink-0 overflow-hidden border-l border-black/[0.05] bg-[#fafafb] @min-[740px]:block dark:border-white/[0.055] dark:bg-[#121217]"
     >
       <div className="flex h-full w-[236px] flex-col justify-between overflow-hidden p-3">
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

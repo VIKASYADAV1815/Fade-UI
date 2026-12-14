@@ -198,7 +198,7 @@ function ApiKeyRow({
             {/* 5-Bar Mini Traffic Activity Equalizer */}
             <span
               aria-hidden="true"
-              className="hidden h-2.5 items-end gap-[1.5px] sm:inline-flex"
+              className="hidden h-2.5 items-end gap-[1.5px] @min-[640px]:inline-flex"
             >
               {[0.38, 0.72, 0.55, 0.94, 0.66].map((h, i) => (
                 <span

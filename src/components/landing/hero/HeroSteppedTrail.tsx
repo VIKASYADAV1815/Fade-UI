@@ -1,49 +1,114 @@
 "use client";
 
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { DynamicIsland } from "@/registry/components";
+import { FitPreview, useNearViewport } from "@/components/preview/FitPreview";
+import {
+  AgentContextRouter,
+  AiChatbotBlock,
+  CalendarScheduleBlock,
+  DynamicIsland,
+  TagInput,
+  TaskManagerBlock,
+} from "@/registry/components";
 import type { IslandState } from "@/registry/components/dynamic-island/dynamic-island";
 import { playSound } from "@/lib/sound";
-import { AutoAiWorkspaceScene } from "./scenes/AutoAiWorkspaceScene";
-import { AutoCalendarSlotScene } from "./scenes/AutoCalendarSlotScene";
-import { AutoRouterBeamScene } from "./scenes/AutoRouterBeamScene";
-import { AutoTagFadeScene } from "./scenes/AutoTagFadeScene";
-import { AutoTaskDragScene } from "./scenes/AutoTaskDragScene";
-import { useSceneInView } from "./scenes/HeroDirectorCursor";
 
 const ISLAND_SEQUENCE: IslandState[] = ["airdrop", "call", "navigation"];
 
+/** A real button inside a live component, pressed `at` ms after it mounts. */
+interface AutoClick {
+  at: number;
+  selector: string;
+}
+
+const TAG_CLICKS: AutoClick[] = [
+  { at: 1600, selector: '[aria-label^="Remove "]' },
+  { at: 3200, selector: '[aria-label^="Remove "]' },
+];
+const TASK_CLICKS: AutoClick[] = [
+  { at: 1800, selector: '[title="Mark done"]' },
+  { at: 4000, selector: '[aria-label^="Delete "]' },
+];
+const CALENDAR_CLICKS: AutoClick[] = [{ at: 1800, selector: '[title="Place on schedule"]' }];
+
 /**
- * Half-Width Real Dynamic Island (AirDrop -> Call -> Maps):
- * Uses numeric spring morphing (`width`/`height`/`borderRadius` + `popLayout`) and
- * auto-sleeps via IntersectionObserver when scrolled out of the hero viewport.
+ * Plays the real component on a loop: remounting replays its own entrance
+ * animation, and `clicks` press its own buttons so every effect is the original.
  */
-function HeroDynamicIslandCard() {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const inView = useSceneInView(wrapRef);
+function LiveLoop({
+  loopMs,
+  clicks,
+  children,
+}: {
+  loopMs: number;
+  clicks?: AutoClick[];
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useNearViewport(ref, 0);
+  const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    if (!near) return;
+    const timers = (clicks ?? []).map(({ at, selector }) =>
+      window.setTimeout(() => ref.current?.querySelector<HTMLElement>(selector)?.click(), at)
+    );
+    timers.push(window.setTimeout(() => setRun((n) => n + 1), loopMs));
+    return () => timers.forEach((id) => window.clearTimeout(id));
+  }, [near, run, loopMs, clicks]);
+
+  return (
+    // inert: visitors can't tab into the demo and it can't steal focus or scroll
+    <div ref={ref} inert className="w-full">
+      <div key={run} className="w-full">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function IslandLoop() {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useNearViewport(ref, 0);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    const iv = window.setInterval(() => {
-      setStep((s) => (s + 1) % ISLAND_SEQUENCE.length);
-    }, 2700);
+    if (!near) return;
+    const iv = window.setInterval(() => setStep((s) => (s + 1) % ISLAND_SEQUENCE.length), 2700);
     return () => window.clearInterval(iv);
-  }, [inView]);
+  }, [near]);
 
   return (
+    <div ref={ref} inert className="flex min-h-[220px] w-[440px] items-center justify-center">
+      <DynamicIsland controlledState={ISLAND_SEQUENCE[step]} hideControls soundEnabled={false} />
+    </div>
+  );
+}
+
+function HeroTile({
+  href,
+  label,
+  className = "",
+  children,
+}: {
+  href: string;
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
     <div
-      ref={wrapRef}
-      className="flex h-[248px] w-full items-center justify-center overflow-hidden sm:h-[268px]"
+      className={`single-tile relative w-full justify-center !rounded-[14px] [contain:layout_paint_style] ${className}`}
     >
-      <div className="pointer-events-none flex origin-center scale-[0.88] select-none items-center justify-center sm:scale-[0.84] xl:scale-[0.94] 2xl:scale-100">
-        <DynamicIsland
-          controlledState={ISLAND_SEQUENCE[step]}
-          hideControls
-          soundEnabled={false}
-        />
-      </div>
+      {children}
+      {/* Sibling overlay, so the demo's own clicks never navigate */}
+      <Link
+        href={href}
+        aria-label={label}
+        onClick={() => playSound("tap")}
+        className="absolute inset-0 z-10"
+      />
     </div>
   );
 }
@@ -54,80 +119,75 @@ const HeroSceneHalf = memo(function HeroSceneHalf({
   hiddenFromSr?: boolean;
 }) {
   return (
-    <div
-      className="flex flex-col gap-1.5 pb-1.5"
-      aria-hidden={hiddenFromSr || undefined}
-    >
-      {/* Row 1: Full-Width Native 1:1 Auto-Typing AI Workspace */}
-      <Link
-        href="/components/ai-chatbot-block"
-        aria-label="Inspect AI Workspace"
-        onClick={() => playSound("tap")}
-        className="single-tile block w-full overflow-hidden !rounded-[14px] no-underline [contain:layout_style_paint]"
-      >
-        <AutoAiWorkspaceScene />
-      </Link>
+    <div className="flex flex-col gap-1.5 pb-1.5" aria-hidden={hiddenFromSr || undefined}>
+      <HeroTile href="/components/ai-chatbot-block" label="Inspect AI Workspace">
+        <FitPreview naturalWidth={860} naturalHeight={580} lazyMargin={60}>
+          <div className="w-full">
+            <LiveLoop loopMs={9000}>
+              <AiChatbotBlock soundEnabled={false} />
+            </LiveLoop>
+          </div>
+        </FitPreview>
+      </HeroTile>
 
-      {/* Row 2: Paired Half-Width Row — Live Dynamic Island (AirDrop / Call / Maps) + Auto-Type Tag Dissolve */}
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        <Link
-          href="/components/dynamic-island"
-          aria-label="Inspect Dynamic Island"
-          onClick={() => playSound("tap")}
-          className="single-tile block w-full overflow-hidden !rounded-[14px] no-underline [contain:layout_style_paint]"
-        >
-          <HeroDynamicIslandCard />
-        </Link>
+      <div className="grid grid-cols-2 gap-1.5">
+        <HeroTile href="/components/dynamic-island" label="Inspect Dynamic Island">
+          <FitPreview naturalWidth={440} naturalHeight={220} lazyMargin={60}>
+            <IslandLoop />
+          </FitPreview>
+        </HeroTile>
 
-        <Link
-          href="/components/tag-input"
-          aria-label="Inspect Tag Input"
-          onClick={() => playSound("tap")}
-          className="single-tile block w-full overflow-hidden !rounded-[14px] no-underline [contain:layout_style_paint]"
-        >
-          <AutoTagFadeScene />
-        </Link>
+        <HeroTile href="/components/tag-input" label="Inspect Tag Input">
+          <div className="px-2">
+            <FitPreview naturalWidth={380} naturalHeight={130} lazyMargin={60}>
+              <div className="w-full">
+                <LiveLoop loopMs={6000} clicks={TAG_CLICKS}>
+                  <TagInput soundEnabled={false} />
+                </LiveLoop>
+              </div>
+            </FitPreview>
+          </div>
+        </HeroTile>
       </div>
 
-      {/* Row 3: Full-Width Native 1:1 Auto Drag-and-Drop Sprint Board + Vapor Dissolve */}
-      <Link
-        href="/components/task-manager-block"
-        aria-label="Inspect Task Manager Board"
-        onClick={() => playSound("tap")}
-        className="single-tile block w-full overflow-hidden !rounded-[14px] no-underline [contain:layout_style_paint]"
-      >
-        <AutoTaskDragScene />
-      </Link>
+      <HeroTile href="/components/task-manager-block" label="Inspect Task Manager Board">
+        <FitPreview naturalWidth={900} naturalHeight={580} lazyMargin={60}>
+          <div className="w-full">
+            <LiveLoop loopMs={8000} clicks={TASK_CLICKS}>
+              <TaskManagerBlock soundEnabled={false} />
+            </LiveLoop>
+          </div>
+        </FitPreview>
+      </HeroTile>
 
-      {/* Row 4: Full-Width Native 1:1 Auto Calendar Slot + Real Bayer 4x4 Dither Top Wave */}
-      <Link
-        href="/components/calendar-schedule-block"
-        aria-label="Inspect Calendar Schedule Workspace"
-        onClick={() => playSound("tap")}
-        className="single-tile block w-full overflow-hidden !rounded-[14px] no-underline [contain:layout_style_paint]"
-      >
-        <AutoCalendarSlotScene />
-      </Link>
+      <HeroTile href="/components/calendar-schedule-block" label="Inspect Calendar Schedule Workspace">
+        <FitPreview naturalWidth={900} naturalHeight={580} lazyMargin={60}>
+          <div className="w-full">
+            <LiveLoop loopMs={8000} clicks={CALENDAR_CLICKS}>
+              <CalendarScheduleBlock soundEnabled={false} />
+            </LiveLoop>
+          </div>
+        </FitPreview>
+      </HeroTile>
 
-      {/* Row 5: Full-Width Native 1:1 Context Router with Real Tapered Curvature Beams */}
-      <Link
-        href="/components/agent-context-router"
-        aria-label="Inspect Agent Context Router"
-        onClick={() => playSound("tap")}
-        className="single-tile block w-full overflow-hidden !rounded-[14px] no-underline [contain:layout_style_paint]"
-      >
-        <AutoRouterBeamScene />
-      </Link>
+      <HeroTile href="/components/agent-context-router" label="Inspect Agent Context Router">
+        <div className="p-2">
+          <FitPreview naturalWidth={696} naturalHeight={355} lazyMargin={60}>
+            <div className="w-full">
+              <LiveLoop loopMs={9000}>
+                <AgentContextRouter soundEnabled={false} />
+              </LiveLoop>
+            </div>
+          </FitPreview>
+        </div>
+      </HeroTile>
     </div>
   );
 });
 
 /**
- * 120fps Code-Driven Autopilot Hero Bento Showcase:
- * - Native 1:1 razor-sharp typography (zero CSS scale shrinking blur)
- * - Viewport-gated director scripts (auto-typing, auto drag-and-drop, auto calendar slotting,
- *   liquid Dynamic Island morphing, and tapered curvature beams)
- * - Continuous silky upward GPU glide with zero hover interruption and zero heavy video assets
+ * Hero showcase: the actual registry components at their real proportions,
+ * scaled to the column and only mounted while on screen.
  */
 export function HeroSteppedTrail() {
   return (
@@ -135,7 +195,7 @@ export function HeroSteppedTrail() {
       data-hero-bento-stage="true"
       className="relative h-[430px] w-full overflow-hidden border-t border-black/[0.05] bg-transparent sm:h-[490px] lg:h-auto lg:min-h-[600px] lg:border-t-0 dark:border-white/[0.06]"
     >
-      {/* Zero-Repaint Static Top & Bottom Soft Fade Scrims */}
+      {/* Static top and bottom fade scrims */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-12 bg-gradient-to-b from-background via-background/70 to-transparent lg:from-[#f7f7f9] lg:via-[#f7f7f9]/65 dark:from-[#0b0b0b] dark:via-[#0b0b0b]/70 dark:lg:from-[#070709] dark:lg:via-[#070709]/65"

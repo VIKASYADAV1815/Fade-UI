@@ -40,7 +40,7 @@ export function LiveShowcaseGrid() {
                   className="single-tile group relative flex min-h-[268px] flex-col justify-between p-4"
                 >
                   {/* Top Safe Zone */}
-                  <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
+                  <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 [@media(hover:none)]:opacity-100">
                     <span className="truncate text-[10.5px] font-medium text-muted-foreground">
                       {pillar.label}
                       {item.domains[0] ? ` · ${item.domains[0]}` : ""}
@@ -58,11 +58,11 @@ export function LiveShowcaseGrid() {
 
                   {/* Live Component Stage */}
                   <div className="relative z-10 flex w-full flex-1 items-center justify-center py-3">
-                    {renderRegistryPreview(item.slug, { compact: true })}
+                    {renderRegistryPreview(item.slug, { compact: true, soundEnabled: false })}
                   </div>
 
                   {/* Light Frosted Bottom Strip */}
-                  <div className="-mx-4 -mb-4 flex min-h-[48px] shrink-0 translate-y-1 items-end justify-between gap-2.5 bg-tile/60 px-4 pb-3.5 pt-2.5 opacity-0 backdrop-blur-[6px] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 dark:bg-[#0b0b0d]/60">
+                  <div className="-mx-4 -mb-4 flex min-h-[48px] shrink-0 translate-y-1 items-end justify-between gap-2.5 bg-tile/90 px-4 pb-3.5 pt-2.5 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 dark:bg-[#0b0b0d]/90">
                     <div className="min-w-0">
                       <h3 className="truncate text-[12.5px] font-medium leading-tight tracking-[-0.015em] text-foreground">
                         {item.name}

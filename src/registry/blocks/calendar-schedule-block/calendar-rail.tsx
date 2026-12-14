@@ -149,7 +149,7 @@ export function CalendarRail({
 
   return (
     /* EXACT AI WORKSPACE RECESSED SIDEBAR RAIL — ZERO OUTER CARD WRAPPER! */
-    <aside className="hidden h-full flex-col justify-between overflow-hidden px-2.5 py-2.5 md:flex">
+    <aside className="hidden h-full flex-col justify-between overflow-hidden px-2.5 py-2.5 @min-[700px]:flex">
       <div className="flex min-h-0 flex-1 flex-col">
         {/* Top Brand + Subtle New Event Button */}
         <div className="flex shrink-0 items-center justify-between px-1.5 py-1">

@@ -51,7 +51,7 @@ export function CategoryShowcase() {
               {card.title}
             </h3>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className="tabular-nums">{card.countLabel}</span>
+              <span className="shrink-0 whitespace-nowrap tabular-nums">{card.countLabel}</span>
               <span className="opacity-35">·</span>
               <span className="truncate">{card.subtitle}</span>
             </div>

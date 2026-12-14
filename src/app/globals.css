@@ -217,6 +217,21 @@
     );
   }
 
+  /* Live backdrop blur is the main scroll cost on phones; the scrim is enough */
+  @media (max-width: 1023px) {
+    .workspace-nav-blur {
+      display: none;
+    }
+  }
+
+  /* Phone / tablet preview: scrolls like a device, with no scrollbar chrome */
+  .device-screen * {
+    scrollbar-width: none;
+  }
+  .device-screen *::-webkit-scrollbar {
+    display: none;
+  }
+
   .workspace-nav-scrim {
     position: absolute;
     inset: 0 0 -22px 0;

@@ -280,537 +280,539 @@ export default function OnboardingFlowBlock({
   ).reduce((acc, s) => acc + s.sizeKb, 0);
 
   return (
-    <div
-      ref={rootRef}
-      className={cn(
-        "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f1f2f5] font-sans select-none dark:bg-[#0f0f12]",
-        className
-      )}
-    >
-      {/* TOP WORKSPACE SETUP HEADER */}
-      <header className="flex h-[48px] shrink-0 items-center justify-between gap-2 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:px-4 dark:bg-[#141419] dark:shadow-none">
-        <div className="flex items-center gap-2.5">
-          <img
-            src={OWNER_AVATAR}
-            alt={OWNER_NAME}
-            className="size-7 rounded-full object-cover ring-[1.5px] ring-black/[0.06] dark:ring-white/[0.1]"
-          />
-          <div className="leading-[1.2]">
-            <div className="flex items-center gap-1.5">
-              <h3 className="text-[12px] font-medium tracking-[-0.016em] text-foreground">
-                Workspace Setup
-              </h3>
-              <span className="rounded-[5px] bg-[#f1f3f7] px-1.5 py-[0.5px] text-[9px] font-medium text-muted-foreground tabular-nums dark:bg-[#22222d]">
-                {currentStep.index + 1}/{ONBOARDING_STEPS.length}
+    <div className="@container w-full">
+      <div
+        ref={rootRef}
+        className={cn(
+          "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f1f2f5] font-sans select-none dark:bg-[#0f0f12]",
+          className
+        )}
+      >
+        {/* TOP WORKSPACE SETUP HEADER */}
+        <header className="flex h-[48px] shrink-0 items-center justify-between gap-2 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] @min-[640px]:px-4 dark:bg-[#141419] dark:shadow-none">
+          <div className="flex items-center gap-2.5">
+            <img
+              src={OWNER_AVATAR}
+              alt={OWNER_NAME}
+              className="size-7 rounded-full object-cover ring-[1.5px] ring-black/[0.06] dark:ring-white/[0.1]"
+            />
+            <div className="leading-[1.2]">
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-[12px] font-medium tracking-[-0.016em] text-foreground">
+                  Workspace Setup
+                </h3>
+                <span className="rounded-[5px] bg-[#f1f3f7] px-1.5 py-[0.5px] text-[9px] font-medium text-muted-foreground tabular-nums dark:bg-[#22222d]">
+                  {currentStep.index + 1}/{ONBOARDING_STEPS.length}
+                </span>
+              </div>
+              <span className="block text-[9.5px] text-muted-foreground tabular-nums">
+                {OWNER_NAME} · {readinessPct}% configured
               </span>
             </div>
-            <span className="block text-[9.5px] text-muted-foreground tabular-nums">
-              {OWNER_NAME} · {readinessPct}% configured
-            </span>
           </div>
-        </div>
 
-        <button
-          type="button"
-          onClick={handleReset}
-          className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#f3f4f7] px-2.5 text-[10.5px] font-medium text-muted-foreground transition-colors hover:bg-[#e8eaf0] hover:text-foreground dark:bg-[#1d1d26] dark:hover:bg-[#252531]"
-        >
-          <RotateCcw className="size-3" strokeWidth={1.9} />
-          <span>Reset</span>
-        </button>
-      </header>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#f3f4f7] px-2.5 text-[10.5px] font-medium text-muted-foreground transition-colors hover:bg-[#e8eaf0] hover:text-foreground dark:bg-[#1d1d26] dark:hover:bg-[#252531]"
+          >
+            <RotateCcw className="size-3" strokeWidth={1.9} />
+            <span>Reset</span>
+          </button>
+        </header>
 
-      {/* MAIN TWO-PANE ONBOARDING STAGE */}
-      <div className="no-scrollbar grid min-h-0 flex-1 grid-cols-1 gap-2.5 overflow-y-auto p-2.5 lg:grid-cols-12 lg:overflow-hidden">
-        {/* LEFT (7 cols): High-Density Borderless Multi-Step Wizard Card */}
-        <div className="flex min-h-[450px] flex-col justify-between overflow-hidden rounded-[13px] bg-white p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-7 lg:min-h-0 dark:bg-[#16161d] dark:shadow-none">
-          {/* Top Segmented Progress Rail + Step Header */}
-          <div className="shrink-0">
-            <StepRail
-              currentStepId={stepId}
-              maxReachedIndex={maxReachedIdx}
-              accentColor={selectedAccent}
-              interactive={interactive}
-              onJumpStep={goToStep}
-            />
+        {/* MAIN TWO-PANE ONBOARDING STAGE */}
+        <div className="no-scrollbar grid min-h-0 flex-1 grid-cols-1 gap-2.5 overflow-y-auto p-2.5 @min-[740px]:grid-cols-12 @min-[740px]:overflow-hidden">
+          {/* LEFT (7 cols): High-Density Borderless Multi-Step Wizard Card */}
+          <div className="flex min-h-[450px] flex-col justify-between overflow-hidden rounded-[13px] bg-white p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] @min-[740px]:col-span-7 @min-[740px]:min-h-0 dark:bg-[#16161d] dark:shadow-none">
+            {/* Top Segmented Progress Rail + Step Header */}
+            <div className="shrink-0">
+              <StepRail
+                currentStepId={stepId}
+                maxReachedIndex={maxReachedIdx}
+                accentColor={selectedAccent}
+                interactive={interactive}
+                onJumpStep={goToStep}
+              />
 
-            <div className="mt-1.5 px-0.5">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`head-${stepId}`}
-                  initial={{ opacity: 0, y: 3, filter: "blur(2px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -3, filter: "blur(2px)" }}
-                  transition={{ duration: 0.18, ease: SILK_EASE }}
-                >
-                  <h4 className="text-[14.5px] font-medium tracking-[-0.022em] text-foreground">
-                    {currentStep.headline}
-                  </h4>
-                  <p className="mt-0.5 text-[10.5px] leading-[1.4] text-muted-foreground">
-                    {currentStep.subtitle}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+              <div className="mt-1.5 px-0.5">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`head-${stepId}`}
+                    initial={{ opacity: 0, y: 3, filter: "blur(2px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -3, filter: "blur(2px)" }}
+                    transition={{ duration: 0.18, ease: SILK_EASE }}
+                  >
+                    <h4 className="text-[14.5px] font-medium tracking-[-0.022em] text-foreground">
+                      {currentStep.headline}
+                    </h4>
+                    <p className="mt-0.5 text-[10.5px] leading-[1.4] text-muted-foreground">
+                      {currentStep.subtitle}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
-          </div>
 
-          {/* Step Body with Directional Blur-Fade Morph */}
-          <div className="mt-3 min-h-0 flex-1 overflow-hidden px-0.5">
-            <AnimatePresence mode="wait" custom={direction} initial={false}>
-              {stepId === "workspace" && (
-                <motion.div
-                  key="workspace"
-                  custom={direction}
-                  variants={STEP_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.22, ease: SILK_EASE }}
-                  className="space-y-3"
-                >
-                  {/* Row 1: Workspace Name + Live Domain Availability Pill */}
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
-                        Workspace name
-                      </label>
-                      <input
-                        type="text"
-                        value={workspaceName}
-                        onChange={(e) => setWorkspaceName(e.target.value)}
-                        maxLength={28}
-                        placeholder="e.g. Northstar Studio"
-                        className="h-8.5 w-full rounded-[8.5px] bg-[#f3f4f7] px-2.5 text-[11.5px] font-medium text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors focus:bg-[#eceef3] dark:bg-[#1d1d26] dark:focus:bg-[#23232f]"
-                      />
-                    </div>
+            {/* Step Body with Directional Blur-Fade Morph */}
+            <div className="mt-3 min-h-0 flex-1 overflow-hidden px-0.5">
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                {stepId === "workspace" && (
+                  <motion.div
+                    key="workspace"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.22, ease: SILK_EASE }}
+                    className="space-y-3"
+                  >
+                    {/* Row 1: Workspace Name + Live Domain Availability Pill */}
+                    <div className="grid grid-cols-1 gap-2 @min-[640px]:grid-cols-2">
+                      <div>
+                        <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
+                          Workspace name
+                        </label>
+                        <input
+                          type="text"
+                          value={workspaceName}
+                          onChange={(e) => setWorkspaceName(e.target.value)}
+                          maxLength={28}
+                          placeholder="e.g. Northstar Studio"
+                          className="h-8.5 w-full rounded-[8.5px] bg-[#f3f4f7] px-2.5 text-[11.5px] font-medium text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors focus:bg-[#eceef3] dark:bg-[#1d1d26] dark:focus:bg-[#23232f]"
+                        />
+                      </div>
 
-                    <div>
-                      <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
-                        Namespace URL
-                      </label>
-                      <div className="flex h-8.5 items-center justify-between gap-1.5 rounded-[8.5px] bg-[#f3f4f7] px-2.5 text-[11px] dark:bg-[#1d1d26]">
-                        <span className="truncate text-muted-foreground tabular-nums">
-                          fadeui.app/
-                          <strong className="font-medium text-foreground">
-                            {slugifyWorkspace(workspaceName)}
-                          </strong>
-                        </span>
-                        <span className="shrink-0 rounded-[4.5px] bg-emerald-500/[0.11] px-1.5 py-[1px] text-[8.5px] font-medium text-emerald-700 dark:bg-emerald-400/[0.14] dark:text-emerald-300">
-                          Free
-                        </span>
+                      <div>
+                        <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
+                          Namespace URL
+                        </label>
+                        <div className="flex h-8.5 items-center justify-between gap-1.5 rounded-[8.5px] bg-[#f3f4f7] px-2.5 text-[11px] dark:bg-[#1d1d26]">
+                          <span className="truncate text-muted-foreground tabular-nums">
+                            fadeui.app/
+                            <strong className="font-medium text-foreground">
+                              {slugifyWorkspace(workspaceName)}
+                            </strong>
+                          </span>
+                          <span className="shrink-0 rounded-[4.5px] bg-emerald-500/[0.11] px-1.5 py-[1px] text-[8.5px] font-medium text-emerald-700 dark:bg-emerald-400/[0.14] dark:text-emerald-300">
+                            Free
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Row 2: Primary Edge Region with Live Signal Bars */}
-                  <div>
-                    <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
-                      Primary edge region
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {REGIONS.map((reg) => {
-                        const active = reg.id === regionId;
-                        return (
-                          <button
-                            key={reg.id}
-                            type="button"
-                            onClick={() => {
-                              if (!interactive) return;
-                              if (soundEnabled) playSound("tick");
-                              setRegionId(reg.id);
-                              setAuraStamp((n) => n + 1);
-                            }}
-                            className={cn(
-                              "relative flex cursor-pointer flex-col items-start rounded-[9.5px] px-2.5 py-2 text-left transition-colors",
-                              active
-                                ? "bg-[#eaeff9] dark:bg-[#222638]"
-                                : "bg-[#f5f6f9] hover:bg-[#eef0f5] dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
-                            )}
-                          >
-                            <div className="flex w-full items-center justify-between gap-1">
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground">
-                                <Globe2 className="size-3 opacity-70" strokeWidth={1.8} />
-                                <span>{reg.label}</span>
-                              </span>
-                              {/* 3-Bar Live Latency Signal Indicator */}
-                              <span
-                                aria-hidden="true"
-                                className="inline-flex h-2.5 items-end gap-[1.5px]"
-                              >
-                                {[1, 2, 3].map((b) => (
-                                  <span
-                                    key={b}
-                                    style={{ height: `${b * 33}%` }}
-                                    className={cn(
-                                      "w-[2px] rounded-full",
-                                      b <= reg.bars
-                                        ? "bg-emerald-500"
-                                        : "bg-black/[0.12] dark:bg-white/[0.15]"
-                                    )}
-                                  />
-                                ))}
-                              </span>
-                            </div>
-                            <span className="mt-1 text-[9.5px] text-muted-foreground tabular-nums">
-                              {reg.city} · {reg.latency}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Row 3: Brand Accent Swatches + Live Preview Surface Mode Toggle */}
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
-                    <div className="sm:col-span-7">
+                    {/* Row 2: Primary Edge Region with Live Signal Bars */}
+                    <div>
                       <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
-                        Brand accent token
+                        Primary edge region
                       </label>
-                      <div className="flex flex-wrap items-center gap-1">
-                        {ACCENT_CHOICES.map((choice) => {
-                          const active =
-                            selectedAccent.toLowerCase() ===
-                            choice.hex.toLowerCase();
+                      <div className="grid grid-cols-3 gap-2">
+                        {REGIONS.map((reg) => {
+                          const active = reg.id === regionId;
                           return (
                             <button
-                              key={choice.id}
+                              key={reg.id}
                               type="button"
                               onClick={() => {
                                 if (!interactive) return;
                                 if (soundEnabled) playSound("tick");
-                                setSelectedAccent(choice.hex);
+                                setRegionId(reg.id);
                                 setAuraStamp((n) => n + 1);
                               }}
                               className={cn(
-                                "inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-[8px] px-2 text-[10px] font-medium transition-colors",
+                                "relative flex cursor-pointer flex-col items-start rounded-[9.5px] px-2.5 py-2 text-left transition-colors",
                                 active
-                                  ? "bg-[#eaedf5] text-foreground dark:bg-[#252534]"
-                                  : "bg-[#f5f6f9] text-muted-foreground hover:bg-[#eff1f6] hover:text-foreground dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
+                                  ? "bg-[#eaeff9] dark:bg-[#222638]"
+                                  : "bg-[#f5f6f9] hover:bg-[#eef0f5] dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
                               )}
                             >
-                              <span
-                                style={{ backgroundColor: choice.hex }}
-                                className="grid size-3 place-items-center rounded-full"
-                              >
-                                {active && (
-                                  <Check className="size-2 text-white" strokeWidth={3} />
-                                )}
+                              <div className="flex w-full items-center justify-between gap-1">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground">
+                                  <Globe2 className="size-3 opacity-70" strokeWidth={1.8} />
+                                  <span>{reg.label}</span>
+                                </span>
+                                {/* 3-Bar Live Latency Signal Indicator */}
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-flex h-2.5 items-end gap-[1.5px]"
+                                >
+                                  {[1, 2, 3].map((b) => (
+                                    <span
+                                      key={b}
+                                      style={{ height: `${b * 33}%` }}
+                                      className={cn(
+                                        "w-[2px] rounded-full",
+                                        b <= reg.bars
+                                          ? "bg-emerald-500"
+                                          : "bg-black/[0.12] dark:bg-white/[0.15]"
+                                      )}
+                                    />
+                                  ))}
+                                </span>
+                              </div>
+                              <span className="mt-1 text-[9.5px] text-muted-foreground tabular-nums">
+                                {reg.city} · {reg.latency}
                               </span>
-                              <span>{choice.label}</span>
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    <div className="sm:col-span-5">
-                      <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
-                        Preview surface
-                      </label>
-                      <LayoutGroup id={`${uid}-surf`}>
-                        <div className="grid h-7.5 grid-cols-2 gap-0.5 rounded-[8px] bg-[#f1f2f6] p-[2.5px] dark:bg-[#111117]">
-                          {(
-                            [
-                              { id: "light" as const, label: "Light", icon: Sun },
-                              { id: "dark" as const, label: "Matte", icon: Moon },
-                            ] as const
-                          ).map((mode) => {
-                            const Icon = mode.icon;
-                            const active = surfacePreset === mode.id;
+                    {/* Row 3: Brand Accent Swatches + Live Preview Surface Mode Toggle */}
+                    <div className="grid grid-cols-1 gap-2 @min-[640px]:grid-cols-12">
+                      <div className="@min-[640px]:col-span-7">
+                        <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
+                          Brand accent token
+                        </label>
+                        <div className="flex flex-wrap items-center gap-1">
+                          {ACCENT_CHOICES.map((choice) => {
+                            const active =
+                              selectedAccent.toLowerCase() ===
+                              choice.hex.toLowerCase();
                             return (
                               <button
-                                key={mode.id}
+                                key={choice.id}
                                 type="button"
                                 onClick={() => {
                                   if (!interactive) return;
                                   if (soundEnabled) playSound("tick");
-                                  manualSurfaceRef.current = true;
-                                  setSurfacePreset(mode.id);
+                                  setSelectedAccent(choice.hex);
                                   setAuraStamp((n) => n + 1);
                                 }}
                                 className={cn(
-                                  "relative inline-flex cursor-pointer items-center justify-center gap-1 rounded-[6px] text-[10px] font-medium transition-colors",
+                                  "inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-[8px] px-2 text-[10px] font-medium transition-colors",
                                   active
-                                    ? "text-foreground"
-                                    : "text-muted-foreground hover:text-foreground"
+                                    ? "bg-[#eaedf5] text-foreground dark:bg-[#252534]"
+                                    : "bg-[#f5f6f9] text-muted-foreground hover:bg-[#eff1f6] hover:text-foreground dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
                                 )}
                               >
-                                {active && (
-                                  <motion.span
-                                    layoutId={`${uid}-surf-pill`}
-                                    transition={SPRING_SNAPPY}
-                                    className="pointer-events-none absolute inset-0 rounded-[6px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#242431] dark:shadow-none"
-                                  />
-                                )}
-                                <Icon className="relative z-10 size-3 opacity-75" strokeWidth={1.85} />
-                                <span className="relative z-10">{mode.label}</span>
+                                <span
+                                  style={{ backgroundColor: choice.hex }}
+                                  className="grid size-3 place-items-center rounded-full"
+                                >
+                                  {active && (
+                                    <Check className="size-2 text-white" strokeWidth={3} />
+                                  )}
+                                </span>
+                                <span>{choice.label}</span>
                               </button>
                             );
                           })}
                         </div>
-                      </LayoutGroup>
-                    </div>
-                  </div>
+                      </div>
 
-                  {/* Row 4: Deployment Scale Profile (Fills Lower Wizard with Purposeful Control!) */}
-                  <div>
-                    <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
-                      Deployment profile
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {DEPLOYMENT_PROFILES.map((prof) => {
-                        const active = prof.id === profileId;
+                      <div className="@min-[640px]:col-span-5">
+                        <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
+                          Preview surface
+                        </label>
+                        <LayoutGroup id={`${uid}-surf`}>
+                          <div className="grid h-7.5 grid-cols-2 gap-0.5 rounded-[8px] bg-[#f1f2f6] p-[2.5px] dark:bg-[#111117]">
+                            {(
+                              [
+                                { id: "light" as const, label: "Light", icon: Sun },
+                                { id: "dark" as const, label: "Matte", icon: Moon },
+                              ] as const
+                            ).map((mode) => {
+                              const Icon = mode.icon;
+                              const active = surfacePreset === mode.id;
+                              return (
+                                <button
+                                  key={mode.id}
+                                  type="button"
+                                  onClick={() => {
+                                    if (!interactive) return;
+                                    if (soundEnabled) playSound("tick");
+                                    manualSurfaceRef.current = true;
+                                    setSurfacePreset(mode.id);
+                                    setAuraStamp((n) => n + 1);
+                                  }}
+                                  className={cn(
+                                    "relative inline-flex cursor-pointer items-center justify-center gap-1 rounded-[6px] text-[10px] font-medium transition-colors",
+                                    active
+                                      ? "text-foreground"
+                                      : "text-muted-foreground hover:text-foreground"
+                                  )}
+                                >
+                                  {active && (
+                                    <motion.span
+                                      layoutId={`${uid}-surf-pill`}
+                                      transition={SPRING_SNAPPY}
+                                      className="pointer-events-none absolute inset-0 rounded-[6px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#242431] dark:shadow-none"
+                                    />
+                                  )}
+                                  <Icon className="relative z-10 size-3 opacity-75" strokeWidth={1.85} />
+                                  <span className="relative z-10">{mode.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </LayoutGroup>
+                      </div>
+                    </div>
+
+                    {/* Row 4: Deployment Scale Profile (Fills Lower Wizard with Purposeful Control!) */}
+                    <div>
+                      <label className="mb-1 block text-[10px] font-medium text-muted-foreground">
+                        Deployment profile
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {DEPLOYMENT_PROFILES.map((prof) => {
+                          const active = prof.id === profileId;
+                          return (
+                            <button
+                              key={prof.id}
+                              type="button"
+                              onClick={() => {
+                                if (!interactive) return;
+                                if (soundEnabled) playSound("tick");
+                                setProfileId(prof.id);
+                                setAuraStamp((n) => n + 1);
+                              }}
+                              className={cn(
+                                "flex cursor-pointer flex-col items-start rounded-[9.5px] px-2.5 py-2 text-left transition-colors",
+                                active
+                                  ? "bg-[#eaeff9] dark:bg-[#222638]"
+                                  : "bg-[#f5f6f9] hover:bg-[#eef0f5] dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
+                              )}
+                            >
+                              <div className="flex w-full items-center justify-between gap-1">
+                                <span className="truncate text-[10.5px] font-medium text-foreground">
+                                  {prof.label}
+                                </span>
+                                {active && (
+                                  <ShieldCheck
+                                    style={{ color: selectedAccent }}
+                                    className="size-3 shrink-0"
+                                    strokeWidth={2.2}
+                                  />
+                                )}
+                              </div>
+                              <span className="mt-0.5 truncate text-[9px] text-muted-foreground">
+                                {prof.meta}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {stepId === "stack" && (
+                  <motion.div
+                    key="stack"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.22, ease: SILK_EASE }}
+                    className="flex h-full flex-col justify-between gap-2.5"
+                  >
+                    <div className="grid grid-cols-2 gap-2">
+                      {STACK_CHOICES.map((item) => {
+                        const active = selectedStackIds.includes(item.id);
                         return (
                           <button
-                            key={prof.id}
+                            key={item.id}
                             type="button"
-                            onClick={() => {
-                              if (!interactive) return;
-                              if (soundEnabled) playSound("tick");
-                              setProfileId(prof.id);
-                              setAuraStamp((n) => n + 1);
-                            }}
+                            onClick={() => handleToggleStack(item.id)}
                             className={cn(
-                              "flex cursor-pointer flex-col items-start rounded-[9.5px] px-2.5 py-2 text-left transition-colors",
+                              "group flex cursor-pointer items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-left transition-colors",
                               active
-                                ? "bg-[#eaeff9] dark:bg-[#222638]"
+                                ? "bg-[#eaeff9] dark:bg-[#222536]"
                                 : "bg-[#f5f6f9] hover:bg-[#eef0f5] dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
                             )}
                           >
-                            <div className="flex w-full items-center justify-between gap-1">
-                              <span className="truncate text-[10.5px] font-medium text-foreground">
-                                {prof.label}
-                              </span>
-                              {active && (
-                                <ShieldCheck
-                                  style={{ color: selectedAccent }}
-                                  className="size-3 shrink-0"
-                                  strokeWidth={2.2}
-                                />
-                              )}
+                            <div className="min-w-0 leading-[1.25]">
+                              <p className="truncate text-[11.5px] font-medium text-foreground">
+                                {item.label}
+                              </p>
+                              <p className="mt-0.5 truncate text-[9.5px] text-muted-foreground tabular-nums">
+                                {item.category} ·{" "}
+                                {item.sizeKb === 0 ? "0 kB" : `${item.sizeKb} kB`}
+                              </p>
                             </div>
-                            <span className="mt-0.5 truncate text-[9px] text-muted-foreground">
-                              {prof.meta}
+
+                            <span
+                              style={
+                                active
+                                  ? { backgroundColor: selectedAccent }
+                                  : undefined
+                              }
+                              className={cn(
+                                "grid size-5 shrink-0 place-items-center rounded-[6px] transition-colors",
+                                active
+                                  ? "text-white"
+                                  : "bg-black/[0.06] text-muted-foreground/50 dark:bg-white/[0.07]"
+                              )}
+                            >
+                              {active ? (
+                                <Check className="size-3" strokeWidth={2.5} />
+                              ) : (
+                                <Layers className="size-2.5" strokeWidth={1.8} />
+                              )}
                             </span>
                           </button>
                         );
                       })}
                     </div>
-                  </div>
-                </motion.div>
-              )}
 
-              {stepId === "stack" && (
-                <motion.div
-                  key="stack"
-                  custom={direction}
-                  variants={STEP_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.22, ease: SILK_EASE }}
-                  className="flex h-full flex-col justify-between gap-2.5"
-                >
-                  <div className="grid grid-cols-2 gap-2">
-                    {STACK_CHOICES.map((item) => {
-                      const active = selectedStackIds.includes(item.id);
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleToggleStack(item.id)}
-                          className={cn(
-                            "group flex cursor-pointer items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-left transition-colors",
-                            active
-                              ? "bg-[#eaeff9] dark:bg-[#222536]"
-                              : "bg-[#f5f6f9] hover:bg-[#eef0f5] dark:bg-[#1c1c24] dark:hover:bg-[#22222c]"
-                          )}
-                        >
-                          <div className="min-w-0 leading-[1.25]">
-                            <p className="truncate text-[11.5px] font-medium text-foreground">
-                              {item.label}
-                            </p>
-                            <p className="mt-0.5 truncate text-[9.5px] text-muted-foreground tabular-nums">
-                              {item.category} ·{" "}
-                              {item.sizeKb === 0 ? "0 kB" : `${item.sizeKb} kB`}
-                            </p>
-                          </div>
+                    {/* Runtime Footprint Telemetry Strip */}
+                    <div className="flex items-center justify-between rounded-[9.5px] bg-[#f5f6fa] px-3 py-2 text-[10px] tabular-nums dark:bg-[#1b1b24]">
+                      <span className="text-muted-foreground">
+                        <strong className="font-medium text-foreground">
+                          {selectedStackIds.length}/{STACK_CHOICES.length}
+                        </strong>{" "}
+                        armed ·{" "}
+                        <strong className="font-medium text-foreground">
+                          {totalBundleKb.toFixed(1)} kB
+                        </strong>{" "}
+                        gzip
+                      </span>
+                      <span className="rounded-[5px] bg-emerald-500/[0.1] px-1.5 py-[1px] text-[9px] font-medium text-emerald-700 dark:bg-emerald-400/[0.13] dark:text-emerald-300">
+                        Tree-shakeable
+                      </span>
+                    </div>
+                  </motion.div>
+                )}
 
-                          <span
-                            style={
-                              active
-                                ? { backgroundColor: selectedAccent }
-                                : undefined
-                            }
-                            className={cn(
-                              "grid size-5 shrink-0 place-items-center rounded-[6px] transition-colors",
-                              active
-                                ? "text-white"
-                                : "bg-black/[0.06] text-muted-foreground/50 dark:bg-white/[0.07]"
-                            )}
-                          >
-                            {active ? (
-                              <Check className="size-3" strokeWidth={2.5} />
-                            ) : (
-                              <Layers className="size-2.5" strokeWidth={1.8} />
-                            )}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                {stepId === "team" && (
+                  <motion.div
+                    key="team"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.22, ease: SILK_EASE }}
+                    className="h-full"
+                  >
+                    <TeamStep
+                      team={team}
+                      justAddedId={justAddedId}
+                      accentHex={selectedAccent}
+                      interactive={interactive}
+                      onAddInvite={handleAddInvite}
+                      onCycleRole={handleCycleRole}
+                      onRemoveInvite={handleRemoveInvite}
+                    />
+                  </motion.div>
+                )}
 
-                  {/* Runtime Footprint Telemetry Strip */}
-                  <div className="flex items-center justify-between rounded-[9.5px] bg-[#f5f6fa] px-3 py-2 text-[10px] tabular-nums dark:bg-[#1b1b24]">
-                    <span className="text-muted-foreground">
-                      <strong className="font-medium text-foreground">
-                        {selectedStackIds.length}/{STACK_CHOICES.length}
-                      </strong>{" "}
-                      armed ·{" "}
-                      <strong className="font-medium text-foreground">
-                        {totalBundleKb.toFixed(1)} kB
-                      </strong>{" "}
-                      gzip
-                    </span>
-                    <span className="rounded-[5px] bg-emerald-500/[0.1] px-1.5 py-[1px] text-[9px] font-medium text-emerald-700 dark:bg-emerald-400/[0.13] dark:text-emerald-300">
-                      Tree-shakeable
-                    </span>
-                  </div>
-                </motion.div>
-              )}
+                {stepId === "launch" && (
+                  <motion.div
+                    key="launch"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.22, ease: SILK_EASE }}
+                    className="h-full"
+                  >
+                    <ProvisionStep
+                      completedCount={provisionDone}
+                      accentHex={selectedAccent}
+                      workspaceName={workspaceName}
+                      teamCount={team.length}
+                      stackCount={selectedStackIds.length}
+                      onReplay={startProvisioning}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
-              {stepId === "team" && (
-                <motion.div
-                  key="team"
-                  custom={direction}
-                  variants={STEP_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.22, ease: SILK_EASE }}
-                  className="h-full"
-                >
-                  <TeamStep
-                    team={team}
-                    justAddedId={justAddedId}
-                    accentHex={selectedAccent}
-                    interactive={interactive}
-                    onAddInvite={handleAddInvite}
-                    onCycleRole={handleCycleRole}
-                    onRemoveInvite={handleRemoveInvite}
-                  />
-                </motion.div>
-              )}
-
-              {stepId === "launch" && (
-                <motion.div
-                  key="launch"
-                  custom={direction}
-                  variants={STEP_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.22, ease: SILK_EASE }}
-                  className="h-full"
-                >
-                  <ProvisionStep
-                    completedCount={provisionDone}
-                    accentHex={selectedAccent}
-                    workspaceName={workspaceName}
-                    teamCount={team.length}
-                    stackCount={selectedStackIds.length}
-                    onReplay={startProvisioning}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Wizard Footer Controls */}
-          <div className="mt-2.5 flex shrink-0 items-center justify-between border-t border-black/[0.05] pt-2.5 dark:border-white/[0.05]">
-            <button
-              type="button"
-              disabled={currentStep.index === 0}
-              onClick={handleBack}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[11px] font-medium transition-colors",
-                currentStep.index === 0
-                  ? "cursor-not-allowed text-muted-foreground/40"
-                  : "cursor-pointer text-muted-foreground hover:bg-[#f3f4f7] hover:text-foreground dark:hover:bg-[#20202b]"
-              )}
-            >
-              <ArrowLeft className="size-3.5" strokeWidth={1.9} />
-              <span>Back</span>
-            </button>
-
-            {stepId !== "launch" ? (
-              <motion.button
+            {/* Wizard Footer Controls */}
+            <div className="mt-2.5 flex shrink-0 items-center justify-between border-t border-black/[0.05] pt-2.5 dark:border-white/[0.05]">
+              <button
                 type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={handleNext}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8.5px] bg-[#2a2d36] px-3.5 text-[11px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.09)] transition-colors hover:bg-[#1f222a] dark:bg-[#eceef2] dark:text-[#141416] dark:hover:bg-white"
+                disabled={currentStep.index === 0}
+                onClick={handleBack}
+                className={cn(
+                  "inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[11px] font-medium transition-colors",
+                  currentStep.index === 0
+                    ? "cursor-not-allowed text-muted-foreground/40"
+                    : "cursor-pointer text-muted-foreground hover:bg-[#f3f4f7] hover:text-foreground dark:hover:bg-[#20202b]"
+                )}
               >
-                <span>
-                  {stepId === "team" ? "Launch workspace" : "Continue"}
+                <ArrowLeft className="size-3.5" strokeWidth={1.9} />
+                <span>Back</span>
+              </button>
+
+              {stepId !== "launch" ? (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={handleNext}
+                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8.5px] bg-[#2a2d36] px-3.5 text-[11px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.09)] transition-colors hover:bg-[#1f222a] dark:bg-[#eceef2] dark:text-[#141416] dark:hover:bg-white"
+                >
+                  <span>
+                    {stepId === "team" ? "Launch workspace" : "Continue"}
+                  </span>
+                  <ArrowRight className="size-3.5" strokeWidth={2} />
+                </motion.button>
+              ) : (
+                <span className="text-[10.5px] font-medium text-muted-foreground tabular-nums">
+                  {isProvisioned
+                    ? "4/4 commits verified"
+                    : `Commit ${Math.min(PROVISION_TASKS.length, provisionDone + 1)}/${PROVISION_TASKS.length}`}
                 </span>
-                <ArrowRight className="size-3.5" strokeWidth={2} />
-              </motion.button>
-            ) : (
-              <span className="text-[10.5px] font-medium text-muted-foreground tabular-nums">
-                {isProvisioned
-                  ? "4/4 commits verified"
-                  : `Commit ${Math.min(PROVISION_TASKS.length, provisionDone + 1)}/${PROVISION_TASKS.length}`}
-              </span>
-            )}
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT (5 cols): Double-Bezel Live Workspace Shell */}
+          <div className="min-h-[380px] @min-[740px]:col-span-5 @min-[740px]:min-h-0">
+            <LivePreviewPane
+              workspaceName={workspaceName}
+              regionId={regionId}
+              profileId={profileId}
+              surfacePreset={surfacePreset}
+              accentHex={selectedAccent}
+              auraStamp={auraStamp}
+              selectedStackIds={selectedStackIds}
+              team={team}
+              readinessPct={readinessPct}
+              isProvisioned={isProvisioned}
+              soundEnabled={soundEnabled}
+              interactive={interactive}
+            />
           </div>
         </div>
 
-        {/* RIGHT (5 cols): Double-Bezel Live Workspace Shell */}
-        <div className="min-h-[380px] lg:col-span-5 lg:min-h-0">
-          <LivePreviewPane
-            workspaceName={workspaceName}
-            regionId={regionId}
-            profileId={profileId}
-            surfacePreset={surfacePreset}
-            accentHex={selectedAccent}
-            auraStamp={auraStamp}
-            selectedStackIds={selectedStackIds}
-            team={team}
-            readinessPct={readinessPct}
-            isProvisioned={isProvisioned}
-            soundEnabled={soundEnabled}
-            interactive={interactive}
-          />
-        </div>
-      </div>
-
-      {/* FLOATING UNDO TOAST FOR DISSOLVED TEAM INVITES */}
-      <AnimatePresence>
-        {lastRemoved && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
-            transition={{ duration: 0.2, ease: SILK_EASE }}
-            className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] bg-white px-3 py-1.5 text-[11px] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2),0_1px_3px_rgba(15,23,42,0.08)] dark:bg-[#23232e] dark:shadow-none"
-          >
-            <span className="max-w-[190px] truncate text-muted-foreground">
-              Removed{" "}
-              <span className="font-medium text-foreground">
-                {lastRemoved.name}
-              </span>
-            </span>
-            <button
-              type="button"
-              onClick={handleUndoRemove}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+        {/* FLOATING UNDO TOAST FOR DISSOLVED TEAM INVITES */}
+        <AnimatePresence>
+          {lastRemoved && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
+              transition={{ duration: 0.2, ease: SILK_EASE }}
+              className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] bg-white px-3 py-1.5 text-[11px] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2),0_1px_3px_rgba(15,23,42,0.08)] dark:bg-[#23232e] dark:shadow-none"
             >
-              <RotateCcw className="size-2.5" strokeWidth={2.1} />
-              <span>Undo</span>
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <span className="max-w-[190px] truncate text-muted-foreground">
+                Removed{" "}
+                <span className="font-medium text-foreground">
+                  {lastRemoved.name}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={handleUndoRemove}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+              >
+                <RotateCcw className="size-2.5" strokeWidth={2.1} />
+                <span>Undo</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

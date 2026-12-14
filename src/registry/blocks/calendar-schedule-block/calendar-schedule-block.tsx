@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, RotateCcw } from "lucide-react";
+import { Menu, Plus, RotateCcw } from "lucide-react";
 import { triggerPixelDispersion } from "@/lib/fade-dispersion";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,7 @@ export default function CalendarScheduleBlock({
   const primaryColor = accent && accent !== "#141416" ? accent : "#2563eb";
 
   const [view, setView] = useState<CalendarViewMode>("week");
+  const [mobileNav, setMobileNav] = useState(false);
   const [focusedDayIndex, setFocusedDayIndex] = useState<number>(CURRENT_DAY_INDEX);
   const [events, setEvents] = useState<CalendarEvent[]>(INITIAL_EVENTS);
   const [unscheduledTasks, setUnscheduledTasks] = useState<UnscheduledTask[]>(
@@ -420,138 +421,163 @@ export default function CalendarScheduleBlock({
   }, [interactive]);
 
   return (
-    <div
-      ref={rootRef}
-      className={cn(
-        "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f2f3f5] font-sans text-foreground antialiased selection:bg-blue-500/20 dark:bg-[#0d0d10]",
-        className
-      )}
-    >
-      {/* Compact Mobile Day & Create Bar (< md) */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.05] px-2.5 py-2 md:hidden dark:border-white/[0.06]">
-        <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
-          {WEEK_DAYS.map((d) => {
-            const active = d.index === focusedDayIndex;
-            return (
-              <button
-                key={d.index}
-                type="button"
-                onClick={() => interactive && handleFocusDay(d.index)}
-                style={active ? { backgroundColor: primaryColor } : undefined}
-                className={cn(
-                  "shrink-0 cursor-pointer rounded-[6px] px-2 py-1 text-[10px] font-medium tabular-nums transition-colors",
-                  active
-                    ? "text-white"
-                    : "bg-white/80 text-foreground/80 dark:bg-[#191920]"
-                )}
-              >
-                {d.shortLabel} {d.dateNum}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          onClick={() => interactive && handleOpenCreate()}
-          style={{ backgroundColor: primaryColor }}
-          className="inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-[10px] font-medium text-white"
-        >
-          <Plus className="size-3" />
-          <span>New</span>
-        </button>
-      </div>
-
-      {/* Main 2-Pane AI Workspace Layout */}
-      <div className="grid min-h-0 w-full flex-1 grid-cols-1 md:grid-cols-[228px_1fr]">
-        <CalendarRail
-          focusedDayIndex={focusedDayIndex}
-          visibleTracks={visibleTracks}
-          events={events}
-          unscheduledTasks={unscheduledTasks}
-          accentColor={primaryColor}
-          interactive={interactive}
-          onSelectDay={handleFocusDay}
-          onToggleTrack={handleToggleTrack}
-          onScheduleTask={handleScheduleTask}
-          onDismissTask={handleDismissTask}
-          onResetTasks={handleResetTasks}
-          onOpenCreate={handleOpenCreate}
-        />
-
-        <ScheduleCanvas
-          view={view}
-          focusedDayIndex={focusedDayIndex}
-          events={visibleEvents}
-          selectedEventId={selectedEvent?.id ?? null}
-          inspectorOpen={inspectorOpen}
-          justCreatedId={justCreatedId}
-          auraStamp={auraStamp}
-          auraColor={auraColor}
-          accentColor={primaryColor}
-          interactive={interactive}
-          onViewChange={handleViewChange}
-          onFocusDay={handleFocusDay}
-          onJumpToday={handleJumpToday}
-          onStepDay={handleStepDay}
-          onSelectEvent={handleSelectEvent}
-          onSlotClick={handleSlotClick}
-          onToggleInspector={() => {
-            if (soundEnabled) playSound("tick");
-            setInspectorOpen((prev) => !prev);
-          }}
-          onOpenCreate={handleOpenCreate}
-          onJoinCall={handleJoinCall}
-          inspectorNode={
-            inspectorOpen && selectedEvent ? (
-              <EventInspectorPane
-                event={selectedEvent}
-                interactive={interactive}
-                onClose={() => setInspectorOpen(false)}
-                onChangeTrack={handleChangeTrack}
-                onShiftHour={handleShiftHour}
-                onMoveNextDay={handleMoveNextDay}
-                onCancelEvent={handleCancelEvent}
-                onJoinCall={handleJoinCall}
-              />
-            ) : null
-          }
-        />
-      </div>
-
-      {/* Quick-Create Double-Bezel Modal */}
-      <QuickEventModal
-        open={modalState.open}
-        initialDayIndex={modalState.dayIndex}
-        initialStartHour={modalState.startHour}
-        accentColor={primaryColor}
-        onClose={() => setModalState((s) => ({ ...s, open: false }))}
-        onCreate={handleCreateEvent}
-      />
-
-      {/* Quiet Floating Feedback & Undo Pill */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: SILK_EASE }}
-            className="absolute bottom-3.5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-foreground px-3.5 py-1.5 text-[11px] font-medium text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
-          >
-            <span className="max-w-[260px] truncate">{toast.message}</span>
-            {toast.undoEvent && (
-              <button
-                type="button"
-                onClick={handleUndoCancel}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-background/15 px-2 py-0.5 text-[10px] font-medium text-background transition-colors hover:bg-background/25"
-              >
-                <RotateCcw className="size-2.5" />
-                <span>Undo</span>
-              </button>
-            )}
-          </motion.div>
+    <div className="@container w-full">
+      <div
+        ref={rootRef}
+        className={cn(
+          "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f2f3f5] font-sans text-foreground antialiased selection:bg-blue-500/20 dark:bg-[#0d0d10]",
+          className
         )}
-      </AnimatePresence>
+      >
+        {/* Compact Mobile Day & Create Bar (< md) */}
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.05] px-2.5 py-2 @min-[700px]:hidden dark:border-white/[0.06]">
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setMobileNav(true)}
+            className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[7px] text-muted-foreground hover:bg-black/[0.05] hover:text-foreground @min-[700px]:hidden dark:hover:bg-white/[0.07]"
+          >
+            <Menu className="size-3.5" strokeWidth={1.8} />
+          </button>
+          <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+            {WEEK_DAYS.map((d) => {
+              const active = d.index === focusedDayIndex;
+              return (
+                <button
+                  key={d.index}
+                  type="button"
+                  onClick={() => interactive && handleFocusDay(d.index)}
+                  style={active ? { backgroundColor: primaryColor } : undefined}
+                  className={cn(
+                    "shrink-0 cursor-pointer rounded-[6px] px-2 py-1 text-[10px] font-medium tabular-nums transition-colors",
+                    active
+                      ? "text-white"
+                      : "bg-white/80 text-foreground/80 dark:bg-[#191920]"
+                  )}
+                >
+                  {d.shortLabel} {d.dateNum}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => interactive && handleOpenCreate()}
+            style={{ backgroundColor: primaryColor }}
+            className="inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-[10px] font-medium text-white"
+          >
+            <Plus className="size-3" />
+            <span>New</span>
+          </button>
+        </div>
+
+        {/* Main 2-Pane AI Workspace Layout */}
+        <div className="grid min-h-0 w-full flex-1 grid-cols-1 @min-[700px]:grid-cols-[228px_1fr]">
+          {mobileNav && (
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setMobileNav(false)}
+              className="absolute inset-0 z-40 bg-black/30 @min-[700px]:hidden"
+            />
+          )}
+          <div
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("button")) setMobileNav(false);
+            }}
+            className={mobileNav ? "absolute inset-y-0 left-0 z-50 flex w-[240px] flex-col bg-[#f2f3f5] shadow-[12px_0_32px_-12px_rgba(0,0,0,0.3)] dark:bg-[#0d0d10] [&>aside]:flex [&>aside]:min-h-0 [&>aside]:flex-1 @min-[700px]:contents" : "contents"}
+          >
+          <CalendarRail
+            focusedDayIndex={focusedDayIndex}
+            visibleTracks={visibleTracks}
+            events={events}
+            unscheduledTasks={unscheduledTasks}
+            accentColor={primaryColor}
+            interactive={interactive}
+            onSelectDay={handleFocusDay}
+            onToggleTrack={handleToggleTrack}
+            onScheduleTask={handleScheduleTask}
+            onDismissTask={handleDismissTask}
+            onResetTasks={handleResetTasks}
+            onOpenCreate={handleOpenCreate}
+          />
+          </div>
+
+          <ScheduleCanvas
+            view={view}
+            focusedDayIndex={focusedDayIndex}
+            events={visibleEvents}
+            selectedEventId={selectedEvent?.id ?? null}
+            inspectorOpen={inspectorOpen}
+            justCreatedId={justCreatedId}
+            auraStamp={auraStamp}
+            auraColor={auraColor}
+            accentColor={primaryColor}
+            interactive={interactive}
+            onViewChange={handleViewChange}
+            onFocusDay={handleFocusDay}
+            onJumpToday={handleJumpToday}
+            onStepDay={handleStepDay}
+            onSelectEvent={handleSelectEvent}
+            onSlotClick={handleSlotClick}
+            onToggleInspector={() => {
+              if (soundEnabled) playSound("tick");
+              setInspectorOpen((prev) => !prev);
+            }}
+            onOpenCreate={handleOpenCreate}
+            onJoinCall={handleJoinCall}
+            inspectorNode={
+              inspectorOpen && selectedEvent ? (
+                <EventInspectorPane
+                  event={selectedEvent}
+                  interactive={interactive}
+                  onClose={() => setInspectorOpen(false)}
+                  onChangeTrack={handleChangeTrack}
+                  onShiftHour={handleShiftHour}
+                  onMoveNextDay={handleMoveNextDay}
+                  onCancelEvent={handleCancelEvent}
+                  onJoinCall={handleJoinCall}
+                />
+              ) : null
+            }
+          />
+        </div>
+
+        {/* Quick-Create Double-Bezel Modal */}
+        <QuickEventModal
+          open={modalState.open}
+          initialDayIndex={modalState.dayIndex}
+          initialStartHour={modalState.startHour}
+          accentColor={primaryColor}
+          onClose={() => setModalState((s) => ({ ...s, open: false }))}
+          onCreate={handleCreateEvent}
+        />
+
+        {/* Quiet Floating Feedback & Undo Pill */}
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: SILK_EASE }}
+              className="absolute bottom-3.5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-foreground px-3.5 py-1.5 text-[11px] font-medium text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
+            >
+              <span className="max-w-[260px] truncate">{toast.message}</span>
+              {toast.undoEvent && (
+                <button
+                  type="button"
+                  onClick={handleUndoCancel}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-background/15 px-2 py-0.5 text-[10px] font-medium text-background transition-colors hover:bg-background/25"
+                >
+                  <RotateCcw className="size-2.5" />
+                  <span>Undo</span>
+                </button>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
