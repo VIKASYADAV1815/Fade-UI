@@ -1,0 +1,761 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-tile: var(--tile);
+  --color-tile-hover: var(--tile-hover);
+  --color-surface: var(--surface);
+  --color-surface-header: var(--surface-header);
+  --color-surface-track: var(--surface-track);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+}
+
+/* ============================================================================
+   LIGHT MODE — Tactile #F8F8F8 Ground + Crisp Soft Matte Tiles
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  --background: #f8f8f8;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --tile: #eff0f2;
+  --tile-hover: #e7e8ec;
+  --surface: #ffffff;
+  --surface-header: #fafafa;
+  --surface-track: #e6e7ec;
+  --surface-elevated: #ffffff;
+  --foreground: #0f0f0f;
+  --muted-foreground: #737373;
+  --faint-foreground: #969696;
+  --border: #e0e0e0;
+  --border-strong: #cfcfcf;
+  --hairline: rgba(15, 15, 15, 0.065);
+  --rail-hatch: rgba(15, 15, 15, 0.042);
+  --rail-dash: rgba(15, 15, 15, 0.14);
+}
+
+/* ============================================================================
+   DARK MODE — Tactile Tokens (#0B0B0B bg / #141414 tile / #1A1A1A card / #292929 border)
+   Pure achromatic neutral ramp — crisp, sharp, zero bluish haze
+   ============================================================================ */
+.dark {
+  color-scheme: dark;
+  --background: #0b0b0b;
+  --brand: #3b82f6;
+  --brand-hover: #2563eb;
+  --tile: #141414;
+  --tile-hover: #191919;
+  --surface: #1a1a1a;
+  --surface-header: #1f1f1f;
+  --surface-track: #121212;
+  --surface-elevated: #262626;
+  --foreground: #f7f7f7;
+  --muted-foreground: #a6a6a6;
+  --faint-foreground: #737373;
+  --border: #292929;
+  --border-strong: #383838;
+  --hairline: rgba(255, 255, 255, 0.075);
+  --rail-hatch: rgba(247, 247, 247, 0.045);
+  --rail-dash: rgba(247, 247, 247, 0.16);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  /* Hide page scrollbar cleanly */
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.78125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-feature-settings: "kern" 1, "liga" 1, "cv02" 1, "cv03" 1, "cv04" 1;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: #ffffff;
+  }
+}
+
+/* ============================================================================
+   SEAMLESS ENDLESS LOOP KEYFRAME (0% -> -50% exact twin halves)
+   ============================================================================ */
+@keyframes bento-endless-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@layer components {
+  /* ==========================================================================
+     2-LAYER APPLE iOS PROGRESSIVE TOP FADE-BLUR NAVBAR
+     ========================================================================== */
+  .ios-nav-blur-layer {
+    position: absolute;
+    inset: 0 0 -30px 0;
+    pointer-events: none;
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.55) 78%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.55) 78%,
+      transparent 100%
+    );
+  }
+
+  .ios-nav-scrim-layer {
+    position: absolute;
+    inset: 0 0 -26px 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(248, 248, 248, 0.96) 0%,
+      rgba(248, 248, 248, 0.88) 54%,
+      rgba(248, 248, 248, 0.42) 78%,
+      rgba(248, 248, 248, 0) 100%
+    );
+  }
+
+  .dark .ios-nav-scrim-layer {
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 11, 0.96) 0%,
+      rgba(11, 11, 11, 0.88) 54%,
+      rgba(11, 11, 11, 0.44) 78%,
+      rgba(11, 11, 11, 0) 100%
+    );
+  }
+
+  /* Apple iOS Progressive Top Blur for Inset Workspace Shell (Zero Bottom Border) */
+  .workspace-nav-blur {
+    position: absolute;
+    inset: 0 0 -24px 0;
+    pointer-events: none;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.5) 78%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.5) 78%,
+      transparent 100%
+    );
+  }
+
+  .workspace-nav-scrim {
+    position: absolute;
+    inset: 0 0 -22px 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(248, 248, 248, 0.94) 0%,
+      rgba(248, 248, 248, 0.8) 54%,
+      rgba(248, 248, 248, 0.32) 78%,
+      rgba(248, 248, 248, 0) 100%
+    );
+  }
+
+  .dark .workspace-nav-scrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(20, 20, 22, 0.96) 0%,
+      rgba(20, 20, 22, 0.84) 54%,
+      rgba(20, 20, 22, 0.36) 78%,
+      rgba(20, 20, 22, 0) 100%
+    );
+  }
+
+  /* ==========================================================================
+     CRAFTED TIER BADGES — Premium Obsidian-Champagne PRO + Crisp Emerald FREE
+     ========================================================================== */
+  .badge-pro {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 5px;
+    padding: 1.5px 6px;
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: #f4d38a;
+    background: linear-gradient(180deg, #232227 0%, #141418 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 0 1px rgba(20, 20, 24, 0.85),
+      0 1px 2px rgba(0, 0, 0, 0.16);
+  }
+
+  .dark .badge-pro {
+    color: #f6d58e;
+    background: linear-gradient(180deg, rgba(245, 196, 105, 0.16) 0%, rgba(217, 155, 58, 0.1) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(253, 224, 155, 0.18),
+      0 0 0 1px rgba(245, 196, 105, 0.28);
+  }
+
+  .badge-free {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 5px;
+    padding: 1.5px 6px;
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0f7a49;
+    background-color: #e6f7ee;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.16);
+  }
+
+  .dark .badge-free {
+    color: #6ee7b7;
+    background-color: rgba(16, 185, 129, 0.13);
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.24);
+  }
+
+  /* Top & Bottom Smooth Fade Mask for Vertical Moving Bento Carousel */
+  .bento-fade-mask {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 10%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.85) 90%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 10%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.85) 90%,
+      transparent 100%
+    );
+  }
+
+  .bento-track-col-a {
+    animation: bento-endless-up 28s linear infinite;
+    will-change: transform;
+  }
+
+  .bento-track-col-b {
+    animation: bento-endless-up 34s linear infinite;
+    animation-delay: -12s;
+    will-change: transform;
+  }
+
+  .bento-track-col-c {
+    animation: bento-endless-up 31s linear infinite;
+    animation-delay: -21s;
+    will-change: transform;
+  }
+
+  .bento-carousel-group:hover .bento-track-col-a,
+  .bento-carousel-group:hover .bento-track-col-b,
+  .bento-carousel-group:hover .bento-track-col-c,
+  .bento-carousel-group:hover .hero-trail-track {
+    animation-play-state: paused;
+  }
+
+  /* ==========================================================================
+     HERO STEPPED DOUBLE-BORDERED INTERLOCKING TRAIL (Reference Swiss Craft)
+     ========================================================================== */
+  .hero-trail-track {
+    animation: bento-endless-up 34s linear infinite;
+    will-change: transform;
+  }
+
+  .hero-pocket {
+    background-color: #f1f2f5;
+  }
+
+  .dark .hero-pocket {
+    background-color: #0b0b0d;
+  }
+
+  .hero-double-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.085);
+    box-shadow:
+      0 2px 10px -4px rgba(15, 23, 42, 0.065),
+      0 1px 2px rgba(15, 23, 42, 0.035),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .hero-double-card {
+    background-color: #18181d;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    box-shadow:
+      0 10px 24px -10px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Smooth 18px concave inverse-fillet junctions matching recessed pockets */
+  .hero-fillet-br {
+    background: radial-gradient(circle at 0 0, transparent 18px, #f1f2f5 18.5px);
+  }
+  .hero-fillet-tl {
+    background: radial-gradient(circle at 100% 100%, transparent 18px, #f1f2f5 18.5px);
+  }
+  .hero-fillet-bl {
+    background: radial-gradient(circle at 100% 0, transparent 18px, #f1f2f5 18.5px);
+  }
+  .hero-fillet-tr {
+    background: radial-gradient(circle at 0 100%, transparent 18px, #f1f2f5 18.5px);
+  }
+
+  .dark .hero-fillet-br {
+    background: radial-gradient(circle at 0 0, transparent 18px, #0b0b0d 18.5px);
+  }
+  .dark .hero-fillet-tl {
+    background: radial-gradient(circle at 100% 100%, transparent 18px, #0b0b0d 18.5px);
+  }
+  .dark .hero-fillet-bl {
+    background: radial-gradient(circle at 100% 0, transparent 18px, #0b0b0d 18.5px);
+  }
+  .dark .hero-fillet-tr {
+    background: radial-gradient(circle at 0 100%, transparent 18px, #0b0b0d 18.5px);
+  }
+
+  /* ==========================================================================
+     STITCHED DOUBLE-BORDER EDGE RAILS (Full Viewport Edges)
+     ========================================================================== */
+  .edge-rail-left {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--rail-hatch) 0px,
+      var(--rail-hatch) 1px,
+      transparent 1px,
+      transparent 4.5px
+    );
+    border-left: 1px dashed var(--rail-dash);
+    border-right: 1px solid var(--border);
+  }
+
+  .edge-rail-right {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--rail-hatch) 0px,
+      var(--rail-hatch) 1px,
+      transparent 1px,
+      transparent 4.5px
+    );
+    border-left: 1px solid var(--border);
+    border-right: 1px dashed var(--rail-dash);
+  }
+
+  /* ==========================================================================
+     CARD SYSTEM A — DOUBLE-BOX CATEGORY CARD
+     ========================================================================== */
+  .vel-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background-color: var(--tile);
+    padding: 5px;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .vel-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--tile-hover);
+  }
+
+  .vel-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+
+  /* ==========================================================================
+     CARD SYSTEM B — BORDERLESS SINGLE-BOX SOFT MATTE SHOWCASE TILE (Static Surface)
+     ========================================================================== */
+  .single-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: var(--tile);
+    border: 0;
+  }
+
+  .dark .single-tile {
+    background-color: #0b0b0d;
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* Floating interactive micro-object inside single matte tiles */
+  .floating-object {
+    background-color: var(--surface);
+    border: 1px solid rgba(15, 15, 15, 0.07);
+    border-radius: 12px;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 10px 24px -10px rgba(15, 15, 15, 0.1);
+  }
+
+  .dark .floating-object {
+    background-color: #1b1b20;
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 12px 28px -12px rgba(0, 0, 0, 0.78);
+  }
+
+  .flat-node {
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+  }
+
+  .dark .flat-node {
+    background-color: var(--surface-elevated);
+    border-color: var(--border-strong);
+  }
+
+  /* Recessed Segmented Toggle Track + Gliding Thumb */
+  .seg-track {
+    background-color: rgba(15, 15, 15, 0.06);
+    border-radius: 8.5px;
+    padding: 3px;
+  }
+
+  .dark .seg-track {
+    background-color: #111111;
+    border: 1px solid var(--border);
+  }
+
+  .seg-thumb {
+    background-color: var(--surface-elevated);
+    border-radius: 6px;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .seg-thumb {
+    background-color: #262626;
+    box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.08);
+  }
+
+  /* ==========================================================================
+     REVAMPED SINGLE-LAYER BUTTONS WITH SUBTLE 3D SHADOW DEPTH (NO DOUBLE BORDER)
+     ========================================================================== */
+  .tactile-btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(29, 78, 216, 0.9);
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+      0 1px 2px rgba(15, 23, 42, 0.16),
+      0 6px 14px -4px rgba(37, 99, 235, 0.36);
+    transition:
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms ease,
+      filter 150ms ease;
+  }
+
+  .tactile-btn-primary:hover {
+    filter: brightness(1.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+      0 2px 4px rgba(15, 23, 42, 0.16),
+      0 10px 20px -6px rgba(37, 99, 235, 0.42);
+  }
+
+  .tactile-btn-primary:active {
+    transform: translateY(1px) scale(0.988);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 1px 2px rgba(15, 23, 42, 0.18),
+      0 2px 6px -2px rgba(37, 99, 235, 0.3);
+  }
+
+  .dark .tactile-btn-primary {
+    border-color: rgba(59, 130, 246, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 8px 18px -6px rgba(37, 99, 235, 0.45);
+  }
+
+  .tactile-btn-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff 0%, #f8f8f9 100%);
+    color: var(--foreground);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgba(0, 0, 0, 0.05),
+      0 4px 10px -4px rgba(0, 0, 0, 0.08);
+    transition:
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms ease,
+      border-color 150ms ease,
+      background 150ms ease;
+  }
+
+  .tactile-btn-secondary:hover {
+    border-color: var(--border-strong);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 2px 4px rgba(0, 0, 0, 0.06),
+      0 7px 14px -5px rgba(0, 0, 0, 0.11);
+  }
+
+  .tactile-btn-secondary:active {
+    transform: translateY(1px) scale(0.988);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .tactile-btn-secondary {
+    background: linear-gradient(180deg, #222222 0%, #181818 100%);
+    border-color: var(--border-strong);
+    color: var(--foreground);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.45),
+      0 6px 14px -6px rgba(0, 0, 0, 0.65);
+  }
+
+  .dark .tactile-btn-secondary:hover {
+    background: linear-gradient(180deg, #282828 0%, #1d1d1d 100%);
+    border-color: #454545;
+  }
+
+  /* Left-edge horizontal fade mask for Hero right bento carousel seam */
+  .bento-left-fade-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 5%,
+      #000 13%,
+      #000 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 5%,
+      #000 13%,
+      #000 100%
+    );
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    background-color: var(--brand);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 100ms ease, background-color 140ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--brand-hover);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 100ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-strong);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(1px);
+  }
+
+  .canvas-dots {
+    background-image: radial-gradient(rgba(15, 15, 15, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .dark .canvas-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-track-col-a,
+  .bento-track-col-b,
+  .bento-track-col-c,
+  .hero-trail-track {
+    animation: none;
+  }
+  .tactile-btn-primary,
+  .tactile-btn-secondary,
+  .btn-primary,
+  .btn-secondary,
+  .single-tile,
+  .vel-card {
+    transition: none;
+  }
+}

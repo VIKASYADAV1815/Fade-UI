@@ -1,0 +1,158 @@
+export type AssetPillar =
+  | "components"
+  | "workflows"
+  | "blocks"
+  | "illustrations"
+  | "screens";
+
+export type DomainCollection =
+  | "ios"
+  | "agents"
+  | "workflows"
+  | "charts"
+  | "hardware"
+  | "marketing";
+
+export type AccessTier = "free" | "pro";
+
+export interface RegistryItem {
+  slug: string;
+  name: string;
+  summary: string;
+  pillar: AssetPillar;
+  domains: DomainCollection[];
+  tier: AccessTier;
+  hasSound?: boolean;
+  hasPhysics?: boolean;
+  isNew?: boolean;
+  cliCommand: string;
+  mcpPrompt: string;
+  dependencies?: string[];
+  files: string[];
+}
+
+export interface RegistryFilterState {
+  pillar: AssetPillar | "all";
+  domain: DomainCollection | "all";
+  tier: AccessTier | "all";
+  onlySound?: boolean;
+  onlyPhysics?: boolean;
+  query?: string;
+}
+
+export interface PillarMeta {
+  id: AssetPillar | "all";
+  label: string;
+  href: string;
+  heading: string;
+  description: string;
+}
+
+export const ASSET_PILLARS: PillarMeta[] = [
+  {
+    id: "all",
+    label: "All",
+    href: "/library",
+    heading: "Fade UI Library",
+    description:
+      "Every interactive component, branching workflow, page block, illustration, and template in one unified workspace.",
+  },
+  {
+    id: "components",
+    label: "Components",
+    href: "/components",
+    heading: "Components",
+    description:
+      "Apple-grade interactive primitives, silky fade transitions, vapor dissolve, and micro-widgets built for React 19.",
+  },
+  {
+    id: "workflows",
+    label: "Workflows",
+    href: "/workflows",
+    heading: "Workflows",
+    description:
+      "Interactive node canvases, branching model fallback traces, and physics-tuned SVG circuit flows.",
+  },
+  {
+    id: "blocks",
+    label: "Blocks",
+    href: "/blocks",
+    heading: "Blocks",
+    description:
+      "Editorial hero sections, product showcases, and high-craft marketing blocks ready to drop into any layout.",
+  },
+  {
+    id: "illustrations",
+    label: "Illustrations",
+    href: "/illustrations",
+    heading: "Illustrations",
+    description:
+      "Lightweight, code-driven animated product illustrations built in React and SVG — zero heavy video assets.",
+  },
+  {
+    id: "screens",
+    label: "Templates",
+    href: "/templates",
+    heading: "Templates",
+    description:
+      "Complete multi-pane application shells and studio screens wired with consistent elevation and keyboard flows.",
+  },
+];
+
+export const PILLAR_LIST = ASSET_PILLARS.filter(
+  (p): p is PillarMeta & { id: AssetPillar } => p.id !== "all"
+);
+
+export function getPillarMeta(id: AssetPillar | "all"): PillarMeta {
+  return ASSET_PILLARS.find((p) => p.id === id) ?? ASSET_PILLARS[0];
+}
+
+export const DOMAIN_COLLECTIONS: {
+  id: DomainCollection | "all";
+  label: string;
+  shortLabel: string;
+  description: string;
+}[] = [
+  {
+    id: "all",
+    label: "All Collections",
+    shortLabel: "All",
+    description: "Everything across the studio",
+  },
+  {
+    id: "ios",
+    label: "iOS & Apple",
+    shortLabel: "iOS",
+    description: "Dynamic Island, Spatial Glass, Spotlight, Docks & Widgets",
+  },
+  {
+    id: "agents",
+    label: "AI & Agents",
+    shortLabel: "AI Agents",
+    description: "Run traces, tool approvals, reasoning streams & orbits",
+  },
+  {
+    id: "workflows",
+    label: "Workflows & Flows",
+    shortLabel: "Workflows",
+    description: "Pan/zoom node canvases, circuit beams & git graphs",
+  },
+  {
+    id: "charts",
+    label: "Data & Charts",
+    shortLabel: "Charts",
+    description: "Dithered area plots, crosshair milestones & tick meters",
+  },
+  {
+    id: "hardware",
+    label: "Hardware & Controls",
+    shortLabel: "Hardware",
+    description: "Keycap detent controls, tick meters & subtle Web Audio",
+  },
+  {
+    id: "marketing",
+    label: "SaaS & Marketing",
+    shortLabel: "Marketing",
+    description: "Editorial heroes, living bentos & spring pricing",
+  },
+];

@@ -1,0 +1,1868 @@
+"use client";
+
+import { useEffect, useId, useMemo, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Bookmark,
+  Check,
+  Code2,
+  Copy,
+  Cpu,
+  Eye,
+  FileCode2,
+  Laptop,
+  Maximize2,
+  Minus,
+  Moon,
+  RotateCcw,
+  SlidersHorizontal,
+  Smartphone,
+  Sun,
+  Tablet,
+  Terminal,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+import {
+  getRegistryDocsMeta,
+  renderRegistryPreview,
+  SLUG_SIGNATURE_ACCENT,
+} from "@/components/detail/RegistrySandbox";
+import { useStudio } from "@/components/providers/StudioProvider";
+import { BrandMark } from "@/components/ui/BrandMark";
+import { TactileButton } from "@/components/ui/TactileButton";
+import { WorkspaceShell } from "@/components/workspace/WorkspaceShell";
+import { playSound } from "@/lib/sound";
+import { EASE_OUT_EXPO, SPRING_SNAPPY } from "@/lib/tokens";
+import { REGISTRY_MANIFEST } from "@/registry/manifest";
+import { getPillarMeta, type RegistryItem } from "@/registry/types";
+
+type StageTab = "preview" | "code";
+type CodeFileTab = "usage" | "source";
+type ViewportSize = "full" | "tablet" | "mobile";
+type PackageManager = "npx" | "pnpm" | "bun";
+type InstallTab = "cli" | "manual" | "mcp";
+
+const ACCENT_SWATCHES = [
+  { id: "blue", label: "Cobalt", hex: "#2563eb" },
+  { id: "ember", label: "Ember", hex: "#ea580c" },
+  { id: "emerald", label: "Signal", hex: "#10b981" },
+  { id: "amber", label: "Amber", hex: "#d97706" },
+  { id: "iris", label: "Iris", hex: "#6366f1" },
+  { id: "graphite", label: "Graphite", hex: "#141416" },
+];
+
+const DEVICE_MORPH_SPRING = {
+  type: "spring" as const,
+  stiffness: 240,
+  damping: 29,
+  mass: 0.9,
+};
+
+const TOC_ITEMS = [
+  { id: "preview", label: "Preview" },
+  { id: "installation", label: "Installation" },
+  { id: "guidelines", label: "Overview & use" },
+  { id: "props", label: "Props" },
+  { id: "related", label: "Related" },
+] as const;
+
+interface EditorialDetailCopy {
+  overview: string;
+  whenToUse: string[];
+  whenNotToUse: string[];
+}
+
+/**
+ * Register component-specific overview & usage guidelines keyed by `RegistryItem.slug`.
+ */
+const COMPONENT_EDITORIAL_COPY: Record<string, EditorialDetailCopy> = {
+  "core-stack": {
+    overview:
+      "A row of double-bordered technology pedestals where the outer recessed frame stays anchored while only the inner tile pops forward in 3D perspective on hover and settles back with a calibrated elastic bounce.",
+    whenToUse: [
+      "Developer tools, SaaS landing pages, and portfolio architecture sections highlighting your core technology stack.",
+      "Minimal tech strips where tactile 3D lift, elastic return bounce, and quiet micro-pill labels elevate brand craft.",
+      "Light and Dark editorial interfaces wanting zero external icon-library bloat with pure inline vector marks.",
+    ],
+    whenNotToUse: [
+      "Static enterprise compliance footers displaying 20+ partner logos where hover elevation adds clutter.",
+      "Touch-only mobile navigation bars where hover-triggered tooltips are not the primary interaction.",
+      "High-density data tables or form controls requiring compact single-row inputs.",
+    ],
+  },
+  "confetti-button": {
+    overview:
+      "A keycap detent action button combining Fade UI's mechanical press ledge with a self-contained 60fps physics confetti burst and fading label confirmation.",
+    whenToUse: [
+      "Milestone actions like launching a deployment, completing onboarding, or publishing a release.",
+      "Primary hero or upgrade CTAs where tactile celebratory feedback reinforces completion.",
+      "Interfaces wanting physics celebration without adding third-party canvas dependencies.",
+    ],
+    whenNotToUse: [
+      "Destructive actions like deleting records or revoking keys.",
+      "High-frequency toolbar controls clicked repeatedly in rapid succession.",
+      "Compact table row actions where floating bursts obscure neighboring cells.",
+    ],
+  },
+  "stack-carousel": {
+    overview:
+      "An interactive 3D swipeable card deck pairing drag-throw spring physics and custom built-in artwork cards with a synchronized expandable detail inspector.",
+    whenToUse: [
+      "Product feature tours, studio case-study decks, and visual onboarding galleries.",
+      "Editorial landing sections where physical drag gestures communicate craft better than flat grids.",
+      "Light and Dark showcases pairing visual artwork on the left with structured metadata on the right.",
+    ],
+    whenNotToUse: [
+      "Comparison tables where users must inspect 4+ items side-by-side simultaneously.",
+      "Long text documentation that requires linear vertical scrolling.",
+      "Strict form wizards where forward progress requires field validation.",
+    ],
+  },
+  "tag-input": {
+    overview:
+      "A recessed double-bordered tag composer engineered with spring popLayout chip transitions, Enter/comma commit, Backspace deletion, and a tabular limit indicator.",
+    whenToUse: [
+      "Filtering dashboards, adding skills or stack keywords, and assigning multi-label metadata.",
+      "Compact settings forms where keyboard-first entry speeds up power users.",
+      "Interfaces wanting clean tactile chips with zero layout jitter as items wrap across rows.",
+    ],
+    whenNotToUse: [
+      "Selecting a single option from a fixed list — use a segmented control or select instead.",
+      "Long freeform paragraphs or multi-sentence notes.",
+      "Complex searchable multi-selects with hundreds of remote async records.",
+    ],
+  },
+  "event-scheduler": {
+    overview:
+      "A self-contained Month & Agenda calendar workspace with date indicators, an inline spring event creation sheet, quick deletion, and one-click CSV export.",
+    whenToUse: [
+      "Product release calendars, team sprint planners, and booking/scheduling dashboards.",
+      "Admin workspaces needing a clean zero-dependency calendar block that adapts to Light and Dark modes.",
+      "Interactive SaaS demos showcasing live stateful CRUD interactions right in the browser.",
+    ],
+    whenNotToUse: [
+      "Simple date-of-birth pickers inside a checkout or signup form.",
+      "Full Google Calendar clones requiring multi-timezone drag-resizing across 20 simultaneous resources.",
+      "Read-only timeline logs where a vertical commit or activity list communicates faster.",
+    ],
+  },
+  "dynamic-checkout": {
+    overview:
+      "A 4-step morphing checkout flow pairing directional blur-slide transitions, live card formatting, and an interactive 3D flipping metal card triggered automatically on CVV focus.",
+    whenToUse: [
+      "SaaS upgrade modals, digital license checkouts, and compact single-product payment flows.",
+      "Product demos highlighting smooth spring height morphing across multi-step forms.",
+      "Modern billing experiences where live visual card feedback increases user confidence.",
+    ],
+    whenNotToUse: [
+      "Complex multi-vendor shopping carts with dozens of line items and shipping calculators.",
+      "Regulated flows requiring embedded third-party hosted iframe elements without custom card inputs.",
+      "Single-click saved-card purchases where a 3-step wizard adds unnecessary friction.",
+    ],
+  },
+  "smart-code-diff": {
+    overview:
+      "An adaptive Light & Dark split/unified code diff inspector with file switcher tabs, one-click copy, and a spring-animated verification terminal drawer.",
+    whenToUse: [
+      "AI coding agent review panels, refactor previews, and developer documentation comparisons.",
+      "Changelog and migration guides contrasting before/after snippets cleanly.",
+      "Engineering landing pages showcasing code quality or automated optimization workflows.",
+    ],
+    whenNotToUse: [
+      "Single static code snippets that have no before/after comparison.",
+      "Full IDE editors requiring multi-file LSP autocomplete and live debugging.",
+      "Non-technical consumer dashboards where source diffs create cognitive noise.",
+    ],
+  },
+  "signature-pad": {
+    overview:
+      "A HiDPI calligraphic signature pad with speed-reactive ink physics, live pixel-dust evaporation on clear, stroke-by-stroke replay, a liquid morphing seal dock, and PNG export.",
+    whenToUse: [
+      "Contract approvals, transfer authorizations, delivery confirmations, and onboarding agreements.",
+      "Mobile and desktop touch/pointer workflows needing crisp pressure-like handwritten ink.",
+      "Fintech and legal interfaces requiring verified signature confirmation with downloadable PNG output.",
+    ],
+    whenNotToUse: [
+      "Simple checkbox terms-of-service agreements where typing or clicking is faster.",
+      "Freehand illustration canvases needing layers, brush palettes, and vector editing.",
+      "Zero-JS static forms without client-side canvas support.",
+    ],
+  },
+};
+
+function getEditorialCopy(item: RegistryItem): EditorialDetailCopy {
+  if (COMPONENT_EDITORIAL_COPY[item.slug]) {
+    return COMPONENT_EDITORIAL_COPY[item.slug];
+  }
+
+  const pillarLabel = getPillarMeta(item.pillar).label.toLowerCase();
+  return {
+    overview: `${item.name} is a self-contained ${pillarLabel.replace(/s$/, "")} crafted for React 19 and Tailwind CSS v4. It inherits your semantic Light and Dark surface tokens directly with zero runtime lock-in.`,
+    whenToUse: [
+      `Surfacing interactive ${pillarLabel} states where calibrated spring physics improve clarity over static markup.`,
+      "Product interfaces that want direct TypeScript source ownership inside src/components/ui.",
+      item.hasSound
+        ? "Interactive controls where opt-in Web Audio ticks reinforce clicks, toggles, and transitions."
+        : "Editorial dashboards and app shells requiring crisp optical contrast in both Light and Dark themes.",
+    ],
+    whenNotToUse: [
+      "Zero-JS static emails or purely static pages where client hydration is unavailable.",
+      "High-frequency tables rendering hundreds of simultaneous animated instances on low-power devices.",
+      "System forms or dialogs strictly constrained to native browser OS primitives.",
+    ],
+  };
+}
+
+/** Unified Tabbed Stage Code Viewer (Usage + Full Source inside the Stage toggle — Zero Duplication) */
+function StageCodeViewer({
+  files,
+  activeId,
+  onSelect,
+  onCopy,
+  copied,
+}: {
+  files: ReadonlyArray<{ id: CodeFileTab; label: string; code: string }>;
+  activeId: CodeFileTab;
+  onSelect: (id: CodeFileTab) => void;
+  onCopy: (code: string) => void;
+  copied: boolean;
+}) {
+  const activeFile = files.find((f) => f.id === activeId) ?? files[0];
+  const lines = activeFile.code.trimEnd().split("\n");
+
+  return (
+    <div className="flex h-[450px] flex-col overflow-hidden rounded-[16px] bg-tile text-foreground sm:h-[500px] dark:bg-[#0b0b0d]">
+      {/* Subtle Top File-Tab Bar */}
+      <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-black/[0.05] px-2.5 dark:border-white/[0.05]">
+        <div className="flex min-w-0 items-center gap-1 overflow-x-auto no-scrollbar">
+          {files.map((file) => {
+            const active = file.id === activeFile.id;
+            return (
+              <button
+                key={file.id}
+                type="button"
+                onClick={() => onSelect(file.id)}
+                className={`relative inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 text-[11.5px] font-medium transition-colors ${
+                  active
+                    ? "bg-surface text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:bg-[#1b1b20]"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <FileCode2 className="size-3 opacity-70" strokeWidth={1.7} />
+                <span className="truncate">{file.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onCopy(activeFile.code)}
+          className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.08]"
+        >
+          {copied ? (
+            <>
+              <Check className="size-3 text-[#10b981]" strokeWidth={2.2} />
+              <span className="text-[#10b981]">Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="size-3" strokeWidth={1.75} />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Scrollable Code Body */}
+      <div className="no-scrollbar flex-1 overflow-auto">
+        <pre className="px-4 py-4 text-[12px] leading-[1.72]">
+          <code>
+            {lines.map((line, i) => (
+              <div key={i} className="flex">
+                <span className="mr-4 inline-block w-6 shrink-0 select-none text-right text-[11px] text-faint-foreground/70 tabular-nums">
+                  {i + 1}
+                </span>
+                <span className="whitespace-pre text-foreground/90">{line || " "}</span>
+              </div>
+            ))}
+          </code>
+        </pre>
+      </div>
+    </div>
+  );
+}
+
+export function ComponentDetailClient({
+  item,
+  sourceCode,
+}: {
+  item: RegistryItem;
+  sourceCode?: string;
+}) {
+  const stageId = useId();
+  const installId = useId();
+  const { theme, mounted, soundEnabled, toggleSound } = useStudio();
+
+  const defaultAccent = SLUG_SIGNATURE_ACCENT[item.slug] ?? "#2563eb";
+
+  // Interactive Stage State
+  const [stageTab, setStageTab] = useState<StageTab>("preview");
+  const [codeFileTab, setCodeFileTab] = useState<CodeFileTab>("usage");
+  const [stageSurface, setStageSurface] = useState<"auto" | "light" | "dark">("auto");
+  const [viewport, setViewport] = useState<ViewportSize>("full");
+  const [previewScale, setPreviewScale] = useState<number>(1);
+  const [accentHex, setAccentHex] = useState<string>(defaultAccent);
+  const [controlsOpen, setControlsOpen] = useState<boolean>(false);
+  const [fullscreen, setFullscreen] = useState<boolean>(false);
+  const [replayKey, setReplayKey] = useState<number>(0);
+
+  // Docs & Install State
+  const [installTab, setInstallTab] = useState<InstallTab>("cli");
+  const [pm, setPm] = useState<PackageManager>("npx");
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [activeToc, setActiveToc] = useState<string>("preview");
+
+  const baseDocs = getRegistryDocsMeta(item.slug, item.name);
+  const docs = useMemo(
+    () => (sourceCode ? { ...baseDocs, code: sourceCode } : baseDocs),
+    [baseDocs, sourceCode]
+  );
+  const editorial = useMemo(() => getEditorialCopy(item), [item]);
+  const pillarMeta = getPillarMeta(item.pillar);
+
+  const currentIdx = REGISTRY_MANIFEST.findIndex((entry) => entry.slug === item.slug);
+  const prevItem = currentIdx > 0 ? REGISTRY_MANIFEST[currentIdx - 1] : null;
+  const nextItem =
+    currentIdx >= 0 && currentIdx < REGISTRY_MANIFEST.length - 1
+      ? REGISTRY_MANIFEST[currentIdx + 1]
+      : null;
+
+  // Related items: prioritize same pillar first, then same domains so there are always 2–3 relevant cards
+  const relatedItems = useMemo(() => {
+    const samePillar = REGISTRY_MANIFEST.filter(
+      (entry) => entry.slug !== item.slug && entry.pillar === item.pillar
+    );
+    const sameDomain = REGISTRY_MANIFEST.filter(
+      (entry) =>
+        entry.slug !== item.slug &&
+        entry.pillar !== item.pillar &&
+        entry.domains.some((d) => item.domains.includes(d))
+    );
+    const fallback = REGISTRY_MANIFEST.filter(
+      (entry) =>
+        entry.slug !== item.slug &&
+        !samePillar.includes(entry) &&
+        !sameDomain.includes(entry)
+    );
+    return [...samePillar, ...sameDomain, ...fallback].slice(0, 3);
+  }, [item]);
+
+  const relatedHeading =
+    REGISTRY_MANIFEST.filter((e) => e.slug !== item.slug && e.pillar === item.pillar).length > 0
+      ? `More ${pillarMeta.label}`
+      : `Related to ${item.name}`;
+
+  const pkgTarget = item.cliCommand.split(" ").pop() ?? `@fade/${item.slug}`;
+  const cliParts =
+    pm === "pnpm"
+      ? { runner: "pnpm dlx", args: "shadcn@latest add", pkg: pkgTarget }
+      : pm === "bun"
+        ? { runner: "bunx --bun", args: "shadcn@latest add", pkg: pkgTarget }
+        : { runner: "npx", args: "shadcn@latest add", pkg: pkgTarget };
+  const cliByPm = `${cliParts.runner} ${cliParts.args} ${cliParts.pkg}`;
+
+  const depsList = item.dependencies?.length ? item.dependencies : ["motion", "lucide-react"];
+  const manualParts =
+    pm === "pnpm"
+      ? { runner: "pnpm", args: "add", pkg: depsList.join(" ") }
+      : pm === "bun"
+        ? { runner: "bun", args: "add", pkg: depsList.join(" ") }
+        : { runner: "npm", args: "install", pkg: depsList.join(" ") };
+  const manualDepsCmd = `${manualParts.runner} ${manualParts.args} ${manualParts.pkg}`;
+
+  // Reset accent & scroll to top on slug change
+  useEffect(() => {
+    setAccentHex(SLUG_SIGNATURE_ACCENT[item.slug] ?? "#2563eb");
+    setActiveToc("preview");
+    const scroller = document.getElementById("workspace-scroll-container");
+    if (scroller) scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [item.slug]);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("tactile-saved-slugs");
+      if (!raw) return;
+      const list = JSON.parse(raw) as string[];
+      setSaved(list.includes(item.slug));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [item.slug]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFullscreen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fullscreen]);
+
+  // Accurate scroll-spy bound to #workspace-scroll-container
+  useEffect(() => {
+    const scrollRoot = document.getElementById("workspace-scroll-container");
+    const ids = TOC_ITEMS.map((t) => t.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActiveToc(visible[0].target.id);
+        }
+      },
+      {
+        root: scrollRoot,
+        rootMargin: "-10% 0px -65% 0px",
+        threshold: 0.01,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [item.slug]);
+
+  const scrollToSection = (id: string) => {
+    setActiveToc(id);
+    playSound("tick");
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const openCodeInStage = (file: CodeFileTab) => {
+    setCodeFileTab(file);
+    setStageTab("code");
+    playSound("tick");
+    const previewEl = document.getElementById("preview");
+    if (previewEl) {
+      previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const toggleSave = () => {
+    playSound("tick");
+    setSaved((prev) => {
+      const next = !prev;
+      try {
+        const raw = window.localStorage.getItem("tactile-saved-slugs");
+        const list = raw ? (JSON.parse(raw) as string[]) : [];
+        const updated = next
+          ? Array.from(new Set([...list, item.slug]))
+          : list.filter((s) => s !== item.slug);
+        window.localStorage.setItem("tactile-saved-slugs", JSON.stringify(updated));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const copyText = (key: string, text: string) => {
+    void navigator.clipboard?.writeText(text);
+    playSound("copy");
+    setCopiedKey(key);
+    window.setTimeout(() => setCopiedKey((k) => (k === key ? null : k)), 1500);
+  };
+
+  const resetControls = () => {
+    setAccentHex(defaultAccent);
+    setViewport("full");
+    setPreviewScale(1);
+    setStageSurface("auto");
+    setReplayKey((k) => k + 1);
+    playSound("morph");
+  };
+
+  const resolvedStageDark =
+    stageSurface === "dark" || (stageSurface === "auto" && mounted && theme === "dark");
+
+  const viewportLabel =
+    viewport === "mobile"
+      ? "iPhone · 342px"
+      : viewport === "tablet"
+        ? "iPad · 720px"
+        : "Desktop · 100%";
+
+  /** Persistent Spring-Morphing Device Preview Canvas: Seamless Desktop ↔ iPad Pro ↔ iPhone Hardware Morph */
+  const renderPreviewCanvas = (isFullscreenView = false) => {
+    const isDeviceFrame = viewport !== "full";
+    const screenThemeClass = resolvedStageDark
+      ? "dark bg-[#0b0b0d] text-white"
+      : "bg-tile text-[#09090b]";
+
+    const targetMaxWidth =
+      viewport === "mobile" ? 342 : viewport === "tablet" ? 740 : 2000;
+    const targetOuterRadius =
+      viewport === "mobile" ? 50 : viewport === "tablet" ? 34 : 16;
+    const targetOuterPadding =
+      viewport === "mobile" ? 7 : viewport === "tablet" ? 8 : 0;
+    const targetInnerRadius =
+      viewport === "mobile" ? 43 : viewport === "tablet" ? 26 : 16;
+    const targetScreenHeight: number | "auto" =
+      viewport === "mobile"
+        ? 642
+        : viewport === "tablet"
+          ? 540
+          : isFullscreenView
+            ? 680
+            : "auto";
+
+    return (
+      <motion.div
+        animate={{
+          paddingTop: isDeviceFrame ? 28 : 0,
+          paddingBottom: isDeviceFrame ? 28 : 0,
+          paddingLeft: isDeviceFrame ? 12 : 0,
+          paddingRight: isDeviceFrame ? 12 : 0,
+        }}
+        transition={DEVICE_MORPH_SPRING}
+        className={`relative flex w-full items-center justify-center rounded-[16px] transition-colors duration-300 ${
+          isDeviceFrame ? "bg-black/[0.018] dark:bg-white/[0.015]" : "bg-transparent"
+        }`}
+      >
+        {/* Stage Controls Popover */}
+        <AnimatePresence>
+          {controlsOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -6, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.97 }}
+              transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+              className={`absolute right-3.5 top-3.5 z-30 w-[236px] rounded-[13px] border p-3.5 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.28)] backdrop-blur-xl ${
+                resolvedStageDark
+                  ? "border-white/[0.1] bg-[#16161a]/95 text-white"
+                  : "border-black/[0.08] bg-white/95 text-[#09090b]"
+              }`}
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-[11.5px] font-medium">Stage settings</span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    title="Reset controls"
+                    onClick={resetControls}
+                    className="grid size-5 cursor-pointer place-items-center rounded-[5px] opacity-60 transition-opacity hover:opacity-100"
+                  >
+                    <RotateCcw className="size-3" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Close controls"
+                    onClick={() => setControlsOpen(false)}
+                    className="grid size-5 cursor-pointer place-items-center rounded-[5px] opacity-60 transition-opacity hover:opacity-100"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-3 text-[11px]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="opacity-65">Accent</span>
+                  <div className="flex items-center gap-1.5">
+                    {ACCENT_SWATCHES.map((s) => {
+                      const active = accentHex === s.hex;
+                      return (
+                        <button
+                          key={s.id}
+                          type="button"
+                          title={s.label}
+                          onClick={() => {
+                            setAccentHex(s.hex);
+                            playSound("tick");
+                          }}
+                          style={{ backgroundColor: s.hex }}
+                          className={`size-3.5 cursor-pointer rounded-full transition-transform ${
+                            active
+                              ? "scale-115 ring-2 ring-current/40 ring-offset-1 ring-offset-transparent"
+                              : "opacity-65 hover:opacity-100"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="opacity-65">Scale</span>
+                  <div className="inline-flex items-center gap-0.5 rounded-[7px] bg-black/[0.05] p-0.5 dark:bg-white/[0.07]">
+                    {[0.9, 1, 1.1].map((sc) => {
+                      const active = previewScale === sc;
+                      return (
+                        <button
+                          key={sc}
+                          type="button"
+                          onClick={() => {
+                            setPreviewScale(sc);
+                            playSound("tick");
+                          }}
+                          className={`cursor-pointer rounded-[5px] px-1.5 py-0.5 text-[10px] font-medium tabular-nums transition-colors ${
+                            active
+                              ? resolvedStageDark
+                                ? "bg-white/15 text-white"
+                                : "bg-white text-black shadow-xs"
+                              : "opacity-55 hover:opacity-100"
+                          }`}
+                        >
+                          {Math.round(sc * 100)}%
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 border-t border-current/10 pt-2.5">
+                  <span className="opacity-65">Audio SFX</span>
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-black/[0.05] px-2 py-0.5 text-[10.5px] font-medium dark:bg-white/[0.08]"
+                  >
+                    {soundEnabled ? (
+                      <>
+                        <Volume2 className="size-3 text-[#2563eb]" />
+                        <span>On</span>
+                      </>
+                    ) : (
+                      <>
+                        <VolumeX className="size-3 opacity-60" />
+                        <span>Off</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* SINGLE PERSISTENT MORPHING HARDWARE CHASSIS */}
+        <motion.div
+          animate={{
+            maxWidth: targetMaxWidth,
+            borderRadius: targetOuterRadius,
+            padding: targetOuterPadding,
+          }}
+          transition={DEVICE_MORPH_SPRING}
+          className={`relative w-full transition-colors duration-300 ${
+            isDeviceFrame
+              ? "border border-black/[0.13] bg-background dark:border-white/[0.15]"
+              : "border border-transparent bg-transparent"
+          }`}
+        >
+          {/* iPhone Hardware Side Buttons (Smoothly Fade In/Out) */}
+          <AnimatePresence>
+            {viewport === "mobile" && (
+              <motion.div
+                key="mobile-buttons"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                aria-hidden="true"
+                className="pointer-events-none"
+              >
+                <span className="absolute -left-[3px] top-[106px] h-6 w-[2.5px] rounded-l-full border-y border-l border-black/[0.14] bg-background dark:border-white/[0.16]" />
+                <span className="absolute -left-[3px] top-[148px] h-11 w-[2.5px] rounded-l-full border-y border-l border-black/[0.14] bg-background dark:border-white/[0.16]" />
+                <span className="absolute -left-[3px] top-[204px] h-11 w-[2.5px] rounded-l-full border-y border-l border-black/[0.14] bg-background dark:border-white/[0.16]" />
+                <span className="absolute -right-[3px] top-[168px] h-15 w-[2.5px] rounded-r-full border-y border-r border-black/[0.14] bg-background dark:border-white/[0.16]" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* iPad Pro Hardware Top & Left Buttons (Smoothly Fade In/Out) */}
+          <AnimatePresence>
+            {viewport === "tablet" && (
+              <motion.div
+                key="tablet-buttons"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                aria-hidden="true"
+                className="pointer-events-none"
+              >
+                <span className="absolute -top-[3px] right-[88px] h-[2.5px] w-9 rounded-t-full border-x border-t border-black/[0.14] bg-background dark:border-white/[0.16]" />
+                <span className="absolute -top-[3px] right-[44px] h-[2.5px] w-9 rounded-t-full border-x border-t border-black/[0.14] bg-background dark:border-white/[0.16]" />
+                <span className="absolute -left-[3px] top-[52px] h-10 w-[2.5px] rounded-l-full border-y border-l border-black/[0.14] bg-background dark:border-white/[0.16]" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* SINGLE PERSISTENT INNER SCREEN */}
+          <motion.div
+            animate={{
+              height: targetScreenHeight,
+              borderRadius: targetInnerRadius,
+            }}
+            transition={DEVICE_MORPH_SPRING}
+            className={`relative flex w-full flex-col overflow-hidden transition-colors duration-200 ${
+              isDeviceFrame
+                ? "border border-black/[0.08] dark:border-white/[0.09]"
+                : "min-h-[420px] border border-transparent"
+            } ${screenThemeClass}`}
+          >
+            {/* Animated Top Status Bar (Morphs Cleanly In/Out for iPhone & iPad) */}
+            <AnimatePresence initial={false}>
+              {viewport === "mobile" && (
+                <motion.div
+                  key="mobile-status"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 48 }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={DEVICE_MORPH_SPRING}
+                  className="relative flex shrink-0 items-center justify-between overflow-hidden px-6 pt-2"
+                >
+                  <span className="text-[11px] font-semibold tracking-[-0.01em] opacity-75 tabular-nums">
+                    9:41
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-3 flex h-[20px] w-[82px] -translate-x-1/2 items-center justify-end rounded-full bg-black/[0.09] px-2 dark:bg-white/[0.1]"
+                  >
+                    <span className="size-1.5 rounded-full bg-black/[0.22] dark:bg-white/[0.26]" />
+                  </span>
+
+                  <div className="flex items-center gap-1.5 opacity-65" aria-hidden="true">
+                    <span className="flex items-end gap-[1.5px]">
+                      <span className="h-[4px] w-[2px] rounded-full bg-current" />
+                      <span className="h-[6px] w-[2px] rounded-full bg-current" />
+                      <span className="h-[8px] w-[2px] rounded-full bg-current" />
+                      <span className="h-[10px] w-[2px] rounded-full bg-current opacity-40" />
+                    </span>
+                    <span className="flex h-[9px] w-[17px] items-center rounded-[2.5px] border border-current/70 p-[1px]">
+                      <span className="h-full w-[78%] rounded-[1px] bg-current" />
+                    </span>
+                  </div>
+                </motion.div>
+              )}
+
+              {viewport === "tablet" && (
+                <motion.div
+                  key="tablet-status"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 36 }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={DEVICE_MORPH_SPRING}
+                  className="relative flex shrink-0 items-center justify-between overflow-hidden px-5 text-[10.5px]"
+                >
+                  <div className="flex items-center gap-2 font-medium opacity-65 tabular-nums">
+                    <span>9:41</span>
+                    <span className="opacity-45">·</span>
+                    <span className="font-normal">iPadOS</span>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-1/2 size-[6.5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/[0.14] ring-[2px] ring-black/[0.04] dark:bg-white/[0.18] dark:ring-white/[0.05]"
+                  />
+
+                  <div className="flex items-center gap-2 opacity-60">
+                    <span className="text-[10px] tabular-nums">100%</span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-[9px] w-[17px] items-center rounded-[2.5px] border border-current/70 p-[1px]"
+                    >
+                      <span className="h-full w-full rounded-[1px] bg-current" />
+                    </span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Persistent Live Component Stage (Never Remounts on Device Switch!) */}
+            <div
+              className={`flex flex-1 items-center justify-center transition-[padding] duration-300 ${
+                viewport === "mobile"
+                  ? "overflow-y-auto px-3.5 py-5"
+                  : viewport === "tablet"
+                    ? "overflow-y-auto p-6"
+                    : item.slug === "ai-chatbot-block" ||
+                        item.slug === "ai-chat-ui" ||
+                        item.slug === "task-manager-block" ||
+                        item.slug === "analytics-overview-block" ||
+                        item.slug === "onboarding-flow-block" ||
+                        item.slug === "billing-console-block"
+                      ? "overflow-hidden p-0"
+                      : "overflow-hidden p-6 sm:p-10"
+              }`}
+            >
+              <div
+                key={`${replayKey}-${stageSurface}`}
+                style={{ transform: `scale(${previewScale})` }}
+                className="flex w-full origin-center items-center justify-center transition-transform duration-200"
+              >
+                {renderRegistryPreview(item.slug, {
+                  accentHex,
+                  soundEnabled,
+                  compact: viewport === "mobile",
+                })}
+              </div>
+            </div>
+
+            {/* Animated Bottom Home Indicator Pill */}
+            <AnimatePresence initial={false}>
+              {isDeviceFrame && (
+                <motion.div
+                  key="device-home-bar"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: viewport === "mobile" ? 28 : 24 }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={DEVICE_MORPH_SPRING}
+                  className="flex shrink-0 items-center justify-center overflow-hidden pb-1"
+                >
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ width: viewport === "mobile" ? 108 : 144 }}
+                    transition={DEVICE_MORPH_SPRING}
+                    className="h-[4px] rounded-full bg-current opacity-20"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    );
+  };
+
+  return (
+    <>
+      <WorkspaceShell
+        activePillar={item.pillar}
+        activeSlug={item.slug}
+        breadcrumbs={[
+          { label: "fade ui", href: "/" },
+          { label: "Library", href: "/library" },
+          { label: pillarMeta.label, href: pillarMeta.href },
+          { label: item.name },
+        ]}
+      >
+        {/* WORKSPACE BODY: Wide Tight-Edge Column + Compact Sticky Right Git-Commit Rail */}
+        <div className="flex w-full flex-1 gap-6 px-2.5 pb-16 pt-5 sm:px-5 lg:gap-7">
+          {/* MAIN CONTENT COLUMN (Expanded Width, Tighter Side Gaps) */}
+          <main className="min-w-0 flex-1">
+            {/* HEADER BLOCK */}
+            <div className="flex flex-col justify-between gap-4 px-1 pb-5 sm:flex-row sm:items-end">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                  <Link
+                    href={pillarMeta.href}
+                    onClick={() => playSound("tick")}
+                    className="font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
+                  >
+                    {pillarMeta.label}
+                  </Link>
+                  <span className="opacity-35">·</span>
+                  <span className={item.tier === "pro" ? "badge-pro" : "badge-free"}>
+                    {item.tier === "pro" ? "Pro" : "Free"}
+                  </span>
+                  {item.hasSound && (
+                    <>
+                      <span className="opacity-35">·</span>
+                      <span className="inline-flex items-center gap-1 text-muted-foreground">
+                        <Volume2 className="size-3 opacity-75" strokeWidth={1.7} />
+                        <span>Audio SFX</span>
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <h1 className="mt-2 text-[28px] font-medium leading-[1.12] tracking-[-0.032em] text-foreground sm:text-[34px]">
+                  {item.name}
+                </h1>
+                <p className="mt-1.5 max-w-[640px] text-[13.5px] leading-[1.6] text-muted-foreground">
+                  {item.summary}
+                </p>
+              </div>
+
+              {/* Clean Compact Header Actions */}
+              <div className="flex shrink-0 items-center gap-1.5 self-start sm:self-end">
+                <button
+                  type="button"
+                  onClick={() => copyText("header-cli", cliByPm)}
+                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-tile px-3 text-[11.5px] font-medium text-foreground transition-opacity hover:opacity-85 dark:bg-[#0b0b0d]"
+                >
+                  <Terminal className="size-3.5 text-muted-foreground" strokeWidth={1.75} />
+                  <span className="max-w-[160px] truncate">{pkgTarget}</span>
+                  {copiedKey === "header-cli" ? (
+                    <Check className="size-3 text-[#10b981]" strokeWidth={2.3} />
+                  ) : (
+                    <Copy className="size-3 text-muted-foreground" strokeWidth={1.75} />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleSave}
+                  aria-label={saved ? "Remove bookmark" : "Bookmark component"}
+                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[11.5px] font-medium transition-colors ${
+                    saved
+                      ? "bg-foreground text-background"
+                      : "bg-tile text-muted-foreground hover:text-foreground dark:bg-[#0b0b0d]"
+                  }`}
+                >
+                  <Bookmark
+                    className={`size-3.5 ${saved ? "fill-current" : ""}`}
+                    strokeWidth={1.7}
+                  />
+                  <span className="hidden sm:inline">{saved ? "Saved" : "Save"}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* ============================================================
+                SECTION 1: BORDERLESS EXPANSIVE PREVIEW CANVAS + QUIET TOOLBAR
+               ============================================================ */}
+            <section id="preview" className="scroll-mt-20">
+              {/* Quiet Single-Row Stage Controls */}
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+                {/* Left: Preview | Code */}
+                <LayoutGroup id={`${stageId}-tabs`}>
+                  <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.045] p-0.5 dark:bg-white/[0.05]">
+                    {(
+                      [
+                        { id: "preview", label: "Preview", icon: Eye },
+                        { id: "code", label: "Code", icon: Code2 },
+                      ] as const
+                    ).map((t) => {
+                      const Icon = t.icon;
+                      const active = stageTab === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => {
+                            setStageTab(t.id);
+                            playSound("tick");
+                          }}
+                          className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-[6.5px] px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                            active
+                              ? "text-foreground"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId={`${stageId}-pill`}
+                              transition={SPRING_SNAPPY}
+                              className="pointer-events-none absolute inset-0 rounded-[6.5px] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#1e1e23]"
+                            />
+                          )}
+                          <Icon className="relative z-10 size-3.5" strokeWidth={1.7} />
+                          <span className="relative z-10">{t.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </LayoutGroup>
+
+                {/* Center: Full-Canvas Device Switcher (With Gliding Spring Pill) */}
+                {stageTab === "preview" && (
+                  <LayoutGroup id={`${stageId}-viewport`}>
+                    <div className="hidden items-center gap-0.5 rounded-[8px] bg-black/[0.045] p-0.5 md:inline-flex dark:bg-white/[0.05]">
+                      {(
+                        [
+                          { id: "full", icon: Laptop, label: "Desktop (100%)" },
+                          { id: "tablet", icon: Tablet, label: "iPad (740px)" },
+                          { id: "mobile", icon: Smartphone, label: "iPhone (342px)" },
+                        ] as const
+                      ).map((vp) => {
+                        const Icon = vp.icon;
+                        const active = viewport === vp.id;
+                        return (
+                          <button
+                            key={vp.id}
+                            type="button"
+                            title={vp.label}
+                            aria-label={vp.label}
+                            onClick={() => {
+                              setViewport(vp.id);
+                              playSound("tick");
+                            }}
+                            className={`relative grid size-6.5 cursor-pointer place-items-center rounded-[6px] transition-colors ${
+                              active
+                                ? "text-foreground"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId={`${stageId}-vp-pill`}
+                                transition={SPRING_SNAPPY}
+                                className="pointer-events-none absolute inset-0 rounded-[6px] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#1e1e23]"
+                              />
+                            )}
+                            <Icon className="relative z-10 size-3.5" strokeWidth={1.7} />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </LayoutGroup>
+                )}
+
+                {/* Right: Stage Theme | Replay | Controls | Fullscreen */}
+                <div className="flex items-center gap-1">
+                  {stageTab === "preview" && (
+                    <>
+                      <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.045] p-0.5 dark:bg-white/[0.05]">
+                        <button
+                          type="button"
+                          title="Light canvas"
+                          aria-label="Light canvas"
+                          onClick={() => {
+                            setStageSurface("light");
+                            playSound("tick");
+                          }}
+                          className={`grid size-6 cursor-pointer place-items-center rounded-[6px] transition-colors ${
+                            !resolvedStageDark
+                              ? "bg-surface text-foreground shadow-xs dark:bg-[#1e1e23]"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <Sun className="size-3" strokeWidth={1.8} />
+                        </button>
+                        <button
+                          type="button"
+                          title="Dark canvas"
+                          aria-label="Dark canvas"
+                          onClick={() => {
+                            setStageSurface("dark");
+                            playSound("tick");
+                          }}
+                          className={`grid size-6 cursor-pointer place-items-center rounded-[6px] transition-colors ${
+                            resolvedStageDark
+                              ? "bg-surface text-foreground shadow-xs dark:bg-[#1e1e23]"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <Moon className="size-3" strokeWidth={1.8} />
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        title="Replay animation"
+                        aria-label="Replay animation"
+                        onClick={() => {
+                          setReplayKey((k) => k + 1);
+                          playSound("morph");
+                        }}
+                        className="grid size-7 cursor-pointer place-items-center rounded-[7px] text-muted-foreground transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.07]"
+                      >
+                        <RotateCcw className="size-3.5" strokeWidth={1.7} />
+                      </button>
+
+                      <button
+                        type="button"
+                        title="Stage controls"
+                        aria-label="Stage controls"
+                        onClick={() => {
+                          setControlsOpen((o) => !o);
+                          playSound("tick");
+                        }}
+                        className={`grid size-7 cursor-pointer place-items-center rounded-[7px] transition-colors ${
+                          controlsOpen
+                            ? "bg-surface text-foreground shadow-xs dark:bg-[#1e1e23]"
+                            : "text-muted-foreground hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.07]"
+                        }`}
+                      >
+                        <SlidersHorizontal className="size-3.5" strokeWidth={1.7} />
+                      </button>
+
+                      <button
+                        type="button"
+                        title="Fullscreen preview"
+                        aria-label="Fullscreen preview"
+                        onClick={() => {
+                          setFullscreen(true);
+                          playSound("morph");
+                        }}
+                        className="grid size-7 cursor-pointer place-items-center rounded-[7px] text-muted-foreground transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.07]"
+                      >
+                        <Maximize2 className="size-3.5" strokeWidth={1.7} />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* BORDERLESS FULL-BLEED CANVAS (Zero Outer Box / Zero Border) */}
+              <AnimatePresence mode="wait" initial={false}>
+                {stageTab === "preview" ? (
+                  <motion.div
+                    key="preview"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    {renderPreviewCanvas(false)}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="code"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <StageCodeViewer
+                      files={[
+                        { id: "usage", label: "Example.tsx", code: docs.usageCode },
+                        {
+                          id: "source",
+                          label: item.files[0] ?? `src/components/ui/${item.slug}.tsx`,
+                          code: docs.code,
+                        },
+                      ]}
+                      activeId={codeFileTab}
+                      onSelect={(next) => {
+                        setCodeFileTab(next);
+                        playSound("tick");
+                      }}
+                      copied={copiedKey === `stage-${codeFileTab}`}
+                      onCopy={(snippet) => copyText(`stage-${codeFileTab}`, snippet)}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </section>
+
+            {/* ============================================================
+                SECTION 2: HERO-STYLE SOFT DOCK CLI INSTALLATION COMPOSER
+               ============================================================ */}
+            <section
+              id="installation"
+              className="mt-8 scroll-mt-20 border-t border-black/[0.06] px-1 pt-7 dark:border-white/[0.06]"
+            >
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                    Installation
+                  </h2>
+                  <p className="mt-0.5 text-[12.5px] text-muted-foreground">
+                    Add straight to your repository via CLI, manual install, or MCP.
+                  </p>
+                </div>
+
+                {/* Single Quiet Method Switcher */}
+                <LayoutGroup id={`${installId}-tabs`}>
+                  <div className="inline-flex items-center gap-0.5 rounded-[9px] bg-black/[0.04] p-0.5 dark:bg-white/[0.05]">
+                    {(
+                      [
+                        { id: "cli", label: "CLI", icon: Terminal },
+                        { id: "manual", label: "Manual", icon: FileCode2 },
+                        { id: "mcp", label: "MCP", icon: Cpu },
+                      ] as const
+                    ).map((tab) => {
+                      const Icon = tab.icon;
+                      const active = installTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => {
+                            setInstallTab(tab.id);
+                            playSound("tick");
+                          }}
+                          className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                            active
+                              ? "text-foreground"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId={`${installId}-pill`}
+                              transition={SPRING_SNAPPY}
+                              className="pointer-events-none absolute inset-0 rounded-[7px] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#1e1e23]"
+                            />
+                          )}
+                          <Icon className="relative z-10 size-3" strokeWidth={1.7} />
+                          <span className="relative z-10">{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </LayoutGroup>
+              </div>
+
+              {/* Compact Hero-Width Soft Dock + Right Companion File & Deps Card */}
+              <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-stretch">
+                {/* LEFT: Compact Required-Width Soft Dock CLI Composer */}
+                <div className="relative w-full lg:w-[500px] lg:shrink-0">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-5 -bottom-1.5 h-5 rounded-[18px] bg-black/[0.035] blur-[8px] dark:bg-black/55"
+                  />
+
+                  <div className="relative flex h-full flex-col justify-between rounded-[18px] bg-[#f4f4f6] p-[4px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-14px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.05] dark:bg-[#0e0e10] dark:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.7)] dark:ring-white/[0.06]">
+                    {/* Top Inner Elevated Command Pill (Exact Hero Composer Language) */}
+                    <div
+                      onClick={() =>
+                        copyText(
+                          `install-${installTab}`,
+                          installTab === "cli"
+                            ? cliByPm
+                            : installTab === "manual"
+                              ? manualDepsCmd
+                              : item.mcpPrompt
+                        )
+                      }
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          copyText(
+                            `install-${installTab}`,
+                            installTab === "cli"
+                              ? cliByPm
+                              : installTab === "manual"
+                                ? manualDepsCmd
+                                : item.mcpPrompt
+                          );
+                        }
+                      }}
+                      className="group flex cursor-pointer items-center justify-between gap-2.5 rounded-[14px] bg-surface px-3.5 py-2.5 shadow-[0_2px_6px_rgba(0,0,0,0.025),0_6px_16px_-8px_rgba(0,0,0,0.07)] ring-1 ring-black/[0.045] transition-all duration-150 hover:ring-black/[0.08] active:scale-[0.996] dark:bg-[#1a1a1f] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] dark:ring-white/[0.075]"
+                    >
+                      <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto text-[12px]">
+                        {installTab === "cli" && (
+                          <>
+                            <span className="select-none font-medium text-[#2563eb]">$</span>
+                            <span className="whitespace-nowrap tracking-[-0.008em]">
+                              <span className="text-muted-foreground">{cliParts.runner} </span>
+                              <span className="text-foreground">{cliParts.args} </span>
+                              <span className="font-medium text-[#2563eb] dark:text-[#60a5fa]">
+                                {cliParts.pkg}
+                              </span>
+                            </span>
+                          </>
+                        )}
+
+                        {installTab === "manual" && (
+                          <>
+                            <span className="select-none font-medium text-[#2563eb]">$</span>
+                            <span className="whitespace-nowrap tracking-[-0.008em]">
+                              <span className="text-muted-foreground">{manualParts.runner} </span>
+                              <span className="text-foreground">{manualParts.args} </span>
+                              <span className="font-medium text-[#2563eb] dark:text-[#60a5fa]">
+                                {manualParts.pkg}
+                              </span>
+                            </span>
+                          </>
+                        )}
+
+                        {installTab === "mcp" && (
+                          <div className="flex min-w-0 items-center gap-2">
+                            <Cpu
+                              className="size-3.5 shrink-0 text-[#2563eb] dark:text-[#60a5fa]"
+                              strokeWidth={1.8}
+                            />
+                            <span className="line-clamp-2 text-[12px] leading-[1.48] text-foreground/90">
+                              {item.mcpPrompt}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          copyText(
+                            `install-${installTab}`,
+                            installTab === "cli"
+                              ? cliByPm
+                              : installTab === "manual"
+                                ? manualDepsCmd
+                                : item.mcpPrompt
+                          );
+                        }}
+                        className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#f4f4f6] px-2.5 text-[11px] font-medium text-foreground ring-1 ring-black/[0.05] transition-all hover:bg-[#ebebf0] active:scale-95 dark:bg-white/[0.08] dark:ring-white/[0.08] dark:hover:bg-white/[0.12]"
+                      >
+                        <AnimatePresence mode="wait" initial={false}>
+                          {copiedKey === `install-${installTab}` ? (
+                            <motion.span
+                              key="copied"
+                              initial={{ opacity: 0, scale: 0.85 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.85 }}
+                              transition={{ duration: 0.14 }}
+                              className="inline-flex items-center gap-1 text-[#10b981]"
+                            >
+                              <Check className="size-3.5" strokeWidth={2.2} />
+                              <span>Copied</span>
+                            </motion.span>
+                          ) : (
+                            <motion.span
+                              key="copy"
+                              initial={{ opacity: 0, scale: 0.85 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.85 }}
+                              transition={{ duration: 0.14 }}
+                              className="inline-flex items-center gap-1.5 text-muted-foreground group-hover:text-foreground"
+                            >
+                              <Copy className="size-3" strokeWidth={1.8} />
+                              <span>Copy</span>
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
+                      </button>
+                    </div>
+
+                    {/* Bottom Docked Tray Strip: Gliding PM Switcher + Quiet Note */}
+                    <div className="flex items-center justify-between gap-2 px-2 py-1.5">
+                      {installTab !== "mcp" ? (
+                        <LayoutGroup id={`${installId}-pm`}>
+                          <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.035] p-0.5 dark:bg-white/[0.04]">
+                            {(["npx", "pnpm", "bun"] as const).map((key) => {
+                              const active = pm === key;
+                              return (
+                                <button
+                                  key={key}
+                                  type="button"
+                                  onClick={() => {
+                                    setPm(key);
+                                    playSound("tick");
+                                  }}
+                                  className={`relative cursor-pointer rounded-[6px] px-2 py-[2px] text-[10.5px] font-medium transition-colors ${
+                                    active
+                                      ? "text-foreground"
+                                      : "text-muted-foreground hover:text-foreground"
+                                  }`}
+                                >
+                                  {active && (
+                                    <motion.span
+                                      layoutId={`${installId}-pm-pill`}
+                                      transition={SPRING_SNAPPY}
+                                      className="pointer-events-none absolute inset-0 rounded-[6px] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.05] dark:bg-[#2a2a2e] dark:ring-white/[0.08]"
+                                    />
+                                  )}
+                                  <span className="relative z-10">{key}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </LayoutGroup>
+                      ) : (
+                        <span className="px-0.5 text-[10.5px] text-muted-foreground">
+                          Cursor · Claude Code · Antigravity
+                        </span>
+                      )}
+
+                      {installTab === "mcp" ? (
+                        <Link
+                          href="/docs/installation#mcp-setup"
+                          className="inline-flex items-center gap-1 pr-0.5 text-[10.5px] font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
+                        >
+                          <span>MCP setup</span>
+                          <ArrowUpRight className="size-3" strokeWidth={1.75} />
+                        </Link>
+                      ) : (
+                        <span className="pr-0.5 text-[10.5px] text-faint-foreground">
+                          {installTab === "cli" ? "Zero runtime lock-in" : "Peer packages"}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* RIGHT: Borderless Matte Companion Panel (Target Path, Peer Deps & Stage Code Jumps) */}
+                <div className="single-tile flex min-w-0 flex-1 flex-col justify-between gap-2.5 px-4 py-3 text-[11.5px]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="shrink-0 text-muted-foreground">Writes to</span>
+                    <span className="truncate font-medium text-foreground">{item.files[0]}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="shrink-0 text-muted-foreground">Dependencies</span>
+                    <div className="flex flex-wrap items-center justify-end gap-1">
+                      {depsList.map((dep) => (
+                        <span
+                          key={dep}
+                          className="rounded-[5.5px] bg-surface px-1.5 py-0.5 text-[10.5px] font-medium text-foreground/85 dark:bg-[#19191e]"
+                        >
+                          {dep}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-black/[0.05] pt-2 dark:border-white/[0.05]">
+                    <button
+                      type="button"
+                      onClick={() => openCodeInStage("usage")}
+                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <span>Usage example</span>
+                      <ArrowUpRight className="size-3" strokeWidth={1.75} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openCodeInStage("source")}
+                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <span>View source</span>
+                      <ArrowUpRight className="size-3" strokeWidth={1.75} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ============================================================
+                SECTION 3: COMPONENT OVERVIEW & WHERE TO USE (Borderless Matte Surface)
+               ============================================================ */}
+            <section
+              id="guidelines"
+              className="mt-9 scroll-mt-20 border-t border-black/[0.06] px-1 pt-7 dark:border-white/[0.06]"
+            >
+              <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                Overview &amp; where to use
+              </h2>
+              <p className="mt-2 max-w-[700px] text-[13px] leading-[1.68] text-muted-foreground">
+                {editorial.overview}
+              </p>
+
+              <div className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                <div className="single-tile p-5">
+                  <div className="flex items-center gap-2">
+                    <span className="grid size-4.5 place-items-center rounded-full bg-[#10b981]/[0.12] text-[#10b981]">
+                      <Check className="size-2.5" strokeWidth={2.5} />
+                    </span>
+                    <h3 className="text-[13px] font-medium tracking-[-0.01em] text-foreground">
+                      Best used for
+                    </h3>
+                  </div>
+                  <ul className="mt-3.5 space-y-2.5 text-[12.5px] leading-[1.6] text-muted-foreground">
+                    {editorial.whenToUse.map((line, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <span className="mt-[8px] size-1 shrink-0 rounded-full bg-foreground/40" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="single-tile p-5">
+                  <div className="flex items-center gap-2">
+                    <span className="grid size-4.5 place-items-center rounded-full bg-black/[0.06] text-muted-foreground dark:bg-white/[0.08]">
+                      <Minus className="size-2.5" strokeWidth={2.4} />
+                    </span>
+                    <h3 className="text-[13px] font-medium tracking-[-0.01em] text-foreground">
+                      Avoid using when
+                    </h3>
+                  </div>
+                  <ul className="mt-3.5 space-y-2.5 text-[12.5px] leading-[1.6] text-muted-foreground">
+                    {editorial.whenNotToUse.map((line, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <span className="mt-[8px] size-1 shrink-0 rounded-full bg-black/25 dark:bg-white/25" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* ============================================================
+                SECTION 4: CRAFTED PROPS REFERENCE TABLE
+               ============================================================ */}
+            <section
+              id="props"
+              className="mt-9 scroll-mt-20 border-t border-black/[0.06] px-1 pt-7 dark:border-white/[0.06]"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                    API &amp; Props
+                  </h2>
+                  <p className="mt-0.5 text-[12.5px] text-muted-foreground">
+                    Typed React props accepted by {item.name}.
+                  </p>
+                </div>
+                <span className="rounded-[6px] border border-black/[0.06] bg-tile/55 px-2 py-0.5 text-[11px] text-muted-foreground tabular-nums dark:border-white/[0.06] dark:bg-[#0b0b0d]">
+                  {docs.props.length} props
+                </span>
+              </div>
+
+              {/* Clean Double-Box Framed Props Table */}
+              <div className="mt-3.5 rounded-[15px] border border-black/[0.075] bg-tile/60 p-[3px] dark:border-white/[0.065] dark:bg-[#0e0e10]">
+                <div className="overflow-x-auto rounded-[12px] border border-black/[0.05] bg-surface dark:border-white/[0.05] dark:bg-[#09090b]">
+                  <table className="w-full min-w-[580px] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-black/[0.06] bg-tile/40 text-[11px] font-medium text-muted-foreground dark:border-white/[0.06] dark:bg-white/[0.02]">
+                        <th className="w-[165px] px-4 py-2.5 font-medium">Prop</th>
+                        <th className="w-[215px] px-4 py-2.5 font-medium">Type</th>
+                        <th className="w-[115px] px-4 py-2.5 font-medium">Default</th>
+                        <th className="px-4 py-2.5 font-medium">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/[0.05] text-[12px] dark:divide-white/[0.05]">
+                      {docs.props.map((prop) => (
+                        <tr
+                          key={prop.name}
+                          className="transition-colors hover:bg-black/[0.016] dark:hover:bg-white/[0.016]"
+                        >
+                          <td className="px-4 py-3 align-top">
+                            <span className="inline-flex items-center rounded-[5.5px] bg-tile/80 px-2 py-0.5 text-[11.5px] font-medium text-foreground dark:bg-[#19191e]">
+                              {prop.name}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 align-top">
+                            <span className="inline-block rounded-[5.5px] bg-black/[0.04] px-2 py-0.5 text-[11px] font-medium leading-[1.45] text-foreground/75 dark:bg-white/[0.06] dark:text-white/75">
+                              {prop.type}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 align-top">
+                            {prop.defaultValue === "undefined" ? (
+                              <span className="text-faint-foreground">—</span>
+                            ) : (
+                              <span className="inline-block rounded-[5.5px] bg-tile/80 px-2 py-0.5 text-[11px] text-foreground/80 dark:bg-[#19191e]">
+                                {prop.defaultValue}
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 align-top text-[12px] leading-[1.58] text-muted-foreground">
+                            {prop.description}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            {/* ============================================================
+                SECTION 6: RELATED ITEMS (Same Pillar / Same Domain Borderless Cards)
+               ============================================================ */}
+            {relatedItems.length > 0 && (
+              <section
+                id="related"
+                className="mt-9 scroll-mt-20 border-t border-black/[0.06] pt-7 dark:border-white/[0.06]"
+              >
+                <div className="mb-3 flex items-end justify-between gap-2 px-1">
+                  <div>
+                    <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                      {relatedHeading}
+                    </h2>
+                    <p className="mt-0.5 text-[12.5px] text-muted-foreground">
+                      Continue exploring related primitives from the registry.
+                    </p>
+                  </div>
+
+                  <Link
+                    href={pillarMeta.href}
+                    onClick={() => playSound("tick")}
+                    className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
+                  >
+                    <span>All {pillarMeta.label}</span>
+                    <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 gap-1 md:grid-cols-2 lg:grid-cols-3">
+                  {relatedItems.map((rel) => {
+                    const relPillar = getPillarMeta(rel.pillar);
+                    return (
+                      <article
+                        key={rel.slug}
+                        className="single-tile group relative flex min-h-[252px] flex-col justify-between p-3.5"
+                      >
+                        {/* Top Safe Zone: Meta Left + Free/Pro Top-Right */}
+                        <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
+                          <span className="truncate text-[10.5px] font-medium text-muted-foreground">
+                            {relPillar.label} ·{" "}
+                            <span className="capitalize">{rel.domains[0]}</span>
+                          </span>
+                          <span
+                            className={
+                              rel.tier === "pro" ? "badge-pro shrink-0" : "badge-free shrink-0"
+                            }
+                          >
+                            {rel.tier === "pro" ? "Pro" : "Free"}
+                          </span>
+                        </div>
+
+                        {/* Live Preview */}
+                        <div className="relative z-10 flex w-full flex-1 items-center justify-center py-3">
+                          {renderRegistryPreview(rel.slug, { compact: true })}
+                        </div>
+
+                        {/* Light Frosted Bottom Strip */}
+                        <div className="-mx-3.5 -mb-3.5 flex min-h-[46px] shrink-0 translate-y-1 items-end justify-between gap-2.5 bg-tile/60 px-3.5 pb-3 pt-2.5 opacity-0 backdrop-blur-[6px] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 dark:bg-[#0b0b0d]/60">
+                          <div className="min-w-0">
+                            <h3 className="truncate text-[12.5px] font-medium leading-tight tracking-[-0.015em] text-foreground">
+                              {rel.name}
+                            </h3>
+                            <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-tight text-muted-foreground">
+                              {rel.summary}
+                            </p>
+                          </div>
+
+                          <Link
+                            href={`/components/${rel.slug}`}
+                            onClick={() => playSound("tap")}
+                            className="inline-flex shrink-0 items-center gap-1 py-0.5 text-[11px] font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
+                          >
+                            <span>View</span>
+                            <ArrowUpRight className="size-3" strokeWidth={1.75} />
+                          </Link>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* PREV / NEXT NAVIGATION */}
+            <div className="mt-8 grid grid-cols-1 gap-1.5 border-t border-black/[0.06] pt-6 sm:grid-cols-2 dark:border-white/[0.06]">
+              {prevItem ? (
+                <Link
+                  href={`/components/${prevItem.slug}`}
+                  onClick={() => playSound("tick")}
+                  className="group single-tile flex flex-col justify-between px-4 py-3.5 no-underline"
+                >
+                  <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
+                    <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
+                    <span>Previous</span>
+                  </span>
+                  <span className="mt-1 text-[13px] font-medium text-foreground">
+                    {prevItem.name}
+                  </span>
+                </Link>
+              ) : (
+                <div />
+              )}
+
+              {nextItem && (
+                <Link
+                  href={`/components/${nextItem.slug}`}
+                  onClick={() => playSound("tick")}
+                  className="group single-tile flex flex-col items-end justify-between px-4 py-3.5 text-right no-underline"
+                >
+                  <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
+                    <span>Next</span>
+                    <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                  <span className="mt-1 text-[13px] font-medium text-foreground">
+                    {nextItem.name}
+                  </span>
+                </Link>
+              )}
+            </div>
+          </main>
+
+          {/* STICKY RIGHT RAIL: Git-Commit "On this page" Rail + Compact Specs + Mini Pro Pricing Card */}
+          <aside className="hidden w-[196px] shrink-0 xl:block">
+            <div className="sticky top-6 space-y-5">
+              {/* Git-Commit Style On This Page TOC */}
+              <div>
+                <div className="mb-1.5 flex items-center justify-between px-1 text-[11px] font-medium text-foreground">
+                  <span>On this page</span>
+                  <span className="text-[10px] text-faint-foreground">toc</span>
+                </div>
+
+                <ul className="flex flex-col">
+                  {TOC_ITEMS.map((entry, idx) => {
+                    const active = activeToc === entry.id;
+                    const isFirst = idx === 0;
+                    const isLast = idx === TOC_ITEMS.length - 1;
+                    return (
+                      <li key={entry.id}>
+                        <button
+                          type="button"
+                          onClick={() => scrollToSection(entry.id)}
+                          className={`group relative flex h-[28px] w-full cursor-pointer items-center rounded-[7px] pr-2 pl-7 text-left text-[11.5px] transition-colors ${
+                            active
+                              ? "font-medium text-foreground"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 28"
+                            className="pointer-events-none absolute inset-y-0 left-0 h-full w-6 overflow-visible"
+                            fill="none"
+                          >
+                            {!isFirst && (
+                              <line
+                                x1="11"
+                                y1="0"
+                                x2="11"
+                                y2="11"
+                                className="stroke-black/[0.15] dark:stroke-white/[0.15]"
+                                strokeWidth="1.25"
+                              />
+                            )}
+                            {!isLast && (
+                              <line
+                                x1="11"
+                                y1="17"
+                                x2="11"
+                                y2="28"
+                                className="stroke-black/[0.15] dark:stroke-white/[0.15]"
+                                strokeWidth="1.25"
+                              />
+                            )}
+                            {active && (
+                              <motion.circle
+                                initial={{ scale: 0.6, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={SPRING_SNAPPY}
+                                cx="11"
+                                cy="14"
+                                r="5.2"
+                                className="fill-foreground/[0.12]"
+                              />
+                            )}
+                            <circle
+                              cx="11"
+                              cy="14"
+                              r={active ? "2.8" : "2.25"}
+                              className={
+                                active
+                                  ? "fill-foreground stroke-foreground"
+                                  : "fill-background stroke-black/30 transition-colors group-hover:stroke-foreground/70 dark:fill-[#141416] dark:stroke-white/30"
+                              }
+                              strokeWidth="1.4"
+                            />
+                          </svg>
+
+                          <span className="truncate">{entry.label}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              {/* Compact Specification Card */}
+              <div className="single-tile p-3.5 text-[11px]">
+                <div className="font-medium text-foreground">Specification</div>
+                <dl className="mt-2.5 space-y-2 text-muted-foreground">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>Collection</dt>
+                    <dd className="text-foreground">{pillarMeta.label}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>Tier</dt>
+                    <dd className="capitalize text-foreground">{item.tier}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>Files</dt>
+                    <dd className="text-foreground tabular-nums">{item.files.length}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>Audio SFX</dt>
+                    <dd className="text-foreground">
+                      {item.hasSound ? "Included" : "Optional"}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Compact Mini Base Pricing Card */}
+              <div className="rounded-[15px] border border-black/[0.08] bg-tile/80 p-[3.5px] dark:border-white/[0.065] dark:bg-[#0e0e10]">
+                <div className="rounded-[11.5px] border border-black/[0.045] bg-surface p-3.5 dark:border-white/[0.05] dark:bg-[#09090b]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[12px] font-medium text-foreground">Pro Registry</span>
+                    <span className="badge-pro">Pro</span>
+                  </div>
+
+                  <div className="mt-2.5 flex items-baseline gap-1.5">
+                    <span className="text-[22px] font-medium leading-none tracking-[-0.03em] text-foreground tabular-nums">
+                      $149
+                    </span>
+                    <span className="text-[10.5px] text-muted-foreground">one-time</span>
+                  </div>
+
+                  <p className="mt-2 text-[11px] leading-[1.52] text-muted-foreground">
+                    Unlock every component, workflow, block, template, and MCP server access for
+                    life.
+                  </p>
+
+                  <div className="mt-3.5">
+                    <TactileButton
+                      size="sm"
+                      withArrow
+                      href="/#pricing"
+                      className="w-full"
+                    >
+                      Get Pro access
+                    </TactileButton>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </WorkspaceShell>
+
+      {/* FULLSCREEN STAGE OVERLAY */}
+      <AnimatePresence>
+        {fullscreen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            className="fixed inset-0 z-50 flex flex-col bg-background dark:bg-[#141416]"
+          >
+            <div className="flex h-12 shrink-0 items-center justify-between border-b border-black/[0.06] px-4 sm:px-6 dark:border-white/[0.08]">
+              <div className="flex items-center gap-2 text-[12.5px]">
+                <BrandMark size="sm" />
+                <span className="font-medium text-foreground">{item.name}</span>
+                <span className="text-muted-foreground">· {viewportLabel}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setFullscreen(false);
+                  playSound("tick");
+                }}
+                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[7px] border border-black/[0.08] px-2.5 text-[11px] font-medium text-muted-foreground hover:text-foreground dark:border-white/[0.1]"
+              >
+                <X className="size-3.5" />
+                <span>Esc</span>
+              </button>
+            </div>
+            <div className="flex flex-1 items-center justify-center overflow-auto p-3">
+              {renderPreviewCanvas(true)}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
