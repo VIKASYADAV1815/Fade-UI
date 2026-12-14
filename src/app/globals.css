@@ -217,11 +217,41 @@
     );
   }
 
-  /* Live backdrop blur is the main scroll cost on phones; the scrim is enough */
+  /* A lighter blur on phones keeps scrolling cheap and the edge soft */
   @media (max-width: 1023px) {
     .workspace-nav-blur {
-      display: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
+  }
+
+  /* iOS-style soft edge: screen content blurs and fades under the status bar */
+  .device-status-fade {
+    isolation: isolate;
+  }
+  .device-status-fade::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      var(--tile) 0%,
+      color-mix(in srgb, var(--tile) 70%, transparent) 55%,
+      transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .dark .device-status-fade::before {
+    background: linear-gradient(
+      to bottom,
+      #0b0b0d 0%,
+      rgba(11, 11, 13, 0.7) 55%,
+      transparent 100%
+    );
   }
 
   /* Phone / tablet preview: scrolls like a device, with no scrollbar chrome */
@@ -230,6 +260,34 @@
   }
   .device-screen *::-webkit-scrollbar {
     display: none;
+  }
+
+  /* A slow highlight sweep across muted text */
+  .text-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      var(--muted-foreground) 40%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 60%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: text-shimmer 5s linear infinite;
+  }
+  @keyframes text-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .text-shimmer {
+      animation: none;
+    }
   }
 
   .workspace-nav-scrim {

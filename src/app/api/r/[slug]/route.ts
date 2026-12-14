@@ -1,10 +1,13 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import { REGISTRY_MANIFEST } from "@/registry/manifest";
 
-export async function GET(
-  request: Request,
-  context: { params: Promise<{ slug: string }> }
-) {
+/**
+ * Serves the items built by scripts/build-registry.mjs.
+ * Free items are public; pro items need `Authorization: Bearer <key>`.
+ */
+export async function GET(request: Request, context: { params: Promise<{ slug: string }> }) {
   const { slug } = await context.params;
   const cleanSlug = slug.replace(/\.json$/, "");
   const item = REGISTRY_MANIFEST.find((entry) => entry.slug === cleanSlug);
@@ -14,9 +17,8 @@ export async function GET(
   }
 
   if (item.tier === "pro") {
-    const auth = request.headers.get("authorization");
     const validToken = process.env.TACTILE_PRO_DEV_TOKEN;
-    if (!auth || !validToken || auth !== `Bearer ${validToken}`) {
+    if (!validToken || request.headers.get("authorization") !== `Bearer ${validToken}`) {
       return NextResponse.json(
         {
           error: "Pro license token required. Set Authorization: Bearer <license_key>.",
@@ -28,23 +30,12 @@ export async function GET(
     }
   }
 
-  return NextResponse.json({
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: item.slug,
-    type: "registry:component",
-    title: item.name,
-    description: item.summary,
-    dependencies: item.dependencies ?? [],
-    meta: {
-      pillar: item.pillar,
-      domains: item.domains,
-      tier: item.tier,
-      hasSound: Boolean(item.hasSound),
-      hasPhysics: Boolean(item.hasPhysics),
-    },
-    files: item.files.map((path) => ({
-      path,
-      type: "registry:component",
-    })),
+  const file =
+    item.tier === "pro"
+      ? path.join(process.cwd(), ".registry", "pro", `${item.slug}.json`)
+      : path.join(process.cwd(), "public", "r", `${item.slug}.json`);
+
+  return new NextResponse(await readFile(file, "utf8"), {
+    headers: { "content-type": "application/json; charset=utf-8" },
   });
 }

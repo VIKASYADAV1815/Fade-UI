@@ -80,6 +80,19 @@ const DOMAIN_UI_META: Partial<
   },
 };
 
+/** Hand-picked so no two cards show the same thing */
+const CARD_PREVIEWS: Record<string, string> = {
+  "pillar-components": "smart-code-diff",
+  "pillar-workflows": "agent-run-pipeline",
+  "pillar-blocks": "ai-chatbot-block",
+  "domain-ios": "dynamic-island",
+  "domain-agents": "agent-model-arena",
+  "domain-workflows": "agent-waterfall-trace",
+  "domain-charts": "analytics-overview-block",
+  "domain-hardware": "mechanical-keyboard",
+  "domain-marketing": "editorial-bento-block",
+};
+
 /**
  * Auto-generates every showcaseable category (all 5 Pillars + active Domain Collections)
  * directly from PILLAR_LIST, DOMAIN_COLLECTIONS, and REGISTRY_MANIFEST.
@@ -101,7 +114,7 @@ export function getAutoCollectionCards(): CollectionDirectoryCard[] {
         count === 0
           ? `0 ${p.label} · Ready`
           : `${count} ${count === 1 ? singular : p.label}`,
-      previewSlug: matching[0]?.slug ?? `pillar:${p.id}`,
+      previewSlug: CARD_PREVIEWS[`pillar-${p.id}`] ?? matching[0]?.slug ?? `pillar:${p.id}`,
       heightClass: meta?.heightClass ?? "min-h-[200px]",
       href: p.href,
     };
@@ -124,7 +137,7 @@ export function getAutoCollectionCards(): CollectionDirectoryCard[] {
         subtitle: meta?.subtitle ?? col.description,
         count: matching.length,
         countLabel: `${matching.length} ${matching.length === 1 ? "Item" : "Items"}`,
-        previewSlug: matching[0].slug,
+        previewSlug: CARD_PREVIEWS[`domain-${col.id}`] ?? matching[0].slug,
         heightClass: meta?.heightClass ?? "min-h-[204px]",
         href: `/library?domain=${col.id}`,
         filterDomain: col.id,

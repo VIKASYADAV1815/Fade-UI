@@ -129,13 +129,9 @@ export default function KanbanBoard({
       : undefined;
 
   return (
-    <div
-      className={cn(
-        "relative w-full min-h-[380px] overflow-x-auto pb-10 pt-2 font-sans [scrollbar-width:thin]",
-        className
-      )}
-    >
-      <div className="mx-auto flex min-w-max items-start justify-center gap-3 px-2">
+    <div className={cn("@container relative w-full min-h-[430px] font-sans", className)}>
+      <div className="w-full snap-x snap-mandatory overflow-x-auto pb-10 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex w-max min-w-full items-start justify-center gap-3 px-2">
         {columns.map((column, colIdx) => (
           <KanbanColumn
             key={column.id}
@@ -154,6 +150,7 @@ export default function KanbanBoard({
             }}
           />
         ))}
+      </div>
       </div>
 
       <AnimatePresence>{toast && <KanbanToast message={toast} />}</AnimatePresence>

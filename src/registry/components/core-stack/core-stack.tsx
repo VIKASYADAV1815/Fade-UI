@@ -80,15 +80,28 @@ function TechItem({
   const [isHovered, setIsHovered] = useState(false)
   const [hasInteracted, setHasInteracted] = useState(false)
 
+  const lift = (up: boolean) => {
+    setIsHovered(up)
+    if (!up) return
+    setHasInteracted(true)
+    if (soundEnabled) playSound('tick')
+  }
+
   return (
     <div
       className="relative flex flex-col items-center"
-      onMouseEnter={() => {
-        setIsHovered(true)
-        setHasInteracted(true)
-        if (soundEnabled) playSound('tick')
+      // mouse: hover. touch and pen: tap to lift, tap again (or elsewhere) to land
+      tabIndex={0}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') lift(true)
       }}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setIsHovered(false)
+      }}
+      onPointerUp={(e) => {
+        if (e.pointerType !== 'mouse') lift(!isHovered)
+      }}
+      onBlur={() => setIsHovered(false)}
     >
       {/* Minimal Rectangular White Tooltip */}
       <div className="absolute bottom-[calc(100%+4px)] flex flex-col items-center pointer-events-none z-30">

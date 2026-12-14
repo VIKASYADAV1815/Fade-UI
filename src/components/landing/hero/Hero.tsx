@@ -2,7 +2,8 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { ArrowUpRight, Check, Code2, Copy, Gauge, Layers, Terminal } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Copy, Gift, Layers, Terminal } from "lucide-react";
+import { HeroHeadline } from "@/components/landing/hero/HeroHeadline";
 import { HeroSteppedTrail } from "@/components/landing/hero/HeroSteppedTrail";
 import { useStudio } from "@/components/providers/StudioProvider";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -159,98 +160,6 @@ function AntigravityIcon({ className = "size-4" }: { className?: string }) {
 }
 
 /* ============================================================================
-   BESPOKE SCULPTED SUPPORTER LOGOS (60frames · Cite · Merit · SnapIcons)
-   ============================================================================ */
-function SixtyFramesMark({ className = "size-[21px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <rect x="2" y="5" width="12.5" height="14" rx="3.5" fill="currentColor" opacity="0.22" />
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M10.5 4.25C8.429 4.25 6.75 5.929 6.75 8V16C6.75 18.071 8.429 19.75 10.5 19.75H18.25C20.321 19.75 22 18.071 22 16V8C22 5.929 20.321 4.25 18.25 4.25H10.5ZM12.5 9.15L17.45 12L12.5 14.85V9.15Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function CiteMark({ className = "size-[21px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M10.2 5.2H6.4C4.522 5.2 3 6.722 3 8.6V12.6C3 14.146 4.254 15.4 5.8 15.4H7.15L5.4 18.8H8.35L10.45 14.65C10.75 14.06 10.9 13.41 10.9 12.74V5.9C10.9 5.513 10.587 5.2 10.2 5.2Z"
-        fill="currentColor"
-      />
-      <path
-        d="M20.3 5.2H16.5C14.622 5.2 13.1 6.722 13.1 8.6V12.6C13.1 14.146 14.354 15.4 15.9 15.4H17.25L15.5 18.8H18.45L20.55 14.65C20.85 14.06 21 13.41 21 12.74V5.9C21 5.513 20.687 5.2 20.3 5.2Z"
-        fill="currentColor"
-        opacity="0.42"
-      />
-    </svg>
-  );
-}
-
-function MeritMark({ className = "size-[21px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M3.5 19V6.8C3.5 5.65 4.86 5.04 5.72 5.81L12 11.42L18.28 5.81C19.14 5.04 20.5 5.65 20.5 6.8V19H17.15V11.25L12 15.82L6.85 11.25V19H3.5Z"
-        fill="currentColor"
-      />
-      <rect x="10.4" y="16.2" width="3.2" height="2.8" rx="0.9" fill="currentColor" opacity="0.4" />
-    </svg>
-  );
-}
-
-function SnapIconsMark({ className = "size-[21px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <rect x="3" y="3" width="8" height="8" rx="2.6" fill="currentColor" />
-      <rect x="13" y="3" width="8" height="8" rx="4" fill="currentColor" opacity="0.38" />
-      <rect x="3" y="13" width="8" height="8" rx="2.6" fill="currentColor" opacity="0.65" />
-      <rect
-        x="17"
-        y="12.2"
-        width="6.8"
-        height="6.8"
-        rx="1.8"
-        transform="rotate(45 17 12.2)"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-const SUPPORTERS = [
-  {
-    name: "60frames",
-    mark: <SixtyFramesMark />,
-    wordmark: (
-      <span className="text-[15px] tracking-[-0.03em]">
-        <span className="font-semibold tabular-nums">60</span>
-        <span className="font-normal">frames</span>
-      </span>
-    ),
-  },
-  {
-    name: "Cite",
-    mark: <CiteMark />,
-    wordmark: <span className="text-[15.5px] font-semibold tracking-[-0.035em]">Cite</span>,
-  },
-  {
-    name: "Merit",
-    mark: <MeritMark />,
-    wordmark: <span className="text-[15px] font-medium tracking-[-0.025em]">Merit</span>,
-  },
-  {
-    name: "SnapIcons",
-    mark: <SnapIconsMark />,
-    wordmark: <span className="text-[14.5px] font-medium tracking-[-0.024em]">SnapIcons</span>,
-  },
-] as const;
-
-/* ============================================================================
    STACKED AGENT ICON GROUP (Cursor · Claude · Antigravity · Gemini)
    ============================================================================ */
 type AgentKey = "cursor" | "claude" | "antigravity" | "gemini";
@@ -314,31 +223,12 @@ export function Hero() {
   const cli = CLI_BY_PM[pm];
   const fullCmd = `${cli.runner} ${cli.args} ${cli.pkg}`;
 
+  const freeCount = REGISTRY_MANIFEST.filter((item) => item.tier === "free").length;
   const metrics = [
-    {
-      value: REGISTRY_MANIFEST.length > 0 ? `${REGISTRY_MANIFEST.length}` : "5",
-      label: REGISTRY_MANIFEST.length > 0 ? "Registry items" : "Asset pillars",
-      icon: Layers,
-      accent: "#2563eb",
-    },
-    {
-      value: "120fps",
-      label: "Spring physics",
-      icon: Gauge,
-      accent: "#10b981",
-    },
-    {
-      value: "100%",
-      label: "Owned TSX code",
-      icon: Code2,
-      accent: "#7c3aed",
-    },
-    {
-      value: "CLI + MCP",
-      label: "Direct install",
-      icon: Terminal,
-      accent: "#d97706",
-    },
+    { value: `${REGISTRY_MANIFEST.length}`, label: "Components & blocks", icon: Layers, accent: "#2563eb" },
+    { value: `${freeCount}`, label: "Free to install", icon: Gift, accent: "#10b981" },
+    { value: "100%", label: "Typed, editable code", icon: Code2, accent: "#7c3aed" },
+    { value: "CLI + MCP", label: "Direct install", icon: Terminal, accent: "#d97706" },
   ] as const;
 
   const copyCli = () => {
@@ -355,7 +245,7 @@ export function Hero() {
     >
       <div className="grid w-full flex-1 grid-cols-1 lg:grid-cols-[555px_minmax(0,1fr)] xl:grid-cols-[595px_minmax(0,1fr)] 2xl:grid-cols-[640px_minmax(0,1fr)]">
         {/* LEFT COLUMN — Subtle Right-Side Curve on Desktop Division */}
-        <div className="relative z-20 flex flex-col overflow-hidden bg-background lg:rounded-r-[20px] lg:border-r lg:border-black/[0.065] lg:shadow-[18px_0_44px_-14px_rgba(15,23,42,0.09),3px_0_10px_-3px_rgba(15,23,42,0.045)] dark:lg:border-white/[0.075] dark:lg:shadow-[22px_0_52px_-12px_rgba(0,0,0,0.75)]">
+        <div className="relative z-20 flex flex-col overflow-hidden bg-background lg:rounded-r-[14px] lg:border-r lg:border-black/[0.07] lg:shadow-[6px_0_18px_-10px_rgba(15,23,42,0.14)] dark:lg:border-white/[0.08] dark:lg:shadow-[8px_0_20px_-10px_rgba(0,0,0,0.7)]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-6 z-10 hidden w-px bg-black/[0.045] sm:block dark:bg-white/[0.06]"
@@ -388,9 +278,12 @@ export function Hero() {
                   <span className="size-1.5 rounded-full bg-[#2563eb]" />
                   New
                 </span>
-                <span className="truncate">Shadcn Registry &amp; MCP ready</span>
-                <span className="hidden sm:inline-flex">
-                  <AgentIconStack items={["cursor", "claude", "antigravity"]} size="md" />
+                <span className="truncate">
+                  <span className="hidden sm:inline">Shadcn Registry &amp; MCP ready</span>
+                  <span className="sm:hidden">Shadcn &amp; MCP</span>
+                </span>
+                <span className="inline-flex">
+                  <AgentIconStack items={["cursor", "claude", "antigravity"]} size="sm" />
                 </span>
                 <ArrowUpRight className="size-3 shrink-0 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
               </button>
@@ -434,16 +327,7 @@ export function Hero() {
                 }}
               />
 
-              <h1 className="relative z-10 max-w-[540px] text-balance text-[30px] font-medium leading-[1.08] tracking-[-0.034em] text-foreground sm:text-[44px] sm:leading-[1.06] xl:text-[48px]">
-                Craft fluid interfaces{" "}
-                <span className="text-muted-foreground/85">that fade with precision.</span>
-              </h1>
-
-              <p className="relative z-10 mt-3.5 max-w-[490px] text-balance text-[13px] font-normal leading-[1.62] text-muted-foreground sm:mt-4 sm:text-[14.5px] sm:leading-[1.64]">
-                Apple-grade React components, branching AI workflows, and living product blocks —
-                engineered with silky blur-fades, vapor dissolve, and micro-acoustics. Copy source
-                straight in with shadcn CLI or MCP.
-              </p>
+              <HeroHeadline />
             </div>
           </motion.div>
           <ThinGridRule />
@@ -482,12 +366,19 @@ export function Hero() {
               </TactileButton>
             </div>
 
-            <div className="hidden flex-col justify-center px-5 py-3.5 sm:flex">
+            <div className="flex flex-col justify-center gap-1.5 border-t border-black/[0.045] px-4 py-3 sm:border-t-0 sm:px-5 sm:py-3.5 dark:border-white/[0.06]">
               <span className="text-[13px] font-medium leading-tight tracking-[-0.018em] text-foreground">
                 Own the source
               </span>
-              <span className="mt-0.5 text-[11.5px] font-normal leading-tight text-muted-foreground">
-                React 19 · Tailwind v4 · MIT
+              <span className="flex flex-wrap gap-1">
+                {["React 19", "Tailwind v4", "TypeScript", "shadcn"].map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-[5px] bg-tile px-1.5 py-[1px] text-[10px] font-medium text-muted-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </span>
             </div>
           </motion.div>
@@ -697,31 +588,21 @@ export function Hero() {
                 Supported by
               </div>
 
-              <div className="grid flex-1 grid-cols-2 sm:grid-cols-4">
-                {SUPPORTERS.map((partner, idx) => (
-                  <div
-                    key={partner.name}
-                    className={`group/sup flex items-center justify-center gap-2 px-3 py-3.5 text-foreground/60 transition-colors duration-200 hover:bg-black/[0.012] hover:text-foreground sm:py-4 dark:hover:bg-white/[0.016] ${
-                      idx % 2 === 0
-                        ? "border-r border-black/[0.045] dark:border-white/[0.06]"
-                        : ""
-                    } ${
-                      idx < 2
-                        ? "border-b border-black/[0.045] sm:border-b-0 dark:border-white/[0.06]"
-                        : ""
-                    } ${
-                      idx < 3
-                        ? "sm:border-r sm:border-black/[0.045] dark:sm:border-white/[0.06]"
-                        : ""
-                    }`}
-                  >
-                    <span className="shrink-0 opacity-85 transition-opacity duration-200 group-hover/sup:opacity-100">
-                      {partner.mark}
-                    </span>
-                    {partner.wordmark}
-                  </div>
-                ))}
-              </div>
+              <a
+                href="https://x.com/VikasYadav1518"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => playSound("tap")}
+                className="group/sup flex flex-1 flex-col items-center justify-center gap-1 px-4 py-4 text-center no-underline transition-colors hover:bg-black/[0.014] dark:hover:bg-white/[0.018]"
+              >
+                <span className="text-shimmer text-[14px] font-medium tracking-[-0.018em]">
+                  Be the first one
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11.5px] text-muted-foreground group-hover/sup:text-foreground">
+                  Support Fade UI and get your logo here
+                  <ArrowUpRight className="size-3" />
+                </span>
+              </a>
             </div>
           </motion.div>
         </div>

@@ -1,68 +1,18 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Globe2,
-  Layers,
-  Moon,
-  RotateCcw,
-  ShieldCheck,
-  Sun,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Globe2, Layers, Moon, RotateCcw, ShieldCheck, Sun } from "lucide-react";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
-import {
-  ACCENT_CHOICES,
-  AVATAR_TINTS,
-  DEPLOYMENT_PROFILES,
-  getMonogram,
-  INITIAL_TEAM,
-  ONBOARDING_STEPS,
-  OWNER_AVATAR,
-  OWNER_NAME,
-  PROVISION_TASKS,
-  REGIONS,
-  ROLE_CYCLE,
-  SILK_EASE,
-  slugifyWorkspace,
-  SPRING_SNAPPY,
-  STACK_CHOICES,
-} from "./constants";
+import { ACCENT_CHOICES, AVATAR_TINTS, DEPLOYMENT_PROFILES, getMonogram, INITIAL_TEAM, ONBOARDING_STEPS, OWNER_AVATAR, OWNER_NAME, PROVISION_TASKS, REGIONS, ROLE_CYCLE, SILK_EASE, slugifyWorkspace, SPRING_SNAPPY, STACK_CHOICES } from "./constants";
 import { LivePreviewPane } from "./live-preview-pane";
 import { ProvisionStep } from "./provision-step";
 import { StepRail } from "./step-rail";
 import { TeamStep } from "./team-step";
-import type {
-  DeploymentProfileId,
-  OnboardingFlowBlockProps,
-  OnboardingStepId,
-  RegionId,
-  SurfacePreset,
-  TeamInvite,
-  TeamRole,
-} from "./types";
-
-const STEP_VARIANTS = {
-  enter: (dir: number) => ({
-    opacity: 0,
-    x: dir > 0 ? 14 : -14,
-    filter: "blur(3px)",
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-  },
-  exit: (dir: number) => ({
-    opacity: 0,
-    x: dir > 0 ? -14 : 14,
-    filter: "blur(3px)",
-  }),
-};
+import type { DeploymentProfileId, OnboardingFlowBlockProps, OnboardingStepId, RegionId, SurfacePreset, TeamInvite, TeamRole } from "./types";
+import { STEP_VARIANTS } from "./onboarding-flow-block-constants";
 
 /**
  * Fade UI — SaaS Workspace Onboarding + Live Preview Block:

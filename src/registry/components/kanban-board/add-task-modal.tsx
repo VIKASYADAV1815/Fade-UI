@@ -57,7 +57,7 @@ export function AddTaskModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-3">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-3 @max-[560px]:items-end @max-[560px]:p-1.5">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -73,7 +73,7 @@ export function AddTaskModal({
             animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, scale: 0.95, y: -4, filter: "blur(4px)" }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-[330px] rounded-[14px] border border-black/[0.085] bg-[#f2f2f4] p-[3px] shadow-[0_24px_60px_-18px_rgba(15,23,42,0.25),0_2px_8px_rgba(15,23,42,0.06)] dark:border-white/[0.1] dark:bg-[#0e0e12] dark:shadow-[0_28px_64px_-16px_rgba(0,0,0,0.82)]"
+            className="relative z-10 w-full max-w-[330px] @max-[560px]:max-w-none rounded-[14px] border border-black/[0.085] bg-[#f2f2f4] p-[3px] shadow-[0_24px_60px_-18px_rgba(15,23,42,0.25),0_2px_8px_rgba(15,23,42,0.06)] dark:border-white/[0.1] dark:bg-[#0e0e12] dark:shadow-[0_28px_64px_-16px_rgba(0,0,0,0.82)]"
           >
             {/* Top Header Strip */}
             <div className="flex items-center justify-between px-2.5 py-1.5">
@@ -106,6 +106,7 @@ export function AddTaskModal({
                 </label>
                 <input
                   autoFocus
+                  enterKeyHint="done"
                   type="text"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
