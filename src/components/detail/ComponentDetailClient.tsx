@@ -925,7 +925,7 @@ export function ComponentDetailClient({
                   )}
                 </div>
 
-                <h1 className="mt-2 text-[28px] font-medium leading-[1.12] tracking-[-0.032em] text-foreground sm:text-[34px]">
+                <h1 className="mt-2 text-[21px] font-medium leading-[1.2] tracking-[-0.032em] text-foreground sm:text-[24px]">
                   {item.name}
                 </h1>
                 <p className="mt-1.5 max-w-[640px] text-[13.5px] leading-[1.6] text-muted-foreground">
@@ -1196,7 +1196,7 @@ export function ComponentDetailClient({
             >
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                  <h2 className="text-[15px] font-medium tracking-[-0.024em] text-foreground">
                     Installation
                   </h2>
                   <p className="mt-0.5 text-[12.5px] text-muted-foreground">
@@ -1477,7 +1477,7 @@ export function ComponentDetailClient({
               id="guidelines"
               className="mt-9 scroll-mt-20 border-t border-black/[0.06] px-1 pt-7 dark:border-white/[0.06]"
             >
-              <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+              <h2 className="text-[15px] font-medium tracking-[-0.024em] text-foreground">
                 Overview &amp; where to use
               </h2>
               <p className="mt-2 max-w-[700px] text-[13px] leading-[1.68] text-muted-foreground">
@@ -1534,7 +1534,7 @@ export function ComponentDetailClient({
             >
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                  <h2 className="text-[15px] font-medium tracking-[-0.024em] text-foreground">
                     API &amp; Props
                   </h2>
                   <p className="mt-0.5 text-[12.5px] text-muted-foreground">
@@ -1597,7 +1597,7 @@ export function ComponentDetailClient({
               >
                 <div className="mb-3 flex items-end justify-between gap-2 px-1">
                   <div>
-                    <h2 className="text-[18px] font-medium tracking-[-0.024em] text-foreground">
+                    <h2 className="text-[15px] font-medium tracking-[-0.024em] text-foreground">
                       {relatedHeading}
                     </h2>
                     <p className="mt-0.5 text-[12.5px] text-muted-foreground">

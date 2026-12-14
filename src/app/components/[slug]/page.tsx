@@ -19,6 +19,9 @@ function readComponentSource(files: string[]): string | undefined {
   }
 }
 
+// every slug is known at build time; nothing is rendered on demand
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return REGISTRY_MANIFEST.map((item) => ({ slug: item.slug }));
 }

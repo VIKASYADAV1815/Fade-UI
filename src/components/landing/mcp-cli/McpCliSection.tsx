@@ -20,6 +20,11 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandMark";
 import { playSound } from "@/lib/sound";
+import {
+  AntigravityIcon as AntigravityLogo,
+  ClaudeIcon as ClaudeLogo,
+  CursorIcon as CursorLogo,
+} from "@/components/ui/AgentLogos";
 
 type StageMode = "cli" | "mcp";
 type PackageManager = "npx" | "pnpm" | "bun";
@@ -104,52 +109,6 @@ const EDITORIAL_SPECS = [
     body: "Every component inherits your Tailwind v4 surface stack, Inter typography, and opt-in Web Audio ticks.",
   },
 ];
-
-function CursorLogo({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="sleek-cursor-g" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#2563EB" />
-        </linearGradient>
-      </defs>
-      <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" fill="url(#sleek-cursor-g)" />
-      <path d="M12 2.5L20.5 7.25L12 12L3.5 7.25L12 2.5Z" fill="#BAE6FD" fillOpacity="0.48" />
-    </svg>
-  );
-}
-
-function ClaudeLogo({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M12 2.2L13.75 8.35L19.1 4.9L15.65 10.25L21.8 12L15.65 13.75L19.1 19.1L13.75 15.65L12 21.8L10.25 15.65L4.9 19.1L8.35 13.75L2.2 12L8.35 10.25L4.9 4.9L10.25 8.35L12 2.2Z"
-        fill="#D97757"
-      />
-    </svg>
-  );
-}
-
-function AntigravityLogo({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="sleek-ag-g" x1="5" y1="3" x2="19" y2="20" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2563EB" />
-          <stop offset="100%" stopColor="#7C3AED" />
-        </linearGradient>
-      </defs>
-      <path d="M12 3L19.5 19.5H15.8L12 10.8L8.2 19.5H4.5L12 3Z" fill="url(#sleek-ag-g)" />
-      <path
-        d="M7.5 15.6C9.8 13.9 14.2 13.9 16.5 15.6"
-        stroke="#38BDF8"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function AgentLogo({ client, className = "size-3.5" }: { client: AgentClient; className?: string }) {
   if (client === "claude") return <ClaudeLogo className={className} />;
@@ -351,7 +310,7 @@ export function McpCliSection() {
                 }}
               >
                 {/* OUTER MATTE APP SHELL — Untouched Bezels, Matched to Real Tactile Workspace Theme */}
-                <div className="grid min-h-[536px] w-full min-w-[740px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
+                <div className="grid w-full min-w-[740px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
                   {/* ========================================================
                       INNER LEFT SIDEBAR — Matched to Our Monochrome Commit-Tree Sidebar
                      ======================================================== */}
@@ -495,9 +454,9 @@ export function McpCliSection() {
                   {/* ========================================================
                       INNER RIGHT WORKSPACE SHEET — Matched to Real #f8f8f8 / #141416 Workspace
                      ======================================================== */}
-                  <div className="mt-2 flex flex-col rounded-tl-[16px] border-l border-t border-black/[0.06] bg-background px-7 pb-12 pt-7 dark:border-white/[0.07] dark:bg-[#141416]">
+                  <div className="mt-2 flex flex-col rounded-tl-[16px] border-l border-t border-black/[0.06] bg-background px-5 pb-3 pt-5 dark:border-white/[0.07] dark:bg-[#141416]">
                     {/* Slim Top Breadcrumb Row Inside Mockup */}
-                    <div className="mb-6 flex items-center justify-between text-[11px] text-muted-foreground">
+                    <div className="mb-3 flex items-center justify-between text-[11px] text-muted-foreground">
                       <div className="flex items-center gap-1.5">
                         <span>fade ui</span>
                         <span className="opacity-35">/</span>
@@ -521,9 +480,9 @@ export function McpCliSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -5 }}
                           transition={{ duration: 0.16 }}
-                          className="flex flex-col gap-5"
+                          className="flex flex-col gap-3"
                         >
-                          <div className="max-w-[530px]">
+                          <div>
                             <div className="flex flex-wrap items-center justify-between gap-3">
                               <div className="flex items-center gap-2">
                                 <h3 className="text-[17px] font-medium tracking-[-0.024em] text-foreground">
@@ -611,7 +570,7 @@ export function McpCliSection() {
                           <Link
                             href="/components/agent-context-router"
                             aria-label="Open the Context Router workflow"
-                            className="block max-w-[600px] overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline dark:border-white/[0.065] dark:bg-[#0b0b0d]"
+                            className="block overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline dark:border-white/[0.065] dark:bg-[#0b0b0d]"
                           >
                             <span className="pointer-events-none block">
                               {renderRegistryPreview("agent-context-router", {

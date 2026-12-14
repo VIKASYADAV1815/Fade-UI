@@ -7,11 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "npm run registry:build && tsc --noEmit",
     "registry:build": "node scripts/build-registry.mjs",
     "predev": "npm run registry:build",
     "prebuild": "npm run registry:build",
-    "registry:check": "npm run registry:build && node scripts/check-registry.mjs"
+    "registry:check": "npm run registry:build && node scripts/check-registry.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
@@ -29,6 +32,7 @@
     "tailwind-merge": "^3.3.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "@tailwindcss/postcss": "^4.1.8",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^22.15.29",
@@ -36,6 +40,7 @@
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "wrangler": "^4.173.1"
   }
 }

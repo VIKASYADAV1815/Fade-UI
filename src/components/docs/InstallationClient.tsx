@@ -166,7 +166,7 @@ export function InstallationClient() {
               <span>2 min setup</span>
             </div>
 
-            <h1 className="mt-3 text-[28px] font-medium leading-[1.12] tracking-[-0.03em] text-foreground sm:text-[34px]">
+            <h1 className="mt-3 text-[21px] font-medium leading-[1.2] tracking-[-0.03em] text-foreground sm:text-[24px]">
               Installation
             </h1>
             <p className="mt-2.5 max-w-[600px] text-[13.5px] leading-[1.65] text-muted-foreground">
@@ -220,7 +220,7 @@ export function InstallationClient() {
               <span className="grid size-6 place-items-center rounded-full bg-tile font-mono text-[11px] font-medium text-foreground">
                 1
               </span>
-              <h2 className="text-[18px] font-medium tracking-[-0.02em] text-foreground">
+              <h2 className="text-[15px] font-medium tracking-[-0.02em] text-foreground">
                 Initialize shadcn CLI &amp; register Fade UI
               </h2>
             </div>
@@ -260,7 +260,7 @@ export function InstallationClient() {
               <span className="grid size-6 place-items-center rounded-full bg-tile font-mono text-[11px] font-medium text-foreground">
                 2
               </span>
-              <h2 className="text-[18px] font-medium tracking-[-0.02em] text-foreground">
+              <h2 className="text-[15px] font-medium tracking-[-0.02em] text-foreground">
                 Install core peer dependencies
               </h2>
             </div>
@@ -288,7 +288,7 @@ export function InstallationClient() {
                 <span className="grid size-6 place-items-center rounded-full bg-tile font-mono text-[11px] font-medium text-foreground">
                   3
                 </span>
-                <h2 className="text-[18px] font-medium tracking-[-0.02em] text-foreground">
+                <h2 className="text-[15px] font-medium tracking-[-0.02em] text-foreground">
                   Connect MCP Server (optional)
                 </h2>
               </div>
@@ -356,7 +356,7 @@ export function InstallationClient() {
               <span className="grid size-6 place-items-center rounded-full bg-tile font-mono text-[11px] font-medium text-foreground">
                 4
               </span>
-              <h2 className="text-[18px] font-medium tracking-[-0.02em] text-foreground">
+              <h2 className="text-[15px] font-medium tracking-[-0.02em] text-foreground">
                 Add your first component
               </h2>
             </div>

@@ -2,7 +2,8 @@
  * Turns src/registry into installable shadcn registry items.
  *
  *   free items -> public/r/<slug>.json      (served as static files)
- *   pro items  -> .registry/pro/<slug>.json (served by /api/r/<slug> with a licence key)
+ *   pro items  -> .registry/pro/<slug>.json, plus .registry/pro.json which
+ *                 /api/r/<slug> bundles and serves with a licence key
  *
  * Everything is derived from the source: the file list from the item's folder and
  * its imports, npm dependencies from the imports, styles from the class names.
@@ -195,6 +196,7 @@ async function main() {
   await Promise.all([PUBLIC_DIR, PRO_DIR].map((d) => mkdir(d, { recursive: true })));
 
   const index = [];
+  const proItems = {};
   for (const item of manifest) {
     const { files, dependencies } = collectItem(item);
     const type = item.pillar === "blocks" ? "registry:block" : "registry:component";
@@ -210,9 +212,13 @@ async function main() {
       meta: { category: item.pillar, tier: item.tier },
     };
     const dir = item.tier === "pro" ? PRO_DIR : PUBLIC_DIR;
+    if (item.tier === "pro") proItems[item.slug] = json;
     await writeFile(path.join(dir, `${item.slug}.json`), JSON.stringify(json, null, 2) + "\n");
     index.push({ name: item.slug, type, title: item.name, description: item.summary, meta: json.meta });
   }
+
+  // imported by /api/r/[slug]
+  await writeFile(path.join(ROOT, ".registry", "pro.json"), JSON.stringify(proItems));
 
   await writeFile(
     path.join(PUBLIC_DIR, "registry.json"),

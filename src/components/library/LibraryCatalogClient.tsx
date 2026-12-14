@@ -439,7 +439,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
         <div className="flex flex-col justify-between gap-3 px-4 pb-4 sm:px-6 md:flex-row md:items-end">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-[26px] font-medium leading-[1.12] tracking-[-0.03em] text-foreground sm:text-[32px]">
+              <h1 className="text-[21px] font-medium leading-[1.2] tracking-[-0.026em] text-foreground sm:text-[23px]">
                 {activeMeta.heading}
               </h1>
               <span className="rounded-[6px] bg-tile px-2 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums">
