@@ -20,7 +20,7 @@ const ROOT = process.cwd();
 const SRC = path.join(ROOT, "src");
 const PUBLIC_DIR = path.join(ROOT, "public", "r");
 const PRO_DIR = path.join(ROOT, ".registry", "pro");
-const HOMEPAGE = "https://fadeui.vercel.app";
+const HOMEPAGE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fade-ui.fade-ui.workers.dev";
 
 /** Provided by the framework or by `shadcn init` */
 const PEER = new Set(["react", "react-dom", "next"]);

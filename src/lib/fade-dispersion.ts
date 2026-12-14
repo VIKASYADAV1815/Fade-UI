@@ -150,6 +150,12 @@ function sampleElementPixels(spec: ChipSnapshotSpec): {
   const h = Math.max(1, Math.ceil(rect.height));
   if (w < 4 || h < 4) return null;
 
+  // Sampling and animating particles is the expensive part; skip it off screen
+  const stage = el.closest("[data-hero-bento-stage]")?.getBoundingClientRect();
+  const top = Math.max(0, stage?.top ?? 0);
+  const bottom = Math.min(window.innerHeight, stage?.bottom ?? window.innerHeight);
+  if (rect.bottom <= top || rect.top >= bottom) return null;
+
   const isDark =
     Boolean(el.closest(".dark")) ||
     document.documentElement.classList.contains("dark");

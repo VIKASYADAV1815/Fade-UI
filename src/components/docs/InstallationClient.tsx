@@ -6,6 +6,7 @@ import { LayoutGroup, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Terminal } from "lucide-react";
 import { WorkspaceShell } from "@/components/workspace/WorkspaceShell";
 import { playSound } from "@/lib/sound";
+import { MCP_CONFIG, SITE_URL } from "@/lib/site";
 import { SPRING_SNAPPY } from "@/lib/tokens";
 
 type PackageManager = "npx" | "pnpm" | "bun";
@@ -128,7 +129,7 @@ export function InstallationClient() {
   const registryConfig = `{
   "$schema": "https://ui.shadcn.com/schema.json",
   "registries": {
-    "@fade": "https://fadeui.com/r/{name}.json"
+    "@fade": "${SITE_URL}/r/{name}.json"
   }
 }`;
 
@@ -138,14 +139,7 @@ export function InstallationClient() {
     antigravity: "antigravity.mcp.json",
   };
 
-  const mcpJson = `{
-  "mcpServers": {
-    "fade-ui": {
-      "command": "npx",
-      "args": ["-y", "@fade/mcp@latest"]
-    }
-  }
-}`;
+  const mcpJson = MCP_CONFIG;
 
   return (
     <WorkspaceShell

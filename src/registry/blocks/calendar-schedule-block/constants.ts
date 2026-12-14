@@ -18,7 +18,7 @@ export const SPRING_SNAPPY = {
 export const OWNER_NAME = "Vikas Yadav";
 export const OWNER_EMAIL = "vikas@fadeui.com";
 export const OWNER_AVATAR =
-  "https://www.vikass.me/images/vikas-portrait.webp";
+  "https://fade-ui.fade-ui.workers.dev/images/vikas-portrait.webp";
 
 export const START_HOUR = 9;
 export const END_HOUR = 17;
