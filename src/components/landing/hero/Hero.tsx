@@ -2,7 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Copy, Gauge, Layers, Terminal } from "lucide-react";
 import { HeroSteppedTrail } from "@/components/landing/hero/HeroSteppedTrail";
 import { useStudio } from "@/components/providers/StudioProvider";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -318,10 +318,27 @@ export function Hero() {
     {
       value: REGISTRY_MANIFEST.length > 0 ? `${REGISTRY_MANIFEST.length}` : "5",
       label: REGISTRY_MANIFEST.length > 0 ? "Registry items" : "Asset pillars",
+      icon: Layers,
+      accent: "#2563eb",
     },
-    { value: "60fps", label: "Spring physics" },
-    { value: "100%", label: "Owned TSX code" },
-    { value: "CLI + MCP", label: "Direct install" },
+    {
+      value: "120fps",
+      label: "Spring physics",
+      icon: Gauge,
+      accent: "#10b981",
+    },
+    {
+      value: "100%",
+      label: "Owned TSX code",
+      icon: Code2,
+      accent: "#7c3aed",
+    },
+    {
+      value: "CLI + MCP",
+      label: "Direct install",
+      icon: Terminal,
+      accent: "#d97706",
+    },
   ] as const;
 
   const copyCli = () => {
@@ -439,24 +456,18 @@ export function Hero() {
             className="grid grid-cols-1 sm:grid-cols-[24px_auto_auto_minmax(0,1fr)]"
           >
             <div className="hidden sm:block" />
-            <div className="flex flex-col gap-2.5 px-4 py-4 sm:hidden">
-              <div className="grid grid-cols-2 gap-2.5">
-                <TactileButton withArrow href="/library" className="w-full justify-center">
-                  Explore Library
-                </TactileButton>
-                <TactileButton
-                  variant="secondary"
-                  withArrow
-                  href="/components"
-                  className="w-full justify-center"
-                >
-                  Components
-                </TactileButton>
-              </div>
-              <div className="flex items-center justify-between pt-0.5 text-[11px] text-muted-foreground">
-                <span className="font-medium text-foreground/85">Own the source</span>
-                <span>React 19 · Tailwind v4 · MIT</span>
-              </div>
+            <div className="grid grid-cols-2 gap-2.5 px-4 py-4 sm:hidden">
+              <TactileButton withArrow href="/library" className="w-full justify-center">
+                Explore Library
+              </TactileButton>
+              <TactileButton
+                variant="secondary"
+                withArrow
+                href="/components"
+                className="w-full justify-center"
+              >
+                Components
+              </TactileButton>
             </div>
 
             <div className="hidden items-center justify-center border-r border-black/[0.045] px-5 py-4.5 sm:flex dark:border-white/[0.06]">
@@ -617,37 +628,59 @@ export function Hero() {
           >
             <div className="hidden sm:block" />
             <div className="grid grid-cols-2 sm:hidden">
-              {metrics.map((metric, i) => (
+              {metrics.map((metric, i) => {
+                const Icon = metric.icon;
+                return (
+                  <div
+                    key={metric.label}
+                    className={`group/m flex flex-col items-start justify-center px-4 py-3.5 transition-colors hover:bg-black/[0.014] dark:hover:bg-white/[0.018] ${
+                      i % 2 === 0 ? "border-r border-black/[0.045] dark:border-white/[0.06]" : ""
+                    } ${i < 2 ? "border-b border-black/[0.045] dark:border-white/[0.06]" : ""}`}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        style={{ color: metric.accent, backgroundColor: `${metric.accent}14` }}
+                        className="grid size-4.5 shrink-0 place-items-center rounded-[5px]"
+                      >
+                        <Icon className="size-2.5" strokeWidth={2.1} />
+                      </span>
+                      <span className="text-[14.5px] font-medium leading-none tracking-[-0.025em] text-foreground tabular-nums">
+                        {metric.value}
+                      </span>
+                    </div>
+                    <span className="mt-1.5 text-[10.5px] leading-tight text-muted-foreground">
+                      {metric.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            {metrics.map((metric, i) => {
+              const Icon = metric.icon;
+              return (
                 <div
                   key={metric.label}
-                  className={`flex flex-col items-center justify-center px-3 py-3.5 text-center ${
-                    i % 2 === 0 ? "border-r border-black/[0.045] dark:border-white/[0.06]" : ""
-                  } ${i < 2 ? "border-b border-black/[0.045] dark:border-white/[0.06]" : ""}`}
+                  className={`group/m hidden flex-col items-start justify-center px-4 py-3.5 transition-colors hover:bg-black/[0.014] sm:flex dark:hover:bg-white/[0.018] ${
+                    i < 3 ? "border-r border-black/[0.045] dark:border-white/[0.06]" : ""
+                  }`}
                 >
-                  <span className="text-[14px] font-medium leading-tight tracking-[-0.024em] text-foreground tabular-nums">
-                    {metric.value}
-                  </span>
-                  <span className="mt-1 text-[10.5px] leading-tight text-muted-foreground">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      style={{ color: metric.accent, backgroundColor: `${metric.accent}14` }}
+                      className="grid size-4.5 shrink-0 place-items-center rounded-[5px] transition-transform duration-200 group-hover/m:scale-105"
+                    >
+                      <Icon className="size-2.5" strokeWidth={2.1} />
+                    </span>
+                    <span className="text-[15px] font-medium leading-none tracking-[-0.026em] text-foreground tabular-nums">
+                      {metric.value}
+                    </span>
+                  </div>
+                  <span className="mt-1.5 text-[10.5px] leading-tight text-muted-foreground">
                     {metric.label}
                   </span>
                 </div>
-              ))}
-            </div>
-            {metrics.map((metric, i) => (
-              <div
-                key={metric.label}
-                className={`hidden flex-col items-center justify-center px-3 py-4 text-center sm:flex ${
-                  i < 3 ? "border-r border-black/[0.045] dark:border-white/[0.06]" : ""
-                }`}
-              >
-                <span className="text-[14.5px] font-medium leading-tight tracking-[-0.025em] text-foreground tabular-nums">
-                  {metric.value}
-                </span>
-                <span className="mt-1 text-[11px] leading-tight text-muted-foreground">
-                  {metric.label}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </motion.div>
           <ThinGridRule />
 

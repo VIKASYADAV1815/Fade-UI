@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
@@ -17,6 +17,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { FingertipBezelParticles } from "@/components/landing/footer/FingertipBezelParticles";
 import { useStudio } from "@/components/providers/StudioProvider";
 import { BrandLogo, BrandMark } from "@/components/ui/BrandMark";
 import { playSound } from "@/lib/sound";
@@ -82,7 +83,13 @@ const LIBRARY_SLIDES: LibrarySlide[] = [
 /* ============================================================================
    CENTER ARCHITECTURAL WIREFRAME PHONE (Tall, Zero Shadow, Animated Library)
    ============================================================================ */
-function MinimalWireframePhone({ onOpenSearch }: { onOpenSearch: () => void }) {
+function MinimalWireframePhone({
+  onOpenSearch,
+  phoneRef,
+}: {
+  onOpenSearch: () => void;
+  phoneRef: RefObject<HTMLDivElement | null>;
+}) {
   const tabLayoutId = useId();
   const ditherPatternId = useId();
   const ditherMaskId = useId();
@@ -116,6 +123,7 @@ function MinimalWireframePhone({ onOpenSearch }: { onOpenSearch: () => void }) {
       className="relative z-20 flex flex-col items-center"
     >
       <motion.div
+        ref={phoneRef}
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
@@ -466,53 +474,85 @@ export function FooterSection() {
   const { theme, mounted, toggleTheme, soundEnabled, toggleSound, setSpotlightOpen } =
     useStudio();
 
+  const preFooterStageRef = useRef<HTMLDivElement | null>(null);
+  const phoneBezelRef = useRef<HTMLDivElement | null>(null);
+  const leftHandBoxRef = useRef<HTMLDivElement | null>(null);
+  const rightHandBoxRef = useRef<HTMLDivElement | null>(null);
+
   return (
     <footer className="w-full border-t border-black/[0.045] bg-background dark:border-white/[0.06]">
       {/* ====================================================================
           PRE-FOOTER STAGE:
-          Static Split Stippled Hands (Clean Gap Around Center Phone) + Base
+          True Alpha-Transparent Cobalt Particle Hands Framing Center iPhone +
+          Live 120fps Crystal Fingertip-to-Bezel Magnetic Particle Stream
          ==================================================================== */}
-      <div className="relative flex min-h-[680px] w-full items-center justify-center overflow-hidden border-b border-black/[0.045] py-20 sm:min-h-[750px] sm:py-24 dark:border-white/[0.06]">
-        {/* LEFT HALF OF STIPPLED HANDS (Static, stops cleanly before center phone) */}
+      <div
+        ref={preFooterStageRef}
+        className="relative flex min-h-[660px] w-full items-center justify-center overflow-hidden border-b border-black/[0.045] py-20 sm:min-h-[740px] sm:py-24 dark:border-white/[0.06]"
+      >
+        {/* Subtle Dark-Mode Ambient Silver-Cobalt Glow Behind Centerpiece */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[calc(50%-164px)] overflow-hidden md:block"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[380px] w-[780px] -translate-x-1/2 -translate-y-1/2 opacity-0 dark:opacity-100"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 55% at 50% 50%, rgba(110, 152, 248, 0.11) 0%, rgba(96, 134, 236, 0.04) 48%, transparent 74%)",
+          }}
+        />
+
+        {/* LEFT PARTICLE HAND (True Transparent PNG — Exact Symmetrical Distance From Left Bezel) */}
+        <div
+          ref={leftHandBoxRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 right-[calc(50%+186px)] z-10 hidden items-center justify-end overflow-hidden md:flex"
         >
           <img
-            src="/images/pre-footer-hands.png"
+            src="/images/hand-left-particles.png"
             alt=""
             loading="lazy"
-            className="h-full w-[200vw] max-w-none object-contain object-left mix-blend-multiply dark:brightness-125 dark:contrast-110 dark:mix-blend-screen"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 8%, black 88%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 8%, black 88%, transparent 100%)",
-            }}
+            className="block max-h-[340px] w-full max-w-[640px] select-none object-contain object-right dark:hidden"
+          />
+          <img
+            src="/images/hand-left-particles-dark.png"
+            alt=""
+            loading="lazy"
+            className="hidden max-h-[340px] w-full max-w-[640px] select-none object-contain object-right drop-shadow-[0_0_12px_rgba(124,164,252,0.18)] dark:block"
           />
         </div>
 
-        {/* RIGHT HALF OF STIPPLED HANDS (Static, starts cleanly after center phone) */}
+        {/* RIGHT PARTICLE HAND (True Transparent PNG — Exact Symmetrical Distance From Right Bezel) */}
         <div
+          ref={rightHandBoxRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-[calc(50%-164px)] overflow-hidden md:block"
+          className="pointer-events-none absolute inset-y-0 left-[calc(50%+186px)] right-0 z-10 hidden items-center justify-start overflow-hidden md:flex"
         >
           <img
-            src="/images/pre-footer-hands.png"
+            src="/images/hand-right-particles.png"
             alt=""
             loading="lazy"
-            className="ml-auto h-full w-[200vw] max-w-none object-contain object-right mix-blend-multiply dark:brightness-125 dark:contrast-110 dark:mix-blend-screen"
-            style={{
-              maskImage:
-                "linear-gradient(to left, transparent 0%, black 8%, black 88%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to left, transparent 0%, black 8%, black 88%, transparent 100%)",
-            }}
+            className="block max-h-[340px] w-full max-w-[640px] select-none object-contain object-left dark:hidden"
+          />
+          <img
+            src="/images/hand-right-particles-dark.png"
+            alt=""
+            loading="lazy"
+            className="hidden max-h-[340px] w-full max-w-[640px] select-none object-contain object-left drop-shadow-[0_0_12px_rgba(124,164,252,0.18)] dark:block"
           />
         </div>
 
-        {/* Center Zero-Shadow Wireframe Phone */}
-        <MinimalWireframePhone onOpenSearch={() => setSpotlightOpen(true)} />
+        {/* Center Zero-Shadow Wireframe Phone Dead-Center Between Both Fingertips */}
+        <MinimalWireframePhone
+          phoneRef={phoneBezelRef}
+          onOpenSearch={() => setSpotlightOpen(true)}
+        />
+
+        {/* Live 120fps Crystal Particles Streaming From Both Fingertips & Sticking To iPhone Bezels */}
+        <FingertipBezelParticles
+          stageRef={preFooterStageRef}
+          phoneRef={phoneBezelRef}
+          leftHandRef={leftHandBoxRef}
+          rightHandRef={rightHandBoxRef}
+        />
 
         {/* Architectural Isometric Pedestal Base Under Phone */}
         <svg

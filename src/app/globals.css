@@ -330,7 +330,7 @@
   }
 
   .hero-bento-stream {
-    animation: bento-endless-up 52s linear infinite;
+    animation: bento-endless-up 38s linear infinite;
     will-change: transform;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
