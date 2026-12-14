@@ -56,7 +56,7 @@ export function TaskListView({
         maskImage:
           "linear-gradient(to bottom, transparent 0%, black 3%, black 92%, transparent 100%)",
       }}
-      className="no-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-6 sm:px-5"
+      className="no-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-6 @min-[640px]:px-5"
     >
       {orderedCols.map((col) => {
         const items = tasks.filter((t) => t.status === col.id);
@@ -201,7 +201,7 @@ export function TaskListView({
                               >
                                 {task.title}
                               </span>
-                              <div className="hidden items-center gap-1 md:flex">
+                              <div className="hidden items-center gap-1 @min-[700px]:flex">
                                 {task.labels.slice(0, 2).map((lbl) => (
                                   <span
                                     key={lbl}
@@ -215,7 +215,7 @@ export function TaskListView({
 
                             <div className="flex shrink-0 items-center gap-2.5">
                               {task.subtasks.length > 0 && (
-                                <span className="hidden items-center gap-1 text-[9.5px] text-muted-foreground/75 tabular-nums sm:inline-flex">
+                                <span className="hidden items-center gap-1 text-[9.5px] text-muted-foreground/75 tabular-nums @min-[640px]:inline-flex">
                                   <CheckSquare className="size-2.5 opacity-60" />
                                   <span>
                                     {doneSubs}/{task.subtasks.length}
@@ -236,7 +236,7 @@ export function TaskListView({
                                 <span>{priority.label}</span>
                               </span>
 
-                              <span className="hidden items-center gap-1 text-[9.5px] text-muted-foreground/70 tabular-nums sm:inline-flex">
+                              <span className="hidden items-center gap-1 text-[9.5px] text-muted-foreground/70 tabular-nums @min-[640px]:inline-flex">
                                 <Calendar className="size-2.5 opacity-60" />
                                 <span>{task.dueDate}</span>
                               </span>

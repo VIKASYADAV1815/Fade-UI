@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { RotateCcw } from "lucide-react";
+import { Menu, RotateCcw } from "lucide-react";
 import { triggerPixelDispersion } from "@/lib/fade-dispersion";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,7 @@ export default function InboxWorkspaceBlock({
   const primaryColor = accent && accent !== "#141416" ? accent : "#2563eb";
 
   const [threads, setThreads] = useState<InboxThread[]>(INITIAL_THREADS);
+  const [mobileNav, setMobileNav] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(INITIAL_THREADS[0].id);
   const [activeStream, setActiveStream] = useState<InboxStreamId>("all");
   const [onlyUnread, setOnlyUnread] = useState<boolean>(false);
@@ -309,117 +310,121 @@ export default function InboxWorkspaceBlock({
 
   return (
     /* EXACT AI WORKSPACE FULL-BLEED SHELL: RECESSED SIDEBAR RAIL + FLOATING CRISP RIGHT SHEET */
-    <div
-      ref={rootRef}
-      className={cn(
-        "relative grid h-[580px] w-full grid-cols-1 overflow-hidden bg-[#f2f3f5] font-sans select-none md:grid-cols-[224px_1fr] dark:bg-[#0d0d10]",
-        className
-      )}
-    >
-      {/* Compact Mobile Thread Switcher Strip (< md only) */}
-      <div className="no-scrollbar flex shrink-0 items-center gap-1.5 overflow-x-auto px-2.5 pt-2 pb-1.5 md:hidden">
-        {filteredThreads.map((th) => {
-          const active = th.id === selectedThread?.id;
-          return (
-            <button
-              key={th.id}
-              type="button"
-              onClick={() => handleSelectThread(th.id)}
-              className={cn(
-                "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-[10.5px] font-medium transition-colors",
-                active
-                  ? "bg-white text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:bg-[#1e1e27] dark:shadow-none"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <span
-                style={{ backgroundColor: th.streamDot }}
-                className="size-1.5 rounded-full"
-              />
-              <span className="max-w-[130px] truncate">{th.title}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="hidden h-full md:block">
-        <InboxListPane
-          threads={filteredThreads}
-          selectedId={selectedThread?.id ?? null}
-          activeStream={activeStream}
-          onlyUnread={onlyUnread}
-          searchQuery={searchQuery}
-          justAddedId={justAddedId}
-          unreadCount={unreadCount}
-          archivedCount={archivedCount}
-          accentColor={primaryColor}
-          interactive={interactive}
-          onSelect={handleSelectThread}
-          onStreamChange={(s) => {
-            if (soundEnabled) playSound("tick");
-            setActiveStream(s);
-          }}
-          onToggleUnreadOnly={() => {
-            if (soundEnabled) playSound("tick");
-            setOnlyUnread((u) => !u);
-          }}
-          onSearchChange={setSearchQuery}
-          onSimulatePing={handleSimulatePing}
-          onArchive={(t) => handleArchiveThread(t, true)}
-          onSnooze={handleSnoozeThread}
-          onRestoreAll={() => {
-            if (soundEnabled) playSound("tick");
-            setThreads(INITIAL_THREADS);
-            setSelectedId(INITIAL_THREADS[0].id);
-            setActiveStream("all");
-            setOnlyUnread(false);
-            setSearchQuery("");
-          }}
-        />
-      </div>
-
-      <ThreadDetailPane
-        thread={selectedThread}
-        auraStamp={auraStamp}
-        justSentMsgId={justSentMsgId}
-        accentColor={primaryColor}
-        soundEnabled={soundEnabled}
-        interactive={interactive}
-        replyInputRef={replyInputRef}
-        onSendReply={handleSendReply}
-        onArchive={(t) => handleArchiveThread(t, false)}
-        onSnooze={handleSnoozeThread}
-        onToggleUnread={handleToggleUnread}
-        onModeWave={() => setAuraStamp((n) => n + 1)}
-      />
-
-      {/* FLOATING UNDO TOAST FOR DISSOLVED THREADS */}
-      <AnimatePresence>
-        {lastArchived && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
-            transition={{ duration: 0.2, ease: SILK_EASE }}
-            className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] bg-white px-3 py-1.5 text-[11px] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2),0_1px_3px_rgba(15,23,42,0.08)] dark:bg-[#22222c] dark:shadow-none"
-          >
-            <span className="max-w-[200px] truncate text-muted-foreground">
-              Archived{" "}
-              <span className="font-medium text-foreground">
-                {lastArchived.code}
-              </span>
-            </span>
-            <button
-              type="button"
-              onClick={handleUndoArchive}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
-            >
-              <RotateCcw className="size-2.5" strokeWidth={2.1} />
-              <span>Undo</span>
-            </button>
-          </motion.div>
+    <div className="@container w-full">
+      <div
+        ref={rootRef}
+        className={cn(
+          "relative grid h-[580px] w-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden bg-[#f2f3f5] font-sans select-none @min-[700px]:grid-cols-[224px_1fr] @min-[700px]:grid-rows-1 dark:bg-[#0d0d10]",
+          className
         )}
-      </AnimatePresence>
+      >
+        {/* Narrow-width bar: the thread list lives behind the menu button */}
+        <div className="flex shrink-0 items-center gap-2 px-2.5 py-2 @min-[700px]:hidden">
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setMobileNav(true)}
+            className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[7px] text-muted-foreground hover:bg-black/[0.05] hover:text-foreground @min-[700px]:hidden dark:hover:bg-white/[0.07]"
+          >
+            <Menu className="size-3.5" strokeWidth={1.8} />
+          </button>
+          <span className="truncate text-[12px] font-medium text-foreground">
+            {selectedThread?.title ?? "Inbox"}
+          </span>
+        </div>
+
+        {mobileNav && (
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMobileNav(false)}
+            className="absolute inset-0 z-40 bg-black/30 @min-[700px]:hidden"
+          />
+        )}
+        <div
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("button")) setMobileNav(false);
+          }}
+          className={mobileNav ? "absolute inset-y-0 left-0 z-50 flex w-[240px] flex-col bg-[#f2f3f5] shadow-[12px_0_32px_-12px_rgba(0,0,0,0.3)] dark:bg-[#0d0d10] [&>aside]:flex [&>aside]:min-h-0 [&>aside]:flex-1 @min-[700px]:static @min-[700px]:block @min-[700px]:w-auto @min-[700px]:bg-transparent @min-[700px]:shadow-none" : "hidden h-full @min-[700px]:block"}
+        >
+          <InboxListPane
+            threads={filteredThreads}
+            selectedId={selectedThread?.id ?? null}
+            activeStream={activeStream}
+            onlyUnread={onlyUnread}
+            searchQuery={searchQuery}
+            justAddedId={justAddedId}
+            unreadCount={unreadCount}
+            archivedCount={archivedCount}
+            accentColor={primaryColor}
+            interactive={interactive}
+            onSelect={handleSelectThread}
+            onStreamChange={(s) => {
+              if (soundEnabled) playSound("tick");
+              setActiveStream(s);
+            }}
+            onToggleUnreadOnly={() => {
+              if (soundEnabled) playSound("tick");
+              setOnlyUnread((u) => !u);
+            }}
+            onSearchChange={setSearchQuery}
+            onSimulatePing={handleSimulatePing}
+            onArchive={(t) => handleArchiveThread(t, true)}
+            onSnooze={handleSnoozeThread}
+            onRestoreAll={() => {
+              if (soundEnabled) playSound("tick");
+              setThreads(INITIAL_THREADS);
+              setSelectedId(INITIAL_THREADS[0].id);
+              setActiveStream("all");
+              setOnlyUnread(false);
+              setSearchQuery("");
+            }}
+          />
+        </div>
+
+        <ThreadDetailPane
+          thread={selectedThread}
+          auraStamp={auraStamp}
+          justSentMsgId={justSentMsgId}
+          accentColor={primaryColor}
+          soundEnabled={soundEnabled}
+          interactive={interactive}
+          replyInputRef={replyInputRef}
+          onSendReply={handleSendReply}
+          onArchive={(t) => handleArchiveThread(t, false)}
+          onSnooze={handleSnoozeThread}
+          onToggleUnread={handleToggleUnread}
+          onModeWave={() => setAuraStamp((n) => n + 1)}
+        />
+
+        {/* FLOATING UNDO TOAST FOR DISSOLVED THREADS */}
+        <AnimatePresence>
+          {lastArchived && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
+              transition={{ duration: 0.2, ease: SILK_EASE }}
+              className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] bg-white px-3 py-1.5 text-[11px] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2),0_1px_3px_rgba(15,23,42,0.08)] dark:bg-[#22222c] dark:shadow-none"
+            >
+              <span className="max-w-[200px] truncate text-muted-foreground">
+                Archived{" "}
+                <span className="font-medium text-foreground">
+                  {lastArchived.code}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={handleUndoArchive}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+              >
+                <RotateCcw className="size-2.5" strokeWidth={2.1} />
+                <span>Undo</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

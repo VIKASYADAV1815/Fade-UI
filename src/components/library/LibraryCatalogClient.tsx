@@ -312,7 +312,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
               {card.title}
             </h2>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className="tabular-nums">{card.countLabel}</span>
+              <span className="shrink-0 whitespace-nowrap tabular-nums">{card.countLabel}</span>
               <span className="opacity-35">·</span>
               <span className="truncate">{card.subtitle}</span>
             </div>
@@ -331,7 +331,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
         >
           <div className="pointer-events-none flex w-full min-w-0 items-center justify-center overflow-hidden">
             {renderRegistryPreview(card.previewSlug, {
-              compact: gridCols !== 1,
+              compact: true,
               interactive: false,
               soundEnabled: false,
             })}
@@ -359,7 +359,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
         className={`single-tile group relative flex w-full min-w-0 flex-col justify-between overflow-hidden p-3.5 no-underline ${heightClass}`}
       >
         {/* Reserved Top Safe Zone — Quiet Category Meta Left + Free/Pro Badge Top-Right */}
-        <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
+        <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 [@media(hover:none)]:opacity-100">
           <span className="truncate text-[10.5px] font-medium text-muted-foreground">
             {pillarMeta.label} · <span className="capitalize">{item.domains[0]}</span>
           </span>
@@ -371,14 +371,14 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
         {/* Center Static Lightweight Preview — Isolated & Non-Interactive for Zero Lag */}
         <div className="pointer-events-none relative z-10 flex w-full min-w-0 flex-1 select-none items-center justify-center overflow-hidden py-4 [contain:layout_style_paint]">
           {renderRegistryPreview(item.slug, {
-            compact: gridCols !== 1,
+            compact: true,
             interactive: false,
             soundEnabled: false,
           })}
         </div>
 
         {/* Reserved Bottom Safe Zone — Light Frosted Blur Veil + Subtle Rise */}
-        <div className="-mx-3.5 -mb-3.5 flex min-h-[48px] shrink-0 translate-y-1 items-end justify-between gap-3 bg-tile/60 px-3.5 pb-3 pt-2.5 opacity-0 backdrop-blur-[6px] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 dark:bg-[#0b0b0d]/60">
+        <div className="-mx-3.5 -mb-3.5 flex min-h-[48px] shrink-0 translate-y-1 items-end justify-between gap-3 bg-tile/90 px-3.5 pb-3 pt-2.5 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 dark:bg-[#0b0b0d]/90">
           <div className="min-w-0">
             <h2 className="truncate text-[12.5px] font-medium leading-tight tracking-[-0.015em] text-foreground">
               {item.name}

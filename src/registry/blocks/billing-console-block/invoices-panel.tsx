@@ -42,7 +42,7 @@ export function InvoicesPanel({
           <h4 className="text-[12px] font-medium tracking-[-0.014em] text-foreground">
             Invoices Ledger
           </h4>
-          <span className="hidden rounded-[5px] bg-[#f1f2f6] px-1.5 py-[0.5px] text-[9.5px] font-medium text-muted-foreground tabular-nums sm:inline dark:bg-white/[0.06]">
+          <span className="hidden rounded-[5px] bg-[#f1f2f6] px-1.5 py-[0.5px] text-[9.5px] font-medium text-muted-foreground tabular-nums @min-[640px]:inline dark:bg-white/[0.06]">
             ${totalShown.toLocaleString("en-US")}
           </span>
         </div>

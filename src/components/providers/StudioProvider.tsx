@@ -20,6 +20,9 @@ interface StudioContextValue {
   toggleSound: () => void;
   spotlightOpen: boolean;
   setSpotlightOpen: (open: boolean) => void;
+  /** Desktop sidebar, kept here so it stays put across page navigations */
+  sidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
 }
 
 const StudioContext = createContext<StudioContextValue | null>(null);
@@ -32,6 +35,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
   const [soundEnabled, setSoundEnabledState] = useState(true);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem(THEME_KEY) as ThemeMode | null;
@@ -96,6 +100,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
         toggleSound,
         spotlightOpen,
         setSpotlightOpen,
+        sidebarOpen,
+        setSidebarOpen,
       }}
     >
       {children}

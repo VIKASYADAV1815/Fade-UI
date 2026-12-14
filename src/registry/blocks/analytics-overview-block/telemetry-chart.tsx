@@ -251,7 +251,7 @@ export function TelemetryChart({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.16 }}
-                className="hidden items-center gap-2.5 rounded-[7px] bg-[#f5f6f9] px-2 py-0.5 text-[9.5px] tabular-nums sm:flex dark:bg-[#1e1e27]"
+                className="hidden items-center gap-2.5 rounded-[7px] bg-[#f5f6f9] px-2 py-0.5 text-[9.5px] tabular-nums @min-[640px]:flex dark:bg-[#1e1e27]"
               >
                 <span className="text-muted-foreground">
                   Peak{" "}
@@ -284,7 +284,7 @@ export function TelemetryChart({
             )}
           >
             <Layers className="size-3 opacity-75" strokeWidth={1.8} />
-            <span className="hidden sm:inline">Compare</span>
+            <span className="hidden @min-[640px]:inline">Compare</span>
             <span
               className={cn(
                 "size-1.5 rounded-full transition-colors",

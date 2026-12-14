@@ -39,10 +39,17 @@ export function WorkspaceShell({
   onSearchChange,
   children,
 }: WorkspaceShellProps) {
-  const { theme, mounted, toggleTheme, soundEnabled, toggleSound, setSpotlightOpen } =
-    useStudio();
+  const {
+    theme,
+    mounted,
+    toggleTheme,
+    soundEnabled,
+    toggleSound,
+    setSpotlightOpen,
+    sidebarOpen,
+    setSidebarOpen,
+  } = useStudio();
 
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
@@ -51,7 +58,7 @@ export function WorkspaceShell({
       {/* DESKTOP COLLAPSIBLE COMMIT-TREE SIDEBAR */}
       <aside
         aria-hidden={!sidebarOpen}
-        className={`hidden h-full shrink-0 transition-[width,opacity] duration-200 ease-out lg:block ${
+        className={`hidden h-full shrink-0 transition-opacity duration-150 lg:block ${
           sidebarOpen
             ? "w-[244px] opacity-100"
             : "pointer-events-none w-0 overflow-hidden opacity-0"
@@ -77,14 +84,15 @@ export function WorkspaceShell({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
               onClick={() => setMobileNavOpen(false)}
-              className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-0 z-40 bg-black/35 lg:hidden"
             />
             <motion.aside
               initial={{ x: -264 }}
               animate={{ x: 0 }}
               exit={{ x: -264 }}
-              transition={SPRING_SNAPPY}
+              transition={{ duration: 0.18, ease: "easeOut" }}
               className="fixed inset-y-0 left-0 z-50 w-[260px] border-r border-black/[0.06] bg-[#f4f4f6] lg:hidden dark:border-white/[0.08] dark:bg-[#0b0b0d]"
             >
               <CommitTreeSidebar
@@ -103,7 +111,7 @@ export function WorkspaceShell({
 
       {/* RIGHT FIXED INSET ROUNDED WORKSPACE FRAME (Equal padding on all 4 sides when sidebar collapses) */}
       <div
-        className={`flex h-full min-w-0 flex-1 flex-col p-1.5 transition-[padding] duration-200 ease-out sm:p-2.5 ${
+        className={`flex h-full min-w-0 flex-1 flex-col p-1.5 sm:p-2.5 ${
           sidebarOpen ? "lg:pl-0" : "lg:pl-2.5"
         }`}
       >
@@ -151,9 +159,11 @@ export function WorkspaceShell({
                     return (
                       <span
                         key={`${seg.label}-${idx}`}
-                        className="inline-flex min-w-0 items-center gap-1.5"
+                        className={`min-w-0 items-center gap-1.5 ${
+                          isLast ? "inline-flex" : "hidden sm:inline-flex"
+                        }`}
                       >
-                        {idx > 0 && <span className="opacity-35">/</span>}
+                        {idx > 0 && <span className="hidden opacity-35 sm:inline">/</span>}
                         {seg.href && !isLast ? (
                           <Link
                             href={seg.href}

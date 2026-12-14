@@ -84,7 +84,7 @@ export function KpiStrip({
   onSelectMetric,
 }: KpiStripProps) {
   return (
-    <div className="grid shrink-0 grid-cols-2 gap-2 lg:grid-cols-4">
+    <div className="grid shrink-0 grid-cols-2 gap-2 @min-[740px]:grid-cols-4">
       {metrics.map((metric, idx) => {
         const isActive = metric.id === activeMetricId;
         const isGood = metric.invertDelta ? metric.deltaPct < 0 : metric.deltaPct >= 0;

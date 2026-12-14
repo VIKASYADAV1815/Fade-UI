@@ -57,6 +57,9 @@ const ACCENT_SWATCHES = [
   { id: "graphite", label: "Graphite", hex: "#141416" },
 ];
 
+/** Fixed-geometry pieces that are scaled down (not reflowed) on the phone frame. */
+const SCALE_ON_PHONE = new Set(["mechanical-keyboard", "pocket-wallet", "core-stack"]);
+
 const DEVICE_MORPH_SPRING = {
   type: "spring" as const,
   stiffness: 240,
@@ -489,9 +492,23 @@ export function ComponentDetailClient({
     window.setTimeout(() => setCopiedKey((k) => (k === key ? null : k)), 1500);
   };
 
+  // On an actual phone the preview is locked to the phone layout
+  const [isPhone, setIsPhone] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => {
+      setIsPhone(mq.matches);
+      setViewport(mq.matches ? "mobile" : "full");
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   const resetControls = () => {
     setAccentHex(defaultAccent);
-    setViewport("full");
+    setViewport(isPhone ? "mobile" : "full");
     setPreviewScale(1);
     setStageSurface("auto");
     setReplayKey((k) => k + 1);
@@ -511,6 +528,8 @@ export function ComponentDetailClient({
   /** Persistent Spring-Morphing Device Preview Canvas: Seamless Desktop ↔ iPad Pro ↔ iPhone Hardware Morph */
   const renderPreviewCanvas = (isFullscreenView = false) => {
     const isDeviceFrame = viewport !== "full";
+    // Workspace blocks fill the whole screen, like a real app
+    const isFullBleed = item.pillar === "blocks" && item.slug !== "editorial-bento-block";
     const screenThemeClass = resolvedStageDark
       ? "dark bg-[#0b0b0d] text-white"
       : "bg-tile text-[#09090b]";
@@ -525,9 +544,9 @@ export function ComponentDetailClient({
       viewport === "mobile" ? 43 : viewport === "tablet" ? 26 : 16;
     const targetScreenHeight: number | "auto" =
       viewport === "mobile"
-        ? 642
+        ? 658
         : viewport === "tablet"
-          ? 540
+          ? 642
           : isFullscreenView
             ? 680
             : "auto";
@@ -537,8 +556,8 @@ export function ComponentDetailClient({
         animate={{
           paddingTop: isDeviceFrame ? 28 : 0,
           paddingBottom: isDeviceFrame ? 28 : 0,
-          paddingLeft: isDeviceFrame ? 12 : 0,
-          paddingRight: isDeviceFrame ? 12 : 0,
+          paddingLeft: isDeviceFrame && !isPhone ? 12 : 0,
+          paddingRight: isDeviceFrame && !isPhone ? 12 : 0,
         }}
         transition={DEVICE_MORPH_SPRING}
         className={`relative flex w-full items-center justify-center rounded-[16px] transition-colors duration-300 ${
@@ -666,7 +685,7 @@ export function ComponentDetailClient({
           animate={{
             maxWidth: targetMaxWidth,
             borderRadius: targetOuterRadius,
-            padding: targetOuterPadding,
+            padding: isPhone ? 4 : targetOuterPadding,
           }}
           transition={DEVICE_MORPH_SPRING}
           className={`relative w-full transition-colors duration-300 ${
@@ -723,7 +742,7 @@ export function ComponentDetailClient({
             transition={DEVICE_MORPH_SPRING}
             className={`relative flex w-full flex-col overflow-hidden transition-colors duration-200 ${
               isDeviceFrame
-                ? "border border-black/[0.08] dark:border-white/[0.09]"
+                ? "device-screen border border-black/[0.08] dark:border-white/[0.09]"
                 : "min-h-[420px] border border-transparent"
             } ${screenThemeClass}`}
           >
@@ -798,32 +817,25 @@ export function ComponentDetailClient({
 
             {/* Persistent Live Component Stage (Never Remounts on Device Switch!) */}
             <div
-              className={`flex flex-1 items-center justify-center transition-[padding] duration-300 ${
-                viewport === "mobile"
-                  ? "overflow-y-auto px-3.5 py-5"
-                  : viewport === "tablet"
-                    ? "overflow-y-auto p-6"
-                    : item.slug === "ai-chatbot-block" ||
-                        item.slug === "ai-chat-ui" ||
-                        item.slug === "task-manager-block" ||
-                        item.slug === "analytics-overview-block" ||
-                        item.slug === "onboarding-flow-block" ||
-                        item.slug === "billing-console-block" ||
-                        item.slug === "inbox-workspace-block" ||
-                        item.slug === "calendar-schedule-block"
-                      ? "overflow-hidden p-0"
-                      : "overflow-hidden p-6 sm:p-10"
+              className={`flex min-h-0 flex-1 justify-center transition-[padding] duration-300 [align-items:safe_center] ${
+                isFullBleed
+                  ? "overflow-y-auto p-0"
+                  : viewport === "mobile"
+                    ? "overflow-auto px-3 py-5"
+                    : viewport === "tablet"
+                      ? "overflow-auto p-6"
+                      : "overflow-x-auto p-3 sm:p-10"
               }`}
             >
               <div
                 key={`${replayKey}-${stageSurface}`}
                 style={{ transform: `scale(${previewScale})` }}
-                className="flex w-full origin-center items-center justify-center transition-transform duration-200"
+                className="flex w-full min-w-0 origin-center items-center justify-center transition-transform duration-200"
               >
                 {renderRegistryPreview(item.slug, {
                   accentHex,
                   soundEnabled,
-                  compact: viewport === "mobile",
+                  compact: viewport === "mobile" && SCALE_ON_PHONE.has(item.slug),
                 })}
               </div>
             </div>
@@ -988,7 +1000,7 @@ export function ComponentDetailClient({
                 {/* Center: Full-Canvas Device Switcher (With Gliding Spring Pill) */}
                 {stageTab === "preview" && (
                   <LayoutGroup id={`${stageId}-viewport`}>
-                    <div className="hidden items-center gap-0.5 rounded-[8px] bg-black/[0.045] p-0.5 md:inline-flex dark:bg-white/[0.05]">
+                    <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.045] p-0.5 dark:bg-white/[0.05]">
                       {(
                         [
                           { id: "full", icon: Laptop, label: "Desktop (100%)" },
@@ -1004,11 +1016,12 @@ export function ComponentDetailClient({
                             type="button"
                             title={vp.label}
                             aria-label={vp.label}
+                            disabled={isPhone && vp.id !== "mobile"}
                             onClick={() => {
                               setViewport(vp.id);
                               playSound("tick");
                             }}
-                            className={`relative grid size-6.5 cursor-pointer place-items-center rounded-[6px] transition-colors ${
+                            className={`relative grid size-6.5 cursor-pointer place-items-center rounded-[6px] transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
                               active
                                 ? "text-foreground"
                                 : "text-muted-foreground hover:text-foreground"
@@ -1516,51 +1529,38 @@ export function ComponentDetailClient({
                 </span>
               </div>
 
-              {/* Clean Double-Box Framed Props Table */}
-              <div className="mt-3.5 rounded-[15px] border border-black/[0.075] bg-tile/60 p-[3px] dark:border-white/[0.065] dark:bg-[#0e0e10]">
-                <div className="overflow-x-auto rounded-[12px] border border-black/[0.05] bg-surface dark:border-white/[0.05] dark:bg-[#09090b]">
-                  <table className="w-full min-w-[580px] border-collapse text-left">
-                    <thead>
-                      <tr className="border-b border-black/[0.06] bg-tile/40 text-[11px] font-medium text-muted-foreground dark:border-white/[0.06] dark:bg-white/[0.02]">
-                        <th className="w-[165px] px-4 py-2.5 font-medium">Prop</th>
-                        <th className="w-[215px] px-4 py-2.5 font-medium">Type</th>
-                        <th className="w-[115px] px-4 py-2.5 font-medium">Default</th>
-                        <th className="px-4 py-2.5 font-medium">Description</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-black/[0.05] text-[12px] dark:divide-white/[0.05]">
-                      {docs.props.map((prop) => (
-                        <tr
-                          key={prop.name}
-                          className="transition-colors hover:bg-black/[0.016] dark:hover:bg-white/[0.016]"
-                        >
-                          <td className="px-4 py-3 align-top">
-                            <span className="inline-flex items-center rounded-[5.5px] bg-tile/80 px-2 py-0.5 text-[11.5px] font-medium text-foreground dark:bg-[#19191e]">
-                              {prop.name}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 align-top">
-                            <span className="inline-block rounded-[5.5px] bg-black/[0.04] px-2 py-0.5 text-[11px] font-medium leading-[1.45] text-foreground/75 dark:bg-white/[0.06] dark:text-white/75">
-                              {prop.type}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 align-top">
-                            {prop.defaultValue === "undefined" ? (
-                              <span className="text-faint-foreground">—</span>
-                            ) : (
-                              <span className="inline-block rounded-[5.5px] bg-tile/80 px-2 py-0.5 text-[11px] text-foreground/80 dark:bg-[#19191e]">
-                                {prop.defaultValue}
-                              </span>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 align-top text-[12px] leading-[1.58] text-muted-foreground">
-                            {prop.description}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+              {/* Flat props list: stacked on phones, four columns when there is room */}
+              <div className="@container mt-3.5">
+                <dl className="divide-y divide-black/[0.06] border-y border-black/[0.06] dark:divide-white/[0.06] dark:border-white/[0.06]">
+                  <div
+                    aria-hidden="true"
+                    className="hidden grid-cols-[minmax(0,150px)_minmax(0,210px)_minmax(0,100px)_minmax(0,1fr)] gap-4 py-2 text-[11px] font-medium text-muted-foreground @min-[640px]:grid"
+                  >
+                    <span>Prop</span>
+                    <span>Type</span>
+                    <span>Default</span>
+                    <span>Description</span>
+                  </div>
+
+                  {docs.props.map((prop) => (
+                    <div
+                      key={prop.name}
+                      className="grid grid-cols-1 gap-1.5 py-3 text-[12px] @min-[640px]:grid-cols-[minmax(0,150px)_minmax(0,210px)_minmax(0,100px)_minmax(0,1fr)] @min-[640px]:gap-4"
+                    >
+                      <dt className="break-words font-medium text-foreground">{prop.name}</dt>
+                      <dd className="break-words font-mono text-[11px] leading-[1.55] text-foreground/75">
+                        {prop.type}
+                      </dd>
+                      <dd className="break-words font-mono text-[11px] text-foreground/70">
+                        <span className="font-sans text-muted-foreground @min-[640px]:hidden">
+                          Default:{" "}
+                        </span>
+                        {prop.defaultValue === "undefined" ? "—" : prop.defaultValue}
+                      </dd>
+                      <dd className="leading-[1.58] text-muted-foreground">{prop.description}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </section>
 
@@ -1601,7 +1601,7 @@ export function ComponentDetailClient({
                         className="single-tile group relative flex min-h-[252px] flex-col justify-between p-3.5"
                       >
                         {/* Top Safe Zone: Meta Left + Free/Pro Top-Right */}
-                        <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
+                        <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 [@media(hover:none)]:opacity-100">
                           <span className="truncate text-[10.5px] font-medium text-muted-foreground">
                             {relPillar.label} ·{" "}
                             <span className="capitalize">{rel.domains[0]}</span>
@@ -1621,7 +1621,7 @@ export function ComponentDetailClient({
                         </div>
 
                         {/* Light Frosted Bottom Strip */}
-                        <div className="-mx-3.5 -mb-3.5 flex min-h-[46px] shrink-0 translate-y-1 items-end justify-between gap-2.5 bg-tile/60 px-3.5 pb-3 pt-2.5 opacity-0 backdrop-blur-[6px] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 dark:bg-[#0b0b0d]/60">
+                        <div className="-mx-3.5 -mb-3.5 flex min-h-[46px] shrink-0 translate-y-1 items-end justify-between gap-2.5 bg-tile/90 px-3.5 pb-3 pt-2.5 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 dark:bg-[#0b0b0d]/90">
                           <div className="min-w-0">
                             <h3 className="truncate text-[12.5px] font-medium leading-tight tracking-[-0.015em] text-foreground">
                               {rel.name}

@@ -433,467 +433,469 @@ export default function TaskManagerBlock({
   const draggingId = dragMeta?.task.id ?? null;
 
   return (
-    <div
-      className={cn(
-        "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f6f7f9] font-sans select-none dark:bg-[#101013]",
-        className
-      )}
-    >
-      {/* TOP WORKSPACE HEADER BAR */}
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] bg-white px-3.5 py-2.5 sm:px-4 dark:border-white/[0.04] dark:bg-[#141418]">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="grid size-6 place-items-center rounded-[7px] bg-[#f3f4f6] text-foreground dark:bg-white/[0.07]">
-              <svg viewBox="0 0 18 18" className="size-4 -rotate-90" aria-hidden="true">
-                <circle
-                  cx="9"
-                  cy="9"
-                  r="7.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeOpacity="0.14"
-                  strokeWidth="2"
-                />
-                <motion.circle
-                  cx="9"
-                  cy="9"
-                  r="7.5"
-                  fill="none"
-                  stroke={progressRatio === 1 ? "#10b981" : primaryColor}
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeDasharray={ringCircumference}
-                  animate={{
-                    strokeDashoffset: ringCircumference * (1 - progressRatio),
-                  }}
-                  transition={{ duration: 0.45, ease: SILK_EASE }}
-                />
-              </svg>
-            </span>
-            <div className="leading-[1.2]">
-              <h3 className="text-[12.5px] font-medium tracking-[-0.02em] text-foreground">
-                Fade Core · Q4 Sprint
-              </h3>
-              <span className="block text-[9.5px] text-muted-foreground tabular-nums">
-                {doneCount} of {totalCount} completed · {progressPct}%
+    <div className="@container w-full">
+      <div
+        className={cn(
+          "relative flex h-[580px] w-full flex-col overflow-hidden bg-[#f6f7f9] font-sans select-none dark:bg-[#101013]",
+          className
+        )}
+      >
+        {/* TOP WORKSPACE HEADER BAR */}
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] bg-white px-3.5 py-2.5 @min-[640px]:px-4 dark:border-white/[0.04] dark:bg-[#141418]">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="grid size-6 place-items-center rounded-[7px] bg-[#f3f4f6] text-foreground dark:bg-white/[0.07]">
+                <svg viewBox="0 0 18 18" className="size-4 -rotate-90" aria-hidden="true">
+                  <circle
+                    cx="9"
+                    cy="9"
+                    r="7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.14"
+                    strokeWidth="2"
+                  />
+                  <motion.circle
+                    cx="9"
+                    cy="9"
+                    r="7.5"
+                    fill="none"
+                    stroke={progressRatio === 1 ? "#10b981" : primaryColor}
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCircumference}
+                    animate={{
+                      strokeDashoffset: ringCircumference * (1 - progressRatio),
+                    }}
+                    transition={{ duration: 0.45, ease: SILK_EASE }}
+                  />
+                </svg>
               </span>
+              <div className="leading-[1.2]">
+                <h3 className="text-[12.5px] font-medium tracking-[-0.02em] text-foreground">
+                  Fade Core · Q4 Sprint
+                </h3>
+                <span className="block text-[9.5px] text-muted-foreground tabular-nums">
+                  {doneCount} of {totalCount} completed · {progressPct}%
+                </span>
+              </div>
             </div>
-          </div>
 
-          <span className="hidden h-4 w-px bg-black/[0.07] lg:block dark:bg-white/[0.08]" />
+            <span className="hidden h-4 w-px bg-black/[0.07] @min-[740px]:block dark:bg-white/[0.08]" />
 
-          {/* Clickable Team Avatar Filter */}
-          <div className="hidden items-center -space-x-1 lg:flex">
-            {ASSIGNEES.map((person) => {
-              const active = ownerFilter === person.name;
-              return (
-                <button
-                  key={person.name}
-                  type="button"
-                  title={
-                    active
-                      ? `Showing ${person.name} (click to clear)`
-                      : `Filter by ${person.name}`
-                  }
-                  onClick={() => {
-                    if (!interactive) return;
-                    if (soundEnabled) playSound("tick");
-                    setOwnerFilter((cur) =>
-                      cur === person.name ? null : person.name
-                    );
-                  }}
-                  className={cn(
-                    "relative cursor-pointer rounded-full ring-2 ring-white transition-all hover:z-10 hover:scale-105 dark:ring-[#141418]",
-                    active
-                      ? "z-10 scale-105 ring-[#2563eb] dark:ring-[#60a5fa]"
-                      : ownerFilter
-                        ? "opacity-40 hover:opacity-85"
-                        : "opacity-90 hover:opacity-100"
-                  )}
-                >
-                  {person.avatar ? (
-                    <img
-                      src={person.avatar}
-                      alt={person.name}
-                      className="size-5.5 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span
-                      style={{
-                        backgroundColor: `color-mix(in srgb, ${person.tint} 18%, var(--surface))`,
-                        color: person.tint,
-                      }}
-                      className="grid size-5.5 place-items-center rounded-full text-[8.5px] font-semibold"
-                    >
-                      {person.initials}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Right: View Switcher + Search + Priority + New Task */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <LayoutGroup id={`${uid}-tm-views`}>
-            <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.04] p-[2px] dark:bg-white/[0.05]">
-              {(
-                [
-                  { id: "board" as const, label: "Board", icon: Kanban },
-                  { id: "list" as const, label: "List", icon: List },
-                ] as const
-              ).map((v) => {
-                const Icon = v.icon;
-                const active = viewMode === v.id;
+            {/* Clickable Team Avatar Filter */}
+            <div className="hidden items-center -space-x-1 @min-[740px]:flex">
+              {ASSIGNEES.map((person) => {
+                const active = ownerFilter === person.name;
                 return (
                   <button
-                    key={v.id}
+                    key={person.name}
                     type="button"
+                    title={
+                      active
+                        ? `Showing ${person.name} (click to clear)`
+                        : `Filter by ${person.name}`
+                    }
                     onClick={() => {
                       if (!interactive) return;
                       if (soundEnabled) playSound("tick");
-                      setViewMode(v.id);
+                      setOwnerFilter((cur) =>
+                        cur === person.name ? null : person.name
+                      );
                     }}
                     className={cn(
-                      "relative inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[10.5px] font-medium transition-colors",
+                      "relative cursor-pointer rounded-full ring-2 ring-white transition-all hover:z-10 hover:scale-105 dark:ring-[#141418]",
                       active
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "z-10 scale-105 ring-[#2563eb] dark:ring-[#60a5fa]"
+                        : ownerFilter
+                          ? "opacity-40 hover:opacity-85"
+                          : "opacity-90 hover:opacity-100"
                     )}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId={`${uid}-view-pill`}
-                        transition={SPRING_SNAPPY}
-                        className="pointer-events-none absolute inset-0 rounded-[6px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.05] dark:bg-[#23232c] dark:ring-0"
+                    {person.avatar ? (
+                      <img
+                        src={person.avatar}
+                        alt={person.name}
+                        className="size-5.5 rounded-full object-cover"
                       />
+                    ) : (
+                      <span
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${person.tint} 18%, var(--surface))`,
+                          color: person.tint,
+                        }}
+                        className="grid size-5.5 place-items-center rounded-full text-[8.5px] font-semibold"
+                      >
+                        {person.initials}
+                      </span>
                     )}
-                    <Icon className="relative z-10 size-3 opacity-75" strokeWidth={1.85} />
-                    <span className="relative z-10">{v.label}</span>
                   </button>
                 );
               })}
             </div>
-          </LayoutGroup>
-
-          <div className="hidden h-7 w-32 items-center gap-1.5 rounded-[8px] bg-[#f4f5f7] px-2 text-muted-foreground transition-colors focus-within:bg-[#eceef2] sm:flex dark:bg-[#1c1c23] dark:focus-within:bg-[#22222b]">
-            <Search className="size-3 shrink-0 opacity-60" strokeWidth={1.9} />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter..."
-              className="w-full bg-transparent text-[10.5px] text-foreground placeholder:text-muted-foreground/55 outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="cursor-pointer hover:text-foreground"
-              >
-                <X className="size-2.5" />
-              </button>
-            )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              if (!interactive) return;
-              if (soundEnabled) playSound("tick");
-              setPriorityFilter((cur) =>
-                cur === "all" ? "urgent" : cur === "urgent" ? "high" : "all"
-              );
-            }}
-            title="Cycle priority filter"
-            className={cn(
-              "hidden h-7 cursor-pointer items-center gap-1 rounded-[8px] px-2 text-[10.5px] font-medium transition-colors md:inline-flex",
-              priorityFilter !== "all"
-                ? "bg-[#f1f2f5] text-foreground ring-1 ring-black/[0.08] dark:bg-[#25252f] dark:ring-0"
-                : "text-muted-foreground hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/[0.06]"
-            )}
-          >
-            <SlidersHorizontal className="size-3 opacity-75" strokeWidth={1.85} />
-            <span>
-              {priorityFilter === "all"
-                ? "Priority"
-                : priorityFilter === "urgent"
-                  ? "Urgent"
-                  : "High"}
-            </span>
-          </button>
-
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.95 }}
-            onClick={() => openCreateModal("in-progress")}
-            className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[8px] bg-[#31343d] px-2.5 text-[10.5px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.09)] transition-colors hover:bg-[#23262e] dark:bg-[#e7e9ee] dark:text-[#141416] dark:hover:bg-white"
-          >
-            <Plus className="size-3" strokeWidth={2.3} />
-            <span>New task</span>
-          </motion.button>
-        </div>
-      </header>
-
-      {/* QUIET LIVE SPRINT TELEMETRY RIBBON */}
-      <div className="hidden shrink-0 items-center justify-between border-b border-black/[0.045] bg-[#fafbfc] px-4 py-1.5 text-[10px] tabular-nums sm:flex dark:border-white/[0.035] dark:bg-[#121216]">
-        <div className="flex items-center gap-4 text-muted-foreground">
-          <span>
-            <strong className="font-medium text-foreground">{activeCount}</strong> in progress
-          </span>
-          <span>
-            <strong className="font-medium text-foreground">{reviewCount}</strong> in review
-          </span>
-          <span>
-            <strong className="font-medium text-foreground">{doneCount}</strong> shipped
-          </span>
-        </div>
-        <span className="text-muted-foreground/75">
-          Drag cards smoothly across stages
-        </span>
-      </div>
-
-      {/* MAIN STAGE: FLUID 4-COLUMN BOARD OR LIST VIEW */}
-      <AnimatePresence mode="wait" initial={false}>
-        {viewMode === "board" ? (
-          <motion.div
-            key="board"
-            initial={{ opacity: 0, filter: "blur(3px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, filter: "blur(3px)" }}
-            transition={{ duration: 0.18, ease: SILK_EASE }}
-            className="no-scrollbar flex-1 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-3.5"
-          >
-            <LayoutGroup id={`${uid}-kanban-board`}>
-              <div className="grid h-full min-w-[660px] grid-cols-4 gap-2.5">
-                {COLUMNS.map((col) => {
-                  const colTasks = filteredTasks.filter((t) => t.status === col.id);
-                  const isDropTarget =
-                    dragOverStatus === col.id &&
-                    draggingId !== null &&
-                    dragMeta?.task.status !== col.id;
-                  const showTailLine =
-                    dragOverStatus === col.id &&
-                    draggingId !== null &&
-                    !dragOverCardId;
-
+          {/* Right: View Switcher + Search + Priority + New Task */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <LayoutGroup id={`${uid}-tm-views`}>
+              <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.04] p-[2px] dark:bg-white/[0.05]">
+                {(
+                  [
+                    { id: "board" as const, label: "Board", icon: Kanban },
+                    { id: "list" as const, label: "List", icon: List },
+                  ] as const
+                ).map((v) => {
+                  const Icon = v.icon;
+                  const active = viewMode === v.id;
                   return (
-                    <div
-                      key={col.id}
-                      ref={(el) => {
-                        colRefs.current[col.id] = el;
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => {
+                        if (!interactive) return;
+                        if (soundEnabled) playSound("tick");
+                        setViewMode(v.id);
                       }}
-                      data-tm-col={col.id}
                       className={cn(
-                        "flex h-full min-h-0 flex-col rounded-[12px] p-2 transition-colors duration-150",
-                        isDropTarget
-                          ? "bg-[#e8edf6]/90 ring-1 ring-[#2563eb]/25 dark:bg-[#191d29] dark:ring-0"
-                          : "bg-[#edeff3]/70 dark:bg-[#15151a]"
+                        "relative inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[10.5px] font-medium transition-colors",
+                        active
+                          ? "text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
                       )}
                     >
-                      {/* Column Header */}
-                      <div className="mb-2 flex shrink-0 items-center justify-between px-1 pt-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            style={{ backgroundColor: col.dot }}
-                            className="h-3 w-[2.5px] rounded-full"
-                          />
-                          <span className="text-[11px] font-medium tracking-[-0.012em] text-foreground">
-                            {col.label}
-                          </span>
-                          <span className="rounded-[5px] bg-black/[0.05] px-1.5 py-[0.5px] text-[9.5px] font-medium text-muted-foreground tabular-nums dark:bg-white/[0.07]">
-                            {colTasks.length}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => openCreateModal(col.id)}
-                          title={`Add to ${col.label}`}
-                          className="grid size-5.5 cursor-pointer place-items-center rounded-[5.5px] text-muted-foreground/75 transition-colors hover:bg-black/[0.06] hover:text-foreground dark:hover:bg-white/[0.08]"
-                        >
-                          <Plus className="size-3" strokeWidth={2.1} />
-                        </button>
-                      </div>
-
-                      {/* Column Scrollable Track with Soft Bottom Fade Mask */}
-                      <div
-                        style={{
-                          WebkitMaskImage:
-                            "linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
-                          maskImage:
-                            "linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
-                        }}
-                        className="no-scrollbar flex-1 space-y-2 overflow-y-auto pt-1 pb-6"
-                      >
-                        <AnimatePresence initial={false}>
-                          {colTasks.map((task) => (
-                            <TaskCard
-                              key={task.id}
-                              task={task}
-                              isDragging={draggingId === task.id}
-                              isDropBefore={
-                                dragOverCardId === task.id &&
-                                draggingId !== null &&
-                                draggingId !== task.id
-                              }
-                              dropStamp={dropStamps[task.id] ?? 0}
-                              isJustAdded={justAddedId === task.id}
-                              isSelected={selectedTaskId === task.id}
-                              interactive={interactive}
-                              accentColor={primaryColor}
-                              onSelect={(t) => {
-                                if (suppressClickRef.current) return;
-                                if (soundEnabled) playSound("tick");
-                                setSelectedTaskId(t.id);
-                              }}
-                              onQuickComplete={handleQuickComplete}
-                              onDelete={handleDeleteTask}
-                              onPointerDragStart={handlePointerDragStart}
-                            />
-                          ))}
-                        </AnimatePresence>
-
-                        {/* Crisp Zero-Shift Tail Insertion Bar when dropping at end of column */}
-                        {showTailLine && (
-                          <div
-                            aria-hidden="true"
-                            className="flex items-center px-1 py-0.5"
-                          >
-                            <span
-                              style={{ backgroundColor: primaryColor }}
-                              className="size-1.5 rounded-full"
-                            />
-                            <span
-                              style={{ backgroundColor: primaryColor }}
-                              className="h-[2px] flex-1 rounded-full"
-                            />
-                          </div>
-                        )}
-
-                        {colTasks.length === 0 && !showTailLine && (
-                          <div className="flex h-16 items-center justify-center rounded-[10px] border border-dashed border-black/[0.07] text-[10px] text-muted-foreground/55 dark:border-white/[0.06]">
-                            <span>No tasks</span>
-                          </div>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => openCreateModal(col.id)}
-                          className="flex w-full cursor-pointer items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-[10.5px] font-medium text-muted-foreground/75 transition-colors hover:bg-black/[0.045] hover:text-foreground dark:hover:bg-white/[0.055]"
-                        >
-                          <Plus className="size-3 opacity-75" strokeWidth={2} />
-                          <span>Add task</span>
-                        </button>
-                      </div>
-                    </div>
+                      {active && (
+                        <motion.span
+                          layoutId={`${uid}-view-pill`}
+                          transition={SPRING_SNAPPY}
+                          className="pointer-events-none absolute inset-0 rounded-[6px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.05] dark:bg-[#23232c] dark:ring-0"
+                        />
+                      )}
+                      <Icon className="relative z-10 size-3 opacity-75" strokeWidth={1.85} />
+                      <span className="relative z-10">{v.label}</span>
+                    </button>
                   );
                 })}
               </div>
             </LayoutGroup>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="list"
-            initial={{ opacity: 0, filter: "blur(3px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, filter: "blur(3px)" }}
-            transition={{ duration: 0.18, ease: SILK_EASE }}
-            className="flex min-h-0 flex-1 flex-col"
-          >
-            <TaskListView
-              tasks={filteredTasks}
-              draggingId={listDraggingId}
-              dragOverStatus={dragOverStatus}
-              selectedId={selectedTaskId}
-              interactive={interactive}
-              onSelect={(t) => {
-                if (soundEnabled) playSound("tick");
-                setSelectedTaskId(t.id);
-              }}
-              onQuickComplete={handleQuickComplete}
-              onDelete={handleDeleteTask}
-              onOpenCreate={openCreateModal}
-              onDragStart={handleListDragStart}
-              onDragEnd={handleListDragEnd}
-              onDragOverGroup={handleListDragOverGroup}
-              onDropOnGroup={handleListDropOnGroup}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* ZERO-RERENDER 120FPS PORTALED FLOATING DRAG CARD (Direct GPU translate3d!) */}
-      {dragMeta &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            ref={floatCardRef}
-            className={cn(dragMeta.isDark && "dark")}
-            style={{
-              position: "fixed",
-              left: 0,
-              top: 0,
-              width: dragMeta.width,
-              zIndex: 9990,
-              pointerEvents: "none",
-              willChange: "transform",
-              transform: `translate3d(${dragMeta.initialX}px, ${dragMeta.initialY}px, 0) scale(1.03)`,
-            }}
-          >
-            <TaskCardSurface
-              task={dragMeta.task}
-              accentColor={primaryColor}
-              isFloating
-              interactive={false}
-            />
-          </div>,
-          document.body
-        )}
+            <div className="hidden h-7 w-32 items-center gap-1.5 rounded-[8px] bg-[#f4f5f7] px-2 text-muted-foreground transition-colors focus-within:bg-[#eceef2] @min-[640px]:flex dark:bg-[#1c1c23] dark:focus-within:bg-[#22222b]">
+              <Search className="size-3 shrink-0 opacity-60" strokeWidth={1.9} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter..."
+                className="w-full bg-transparent text-[10.5px] text-foreground placeholder:text-muted-foreground/55 outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="cursor-pointer hover:text-foreground"
+                >
+                  <X className="size-2.5" />
+                </button>
+              )}
+            </div>
 
-      {/* FLOATING UNDO TOAST */}
-      <AnimatePresence>
-        {lastDeleted && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
-            transition={{ duration: 0.2, ease: SILK_EASE }}
-            className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] border border-black/[0.08] bg-white px-3 py-1.5 text-[11px] shadow-[0_10px_26px_-10px_rgba(15,23,42,0.18)] dark:border-transparent dark:bg-[#22222b] dark:shadow-none"
-          >
-            <span className="max-w-[180px] truncate text-muted-foreground">
-              Dissolved{" "}
-              <span className="font-medium text-foreground">
-                {lastDeleted.code}
-              </span>
-            </span>
             <button
               type="button"
-              onClick={handleUndoDelete}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+              onClick={() => {
+                if (!interactive) return;
+                if (soundEnabled) playSound("tick");
+                setPriorityFilter((cur) =>
+                  cur === "all" ? "urgent" : cur === "urgent" ? "high" : "all"
+                );
+              }}
+              title="Cycle priority filter"
+              className={cn(
+                "hidden h-7 cursor-pointer items-center gap-1 rounded-[8px] px-2 text-[10.5px] font-medium transition-colors @min-[700px]:inline-flex",
+                priorityFilter !== "all"
+                  ? "bg-[#f1f2f5] text-foreground ring-1 ring-black/[0.08] dark:bg-[#25252f] dark:ring-0"
+                  : "text-muted-foreground hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/[0.06]"
+              )}
             >
-              <RotateCcw className="size-2.5" strokeWidth={2.1} />
-              <span>Undo</span>
+              <SlidersHorizontal className="size-3 opacity-75" strokeWidth={1.85} />
+              <span>
+                {priorityFilter === "all"
+                  ? "Priority"
+                  : priorityFilter === "urgent"
+                    ? "Urgent"
+                    : "High"}
+              </span>
             </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* SLIDE-OVER TASK INSPECTOR DRAWER */}
-      <TaskInspectorDrawer
-        task={selectedTask}
-        onClose={() => setSelectedTaskId(null)}
-        onUpdate={handleUpdateTask}
-        onDelete={handleDeleteTask}
-      />
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={() => openCreateModal("in-progress")}
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[8px] bg-[#31343d] px-2.5 text-[10.5px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.09)] transition-colors hover:bg-[#23262e] dark:bg-[#e7e9ee] dark:text-[#141416] dark:hover:bg-white"
+            >
+              <Plus className="size-3" strokeWidth={2.3} />
+              <span>New task</span>
+            </motion.button>
+          </div>
+        </header>
 
-      {/* DOUBLE-BEZEL CREATE TASK MODAL */}
-      <CreateTaskModal
-        open={createOpen}
-        defaultStatus={createDefaultStatus}
-        onClose={() => setCreateOpen(false)}
-        onCreate={handleCreateTask}
-      />
+        {/* QUIET LIVE SPRINT TELEMETRY RIBBON */}
+        <div className="hidden shrink-0 items-center justify-between border-b border-black/[0.045] bg-[#fafbfc] px-4 py-1.5 text-[10px] tabular-nums @min-[640px]:flex dark:border-white/[0.035] dark:bg-[#121216]">
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <span>
+              <strong className="font-medium text-foreground">{activeCount}</strong> in progress
+            </span>
+            <span>
+              <strong className="font-medium text-foreground">{reviewCount}</strong> in review
+            </span>
+            <span>
+              <strong className="font-medium text-foreground">{doneCount}</strong> shipped
+            </span>
+          </div>
+          <span className="text-muted-foreground/75">
+            Drag cards smoothly across stages
+          </span>
+        </div>
+
+        {/* MAIN STAGE: FLUID 4-COLUMN BOARD OR LIST VIEW */}
+        <AnimatePresence mode="wait" initial={false}>
+          {viewMode === "board" ? (
+            <motion.div
+              key="board"
+              initial={{ opacity: 0, filter: "blur(3px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, filter: "blur(3px)" }}
+              transition={{ duration: 0.18, ease: SILK_EASE }}
+              className="no-scrollbar flex-1 overflow-x-auto overflow-y-hidden px-3 py-3 @min-[640px]:px-3.5"
+            >
+              <LayoutGroup id={`${uid}-kanban-board`}>
+                <div className="grid h-full min-w-[660px] grid-cols-4 gap-2.5">
+                  {COLUMNS.map((col) => {
+                    const colTasks = filteredTasks.filter((t) => t.status === col.id);
+                    const isDropTarget =
+                      dragOverStatus === col.id &&
+                      draggingId !== null &&
+                      dragMeta?.task.status !== col.id;
+                    const showTailLine =
+                      dragOverStatus === col.id &&
+                      draggingId !== null &&
+                      !dragOverCardId;
+
+                    return (
+                      <div
+                        key={col.id}
+                        ref={(el) => {
+                          colRefs.current[col.id] = el;
+                        }}
+                        data-tm-col={col.id}
+                        className={cn(
+                          "flex h-full min-h-0 flex-col rounded-[12px] p-2 transition-colors duration-150",
+                          isDropTarget
+                            ? "bg-[#e8edf6]/90 ring-1 ring-[#2563eb]/25 dark:bg-[#191d29] dark:ring-0"
+                            : "bg-[#edeff3]/70 dark:bg-[#15151a]"
+                        )}
+                      >
+                        {/* Column Header */}
+                        <div className="mb-2 flex shrink-0 items-center justify-between px-1 pt-0.5">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              style={{ backgroundColor: col.dot }}
+                              className="h-3 w-[2.5px] rounded-full"
+                            />
+                            <span className="text-[11px] font-medium tracking-[-0.012em] text-foreground">
+                              {col.label}
+                            </span>
+                            <span className="rounded-[5px] bg-black/[0.05] px-1.5 py-[0.5px] text-[9.5px] font-medium text-muted-foreground tabular-nums dark:bg-white/[0.07]">
+                              {colTasks.length}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openCreateModal(col.id)}
+                            title={`Add to ${col.label}`}
+                            className="grid size-5.5 cursor-pointer place-items-center rounded-[5.5px] text-muted-foreground/75 transition-colors hover:bg-black/[0.06] hover:text-foreground dark:hover:bg-white/[0.08]"
+                          >
+                            <Plus className="size-3" strokeWidth={2.1} />
+                          </button>
+                        </div>
+
+                        {/* Column Scrollable Track with Soft Bottom Fade Mask */}
+                        <div
+                          style={{
+                            WebkitMaskImage:
+                              "linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
+                            maskImage:
+                              "linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
+                          }}
+                          className="no-scrollbar flex-1 space-y-2 overflow-y-auto pt-1 pb-6"
+                        >
+                          <AnimatePresence initial={false}>
+                            {colTasks.map((task) => (
+                              <TaskCard
+                                key={task.id}
+                                task={task}
+                                isDragging={draggingId === task.id}
+                                isDropBefore={
+                                  dragOverCardId === task.id &&
+                                  draggingId !== null &&
+                                  draggingId !== task.id
+                                }
+                                dropStamp={dropStamps[task.id] ?? 0}
+                                isJustAdded={justAddedId === task.id}
+                                isSelected={selectedTaskId === task.id}
+                                interactive={interactive}
+                                accentColor={primaryColor}
+                                onSelect={(t) => {
+                                  if (suppressClickRef.current) return;
+                                  if (soundEnabled) playSound("tick");
+                                  setSelectedTaskId(t.id);
+                                }}
+                                onQuickComplete={handleQuickComplete}
+                                onDelete={handleDeleteTask}
+                                onPointerDragStart={handlePointerDragStart}
+                              />
+                            ))}
+                          </AnimatePresence>
+
+                          {/* Crisp Zero-Shift Tail Insertion Bar when dropping at end of column */}
+                          {showTailLine && (
+                            <div
+                              aria-hidden="true"
+                              className="flex items-center px-1 py-0.5"
+                            >
+                              <span
+                                style={{ backgroundColor: primaryColor }}
+                                className="size-1.5 rounded-full"
+                              />
+                              <span
+                                style={{ backgroundColor: primaryColor }}
+                                className="h-[2px] flex-1 rounded-full"
+                              />
+                            </div>
+                          )}
+
+                          {colTasks.length === 0 && !showTailLine && (
+                            <div className="flex h-16 items-center justify-center rounded-[10px] border border-dashed border-black/[0.07] text-[10px] text-muted-foreground/55 dark:border-white/[0.06]">
+                              <span>No tasks</span>
+                            </div>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => openCreateModal(col.id)}
+                            className="flex w-full cursor-pointer items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-[10.5px] font-medium text-muted-foreground/75 transition-colors hover:bg-black/[0.045] hover:text-foreground dark:hover:bg-white/[0.055]"
+                          >
+                            <Plus className="size-3 opacity-75" strokeWidth={2} />
+                            <span>Add task</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="list"
+              initial={{ opacity: 0, filter: "blur(3px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, filter: "blur(3px)" }}
+              transition={{ duration: 0.18, ease: SILK_EASE }}
+              className="flex min-h-0 flex-1 flex-col"
+            >
+              <TaskListView
+                tasks={filteredTasks}
+                draggingId={listDraggingId}
+                dragOverStatus={dragOverStatus}
+                selectedId={selectedTaskId}
+                interactive={interactive}
+                onSelect={(t) => {
+                  if (soundEnabled) playSound("tick");
+                  setSelectedTaskId(t.id);
+                }}
+                onQuickComplete={handleQuickComplete}
+                onDelete={handleDeleteTask}
+                onOpenCreate={openCreateModal}
+                onDragStart={handleListDragStart}
+                onDragEnd={handleListDragEnd}
+                onDragOverGroup={handleListDragOverGroup}
+                onDropOnGroup={handleListDropOnGroup}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ZERO-RERENDER 120FPS PORTALED FLOATING DRAG CARD (Direct GPU translate3d!) */}
+        {dragMeta &&
+          typeof document !== "undefined" &&
+          createPortal(
+            <div
+              ref={floatCardRef}
+              className={cn(dragMeta.isDark && "dark")}
+              style={{
+                position: "fixed",
+                left: 0,
+                top: 0,
+                width: dragMeta.width,
+                zIndex: 9990,
+                pointerEvents: "none",
+                willChange: "transform",
+                transform: `translate3d(${dragMeta.initialX}px, ${dragMeta.initialY}px, 0) scale(1.03)`,
+              }}
+            >
+              <TaskCardSurface
+                task={dragMeta.task}
+                accentColor={primaryColor}
+                isFloating
+                interactive={false}
+              />
+            </div>,
+            document.body
+          )}
+
+        {/* FLOATING UNDO TOAST */}
+        <AnimatePresence>
+          {lastDeleted && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(3px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
+              transition={{ duration: 0.2, ease: SILK_EASE }}
+              className="absolute bottom-3.5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-[10px] border border-black/[0.08] bg-white px-3 py-1.5 text-[11px] shadow-[0_10px_26px_-10px_rgba(15,23,42,0.18)] dark:border-transparent dark:bg-[#22222b] dark:shadow-none"
+            >
+              <span className="max-w-[180px] truncate text-muted-foreground">
+                Dissolved{" "}
+                <span className="font-medium text-foreground">
+                  {lastDeleted.code}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={handleUndoDelete}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#f3f4f6] px-2 py-0.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#e7e9ee] dark:bg-white/[0.1] dark:hover:bg-white/[0.16]"
+              >
+                <RotateCcw className="size-2.5" strokeWidth={2.1} />
+                <span>Undo</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* SLIDE-OVER TASK INSPECTOR DRAWER */}
+        <TaskInspectorDrawer
+          task={selectedTask}
+          onClose={() => setSelectedTaskId(null)}
+          onUpdate={handleUpdateTask}
+          onDelete={handleDeleteTask}
+        />
+
+        {/* DOUBLE-BEZEL CREATE TASK MODAL */}
+        <CreateTaskModal
+          open={createOpen}
+          defaultStatus={createDefaultStatus}
+          onClose={() => setCreateOpen(false)}
+          onCreate={handleCreateTask}
+        />
+      </div>
     </div>
   );
 }
