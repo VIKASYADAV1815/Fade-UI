@@ -149,7 +149,7 @@ function MinimalWireframePhone({
           className="absolute -right-[3px] top-[164px] h-14 w-[2.5px] rounded-r-full border-y border-r border-black/[0.13] bg-background dark:border-white/[0.15]"
         />
 
-        {/* Inner Bezel — Flat, Zero Shadow */}
+        {/* Inner Bezel — Clean Flat Frame */}
         <div className="relative flex min-h-[568px] flex-col rounded-[41px] border border-black/[0.08] bg-background px-5 pb-6 pt-4 sm:min-h-[584px] dark:border-white/[0.09]">
           {/* Animated Dynamic Island Notch */}
           <motion.div
@@ -490,13 +490,13 @@ export function FooterSection() {
         ref={preFooterStageRef}
         className="relative flex min-h-[660px] w-full items-center justify-center overflow-hidden border-b border-black/[0.045] py-20 sm:min-h-[740px] sm:py-24 dark:border-white/[0.06]"
       >
-        {/* Subtle Dark-Mode Ambient Silver-Cobalt Glow Behind Centerpiece */}
+        {/* Whisper-Subtle Dark-Mode Ambient Depth Behind Centerpiece */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[380px] w-[780px] -translate-x-1/2 -translate-y-1/2 opacity-0 dark:opacity-100"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[300px] w-[620px] -translate-x-1/2 -translate-y-1/2 opacity-0 dark:opacity-100"
           style={{
             background:
-              "radial-gradient(ellipse 68% 55% at 50% 50%, rgba(110, 152, 248, 0.11) 0%, rgba(96, 134, 236, 0.04) 48%, transparent 74%)",
+              "radial-gradient(ellipse 64% 52% at 50% 50%, rgba(110, 152, 248, 0.045) 0%, rgba(96, 134, 236, 0.015) 48%, transparent 72%)",
           }}
         />
 
@@ -540,7 +540,7 @@ export function FooterSection() {
           />
         </div>
 
-        {/* Center Zero-Shadow Wireframe Phone Dead-Center Between Both Fingertips */}
+        {/* Center Clean Wireframe Phone — Glows Only Where Shards Strike Its Bezels */}
         <MinimalWireframePhone
           phoneRef={phoneBezelRef}
           onOpenSearch={() => setSpotlightOpen(true)}
@@ -554,47 +554,47 @@ export function FooterSection() {
           rightHandRef={rightHandBoxRef}
         />
 
-        {/* Architectural Isometric Pedestal Base Under Phone */}
+        {/* Architectural Isometric Pedestal Base Under Phone (Luminous Bezel Rim) */}
         <svg
           viewBox="0 0 1280 180"
           fill="none"
           preserveAspectRatio="xMidYMax slice"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[155px] w-full text-foreground sm:h-[175px]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[155px] w-full text-[#2563eb] drop-shadow-[0_0_6px_rgba(37,99,235,0.18)] sm:h-[175px] dark:text-[#8cb2ff] dark:drop-shadow-[0_0_10px_rgba(124,168,255,0.42)]"
         >
           <path
             d="M 40 122 L 435 70 L 495 104 L 100 158 Z"
             fill="currentColor"
-            fillOpacity="0.014"
+            fillOpacity="0.025"
           />
           <path
             d="M 40 122 L 435 70 L 495 104 L 495 180 M 40 122 L 40 180 M 495 104 L 40 166"
             stroke="currentColor"
-            strokeOpacity="0.11"
-            strokeWidth="1"
+            strokeOpacity="0.24"
+            strokeWidth="1.05"
           />
           <path
             d="M 556 0 L 556 180 M 724 0 L 724 180"
             stroke="currentColor"
-            strokeOpacity="0.09"
-            strokeWidth="1"
+            strokeOpacity="0.18"
+            strokeWidth="1.05"
           />
           <path
             d="M 592 180 L 632 104 L 696 180"
             stroke="currentColor"
-            strokeOpacity="0.1"
-            strokeWidth="1"
+            strokeOpacity="0.22"
+            strokeWidth="1.05"
           />
           <path
             d="M 785 102 L 1220 44 L 1278 76 L 845 136 Z"
             fill="currentColor"
-            fillOpacity="0.014"
+            fillOpacity="0.025"
           />
           <path
             d="M 785 102 L 1220 44 L 1220 180 M 785 102 L 785 180 M 785 102 L 845 136 L 845 180 M 845 136 L 1280 78"
             stroke="currentColor"
-            strokeOpacity="0.11"
-            strokeWidth="1"
+            strokeOpacity="0.24"
+            strokeWidth="1.05"
           />
         </svg>
       </div>
@@ -744,6 +744,21 @@ export function FooterSection() {
                 "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 18%, black 38%, black 100%)",
             }}
           />
+
+          {/* Monumental Blended Fading Wordmark Resting Right Along Bottom Water Edge */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center overflow-hidden pb-1.5 select-none sm:pb-2.5">
+            <span
+              className="text-[48px] font-medium leading-[0.86] tracking-[-0.045em] text-[#1d429e]/42 sm:text-[68px] md:text-[88px] lg:text-[106px] dark:text-[#cfe0ff]/48"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.12) 92%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.12) 92%, transparent 100%)",
+              }}
+            >
+              Fade<span className="ml-[0.06em] font-normal opacity-70">UI</span>
+            </span>
+          </div>
         </div>
       </div>
     </footer>

@@ -9,33 +9,34 @@ interface FingertipBezelParticlesProps {
   rightHandRef: RefObject<HTMLDivElement | null>;
 }
 
-interface BezelParticle {
+interface ShardParticle {
   side: "left" | "right";
-  state: "flying" | "stuck";
-  /** Start position (fingertip cluster) */
-  sx: number;
-  sy: number;
-  /** Control point for graceful curved magnetic arc */
-  cx: number;
-  cy: number;
-  /** Target dock point directly on the iPhone outer bezel */
-  tx: number;
-  ty: number;
+  phase: "flying" | "rebound";
   /** Current position */
   x: number;
   y: number;
-  /** Elapsed age in current state (sec) */
+  /** Flying trajectory control points */
+  sx: number;
+  sy: number;
+  cx: number;
+  cy: number;
+  tx: number;
+  ty: number;
+  /** Rebound bounce-back + upward evaporation speed (px/sec) */
+  vx: number;
+  vy: number;
+  /** Elapsed age in current phase (sec) */
   age: number;
-  /** Total duration of current state (sec) */
   duration: number;
-  /** Subtle vertical creep while magnetized to bezel (px/sec) */
-  creepVy: number;
-  /** Crisp particle diameter (px) */
+  /** Sharp shard geometry: 0 = needle splinter, 1 = sharp triangle shard, 2 = crystal diamond dust */
+  kind: 0 | 1 | 2;
+  /** Razor-thin size (0.9px - 1.9px) */
   size: number;
-  /** 0 = standard cobalt mote, 1 = brighter specular crystal speck */
+  angle: number;
+  spin: number;
+  swayPhase: number;
+  /** 0 = cobalt/silver-cobalt, 1 = bright crystal highlight */
   tone: 0 | 1;
-  /** Subtle twinkle phase */
-  phase: number;
 }
 
 interface StageGeometry {
@@ -48,24 +49,26 @@ interface StageGeometry {
   rightTipY: number;
   phoneLeftX: number;
   phoneRightX: number;
+  phoneTopY: number;
+  phoneBottomY: number;
   phoneMinY: number;
   phoneMaxY: number;
 }
 
-const PARTICLES_PER_SIDE = 34;
+const SHARDS_PER_SIDE = 30;
+const PNG_ASPECT = 2160 / 1040;
 
 function rand(min: number, max: number) {
   return min + Math.random() * (max - min);
 }
 
 /**
- * 120fps HiDPI Canvas Magnetic Particle Stream:
- * - Emits razor-sharp crystal micro-particles continuously from both highlighted
- *   index fingertips across the symmetrical air gap
- * - Particles arc smoothly toward the centered iPhone mockup and magnetically
- *   stick & gently shimmer along its left & right bezels before softly dissolving
- * - Viewport-gated via IntersectionObserver (0% CPU when scrolled off-screen)
- * - Auto-syncs Light Mode cobalt & Dark Mode silver-cobalt periwinkle tones
+ * 120fps HiDPI Canvas Sharp Shard Engine (Impact -> Bounce Back -> Evaporate):
+ * - Emits razor-sharp micro-shards (needle splinters, micro-triangles, crystal diamonds — ZERO balls!)
+ *   directly from both highlighted index fingertips
+ * - Shards arc smoothly across the symmetrical gap, strike the iPhone bezel rim,
+ *   spark a localized luminous rim glow pulse, then bounce back outward & upward while evaporating into mist
+ * - Viewport-gated via IntersectionObserver (0% CPU off-screen)
  */
 export function FingertipBezelParticles({
   stageRef,
@@ -100,92 +103,78 @@ export function FingertipBezelParticles({
       rightTipY: 0,
       phoneLeftX: 0,
       phoneRightX: 0,
+      phoneTopY: 0,
+      phoneBottomY: 0,
       phoneMinY: 0,
       phoneMaxY: 0,
     };
 
-    const spawnParticle = (
-      side: "left" | "right",
-      prewarm = false
-    ): BezelParticle => {
+    const shards: ShardParticle[] = [];
+
+    const spawnShard = (side: "left" | "right", prewarm = false): ShardParticle => {
+      const dir = side === "left" ? 1 : -1;
       const tipX = side === "left" ? geom.leftTipX : geom.rightTipX;
       const tipY = side === "left" ? geom.leftTipY : geom.rightTipY;
 
-      // Spawn tightly from the highlighted index fingertip cluster
-      const sx = tipX + rand(-5, 3) * (side === "left" ? 1 : -1);
-      const sy = tipY + rand(-4.5, 4.5);
+      // Spawn tightly from the highlighted index fingertip
+      const sx = tipX + rand(-4, 2) * dir;
+      const sy = tipY + rand(-4, 4);
 
-      // Gaussian-like vertical distribution along the bezel centered near the fingertip height
-      const spread = (rand(-1, 1) + rand(-1, 1)) * 68;
-      const ty = Math.max(
-        geom.phoneMinY,
-        Math.min(geom.phoneMaxY, tipY + spread)
-      );
-      // Dock precisely on the titanium bezel outer rim
-      const tx =
-        side === "left"
-          ? geom.phoneLeftX + rand(-0.6, 1.2)
-          : geom.phoneRightX + rand(-1.2, 0.6);
+      const spread = (rand(-1, 1) + rand(-1, 1)) * 58;
+      const ty = Math.max(geom.phoneMinY, Math.min(geom.phoneMaxY, tipY + spread));
+      const tx = side === "left" ? geom.phoneLeftX : geom.phoneRightX;
 
-      // Gentle magnetic arc control point
-      const cx = (sx + tx) * 0.5 + rand(-6, 6);
-      const cy = (sy + ty) * 0.5 + rand(-18, 14);
+      const cx = (sx + tx) * 0.5 + rand(-4, 4);
+      const cy = (sy + ty) * 0.5 + rand(-14, 12);
 
-      const flyDur = rand(0.95, 1.75);
-      const stickDur = rand(1.9, 3.4);
-
-      if (prewarm && Math.random() < 0.52) {
-        // Pre-populate some particles already stuck & sparkling on the iPhone bezel at frame 0
-        return {
-          side,
-          state: "stuck",
-          sx,
-          sy,
-          cx,
-          cy,
-          tx,
-          ty,
-          x: tx,
-          y: ty,
-          age: rand(0, stickDur * 0.85),
-          duration: stickDur,
-          creepVy: rand(-4.5, 4.5),
-          size: rand(1.15, 2.05),
-          tone: Math.random() < 0.36 ? 1 : 0,
-          phase: rand(0, Math.PI * 2),
-        };
-      }
-
+      const flyDur = rand(1.65, 2.85);
       const age = prewarm ? rand(0, flyDur) : 0;
       const t = Math.min(1, age / flyDur);
       const mt = 1 - t;
+
+      const rKind = Math.random();
+      const kind: 0 | 1 | 2 = rKind < 0.42 ? 0 : rKind < 0.78 ? 1 : 2;
+
       return {
         side,
-        state: "flying",
+        phase: "flying",
+        x: mt * mt * sx + 2 * mt * t * cx + t * t * tx,
+        y: mt * mt * sy + 2 * mt * t * cy + t * t * ty,
         sx,
         sy,
         cx,
         cy,
         tx,
         ty,
-        x: mt * mt * sx + 2 * mt * t * cx + t * t * tx,
-        y: mt * mt * sy + 2 * mt * t * cy + t * t * ty,
+        vx: 0,
+        vy: 0,
         age,
         duration: flyDur,
-        creepVy: rand(-4.2, 4.2),
-        size: rand(1.1, 2.0),
-        tone: Math.random() < 0.34 ? 1 : 0,
-        phase: rand(0, Math.PI * 2),
+        kind,
+        size: kind === 0 ? rand(1.1, 1.75) : kind === 1 ? rand(1.0, 1.65) : rand(0.85, 1.3),
+        angle: Math.atan2(ty - sy, tx - sx),
+        spin: rand(-5.2, 5.2),
+        swayPhase: rand(0, Math.PI * 2),
+        tone: Math.random() < 0.38 ? 1 : 0,
       };
     };
-
-    const particles: BezelParticle[] = [];
 
     const measure = () => {
       const sr = stage.getBoundingClientRect();
       const pr = phoneRef.current?.getBoundingClientRect();
-      const lr = leftHandRef.current?.getBoundingClientRect();
-      const rr = rightHandRef.current?.getBoundingClientRect();
+
+      const getVisibleImgRect = (container: HTMLDivElement | null) => {
+        if (!container) return null;
+        const imgs = Array.from(container.querySelectorAll("img"));
+        for (const img of imgs) {
+          const r = img.getBoundingClientRect();
+          if (r.width > 40 && r.height > 20) return r;
+        }
+        return container.getBoundingClientRect();
+      };
+
+      const lr = getVisibleImgRect(leftHandRef.current);
+      const rr = getVisibleImgRect(rightHandRef.current);
 
       const w = Math.max(1, Math.round(sr.width));
       const h = Math.max(1, Math.round(sr.height));
@@ -206,48 +195,90 @@ export function FingertipBezelParticles({
         return;
       }
 
-      // Compute exact rendered 1080x520 PNG rect inside each hand wrapper
-      const imgAspect = 1080 / 520;
       const computeImgRect = (box: DOMRect, align: "right" | "left") => {
         const bw = box.width;
         const bh = box.height;
-        const fitW = Math.min(bw, bh * imgAspect);
-        const fitH = fitW / imgAspect;
+        const fitW = Math.min(bw, bh * PNG_ASPECT);
+        const fitH = fitW / PNG_ASPECT;
         const top = box.top - sr.top + (bh - fitH) * 0.5;
-        const left =
-          align === "right"
-            ? box.right - sr.left - fitW
-            : box.left - sr.left;
+        const left = align === "right" ? box.right - sr.left - fitW : box.left - sr.left;
         return { left, top, width: fitW, height: fitH };
       };
 
       const lImg = computeImgRect(lr, "right");
       const rImg = computeImgRect(rr, "left");
 
-      // Exact fingertip coordinates verified from make_particle_hands.py (0.985 / 0.015, y = 0.460)
-      geom.leftTipX = lImg.left + lImg.width * 0.985;
-      geom.leftTipY = lImg.top + lImg.height * 0.46;
-      geom.rightTipX = rImg.left + rImg.width * 0.015;
-      geom.rightTipY = rImg.top + rImg.height * 0.46;
+      // Exact fingertip coordinates from 2160x1040 Retina generator (0.984 / 0.016, y = 0.464)
+      geom.leftTipX = lImg.left + lImg.width * 0.984;
+      geom.leftTipY = lImg.top + lImg.height * 0.464;
+      geom.rightTipX = rImg.left + rImg.width * 0.016;
+      geom.rightTipY = rImg.top + rImg.height * 0.464;
 
       geom.phoneLeftX = pr.left - sr.left;
       geom.phoneRightX = pr.right - sr.left;
-      geom.phoneMinY = pr.top - sr.top + 56;
-      geom.phoneMaxY = pr.bottom - sr.top - 56;
+      geom.phoneTopY = pr.top - sr.top;
+      geom.phoneBottomY = pr.bottom - sr.top;
+      geom.phoneMinY = geom.phoneTopY + 54;
+      geom.phoneMaxY = geom.phoneBottomY - 54;
       geom.active = true;
 
-      if (particles.length === 0) {
-        for (let i = 0; i < PARTICLES_PER_SIDE; i++) {
-          particles.push(spawnParticle("left", true));
-          particles.push(spawnParticle("right", true));
+      if (shards.length === 0) {
+        for (let i = 0; i < SHARDS_PER_SIDE; i++) {
+          shards.push(spawnShard("left", true));
+          shards.push(spawnShard("right", true));
         }
       } else {
-        // Re-anchor existing particles cleanly on resize
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          particles[i] = spawnParticle(p.side, true);
+        for (let i = 0; i < shards.length; i++) {
+          shards[i] = spawnShard(shards[i].side, true);
         }
       }
+    };
+
+    const drawSharpShard = (p: ShardParticle, alpha: number, scale: number) => {
+      const sz = p.size * scale;
+      if (sz < 0.35 || alpha <= 0.02) return;
+
+      if (isDark) {
+        ctx.fillStyle =
+          p.tone === 1
+            ? `rgba(224, 236, 255, ${alpha.toFixed(3)})`
+            : `rgba(136, 174, 255, ${(alpha * 0.95).toFixed(3)})`;
+      } else {
+        ctx.fillStyle =
+          p.tone === 1
+            ? `rgba(37, 99, 235, ${alpha.toFixed(3)})`
+            : `rgba(48, 88, 198, ${(alpha * 0.9).toFixed(3)})`;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+
+      if (p.kind === 0) {
+        // Razor-slender crystal splinter needle
+        const len = sz * 2.15;
+        const halfH = Math.max(0.42, sz * 0.34);
+        ctx.beginPath();
+        ctx.moveTo(len * 0.55, 0);
+        ctx.lineTo(-len * 0.45, -halfH);
+        ctx.lineTo(-len * 0.45, halfH);
+        ctx.closePath();
+        ctx.fill();
+      } else if (p.kind === 1) {
+        // Crisp angular micro-triangle shard
+        ctx.beginPath();
+        ctx.moveTo(sz * 0.95, 0);
+        ctx.lineTo(-sz * 0.65, -sz * 0.72);
+        ctx.lineTo(-sz * 0.35, sz * 0.78);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Sharp 45-deg rotated sub-pixel crystal diamond dust
+        ctx.rotate(Math.PI * 0.25);
+        ctx.fillRect(-sz * 0.5, -sz * 0.5, sz, sz);
+      }
+
+      ctx.restore();
     };
 
     const tick = (now: number) => {
@@ -262,83 +293,57 @@ export function FingertipBezelParticles({
       ctx.clearRect(0, 0, geom.w, geom.h);
 
       if (geom.active) {
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
+        for (let i = 0; i < shards.length; i++) {
+          const p = shards[i];
           p.age += dt;
 
-          let alpha = 0;
-          let drawSize = p.size;
-
-          if (p.state === "flying") {
+          if (p.phase === "flying") {
             const rawT = p.age / p.duration;
             if (rawT >= 1) {
-              p.state = "stuck";
+              // Strike iPhone bezel -> clean crisp bounce back & evaporate (zero blurry blobs!)
+              const bounceDir = p.side === "left" ? -1 : 1;
+              p.phase = "rebound";
               p.x = p.tx;
               p.y = p.ty;
+              p.vx = bounceDir * rand(10, 24);
+              p.vy = -rand(12, 30);
               p.age = 0;
-              p.duration = rand(2.0, 3.5);
-              alpha = 0.92;
+              p.duration = rand(1.25, 2.15);
+
+              drawSharpShard(p, 0.9, 1.04);
             } else {
-              // Smooth ease-out magnetic pull toward the iPhone bezel
-              const e = 1 - Math.pow(1 - rawT, 2.15);
+              const e = Math.pow(rawT, 1.08);
               const mt = 1 - e;
+              const prevX = p.x;
+              const prevY = p.y;
               p.x = mt * mt * p.sx + 2 * mt * e * p.cx + e * e * p.tx;
               p.y = mt * mt * p.sy + 2 * mt * e * p.cy + e * e * p.ty;
+              p.angle = Math.atan2(p.y - prevY, p.x - prevX);
 
-              // Crisp entrance at fingertip -> steady clarity across gap -> bright dock moment
-              const fadeIn = Math.min(1, rawT / 0.14);
-              alpha = fadeIn * (0.62 + 0.34 * e);
-              drawSize = p.size * (0.88 + 0.18 * (1 - e));
+              const fadeIn = Math.min(1, rawT / 0.18);
+              const alpha = fadeIn * (0.56 + 0.36 * e);
+              drawSharpShard(p, alpha, 0.9 + 0.12 * e);
             }
           } else {
-            // Stuck magnetically to iPhone titanium bezel edge!
+            // Slow serene bounce-back + gentle upward evaporation
             const rawT = p.age / p.duration;
             if (rawT >= 1) {
-              particles[i] = spawnParticle(p.side, false);
+              shards[i] = spawnShard(p.side, false);
               continue;
             }
 
-            // Subtle vertical micro-glide along the bezel rim
-            p.y = Math.max(
-              geom.phoneMinY,
-              Math.min(geom.phoneMaxY, p.y + p.creepVy * dt)
-            );
-            p.x = p.tx;
+            const drag = Math.pow(0.28, dt);
+            p.vx *= drag;
+            p.vy = p.vy * Math.pow(0.58, dt) - 8 * dt;
+            const sway = Math.sin(now * 0.0038 + p.swayPhase) * 8 * dt;
 
-            // Delicate docking glint -> serene hold -> gentle Fade dissolve
-            const glint = rawT < 0.14 ? 1 + (1 - rawT / 0.14) * 0.25 : 1;
-            const twinkle = 0.84 + 0.16 * Math.sin(now * 0.0055 + p.phase);
-            const fadeOut =
-              rawT > 0.65 ? Math.pow(1 - (rawT - 0.65) / 0.35, 1.45) : 1;
-            alpha = Math.min(0.95, 0.82 * glint * twinkle * fadeOut);
-            drawSize = p.size * (rawT < 0.12 ? 1.12 : 0.96);
-          }
+            p.x += p.vx * dt + sway;
+            p.y += p.vy * dt;
+            p.angle += p.spin * 0.45 * dt;
 
-          if (alpha <= 0.02) continue;
-
-          // Crystal-clear pixel micro-particle (matches exact stipple grain of hands!)
-          if (isDark) {
-            ctx.fillStyle =
-              p.tone === 1
-                ? `rgba(218, 232, 255, ${alpha.toFixed(3)})`
-                : `rgba(136, 172, 252, ${(alpha * 0.94).toFixed(3)})`;
-          } else {
-            ctx.fillStyle =
-              p.tone === 1
-                ? `rgba(37, 99, 235, ${alpha.toFixed(3)})`
-                : `rgba(52, 92, 198, ${(alpha * 0.88).toFixed(3)})`;
-          }
-
-          // Sharp sub-pixel aligned square grain (crisp crystal feel, zero blurry fog!)
-          const half = drawSize * 0.5;
-          ctx.fillRect(p.x - half, p.y - half, drawSize, drawSize);
-
-          // Tiny crisp core sparkle on newly docked hero motes along the bezel
-          if (p.state === "stuck" && p.tone === 1 && p.age < 0.45) {
-            ctx.fillStyle = isDark
-              ? `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`
-              : `rgba(147, 197, 253, ${(alpha * 0.8).toFixed(3)})`;
-            ctx.fillRect(p.x - 0.5, p.y - 0.5, 1, 1);
+            const evapAlpha = Math.pow(1 - rawT, 1.55) * 0.86;
+            const evapScale = 1 - rawT * 0.56;
+            drawSharpShard(p, evapAlpha, evapScale);
           }
         }
       }
@@ -360,6 +365,7 @@ export function FingertipBezelParticles({
 
     const mo = new MutationObserver(() => {
       isDark = document.documentElement.classList.contains("dark");
+      window.requestAnimationFrame(measure);
     });
     mo.observe(document.documentElement, {
       attributes: true,
