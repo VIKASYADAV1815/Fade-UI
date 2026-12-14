@@ -38,7 +38,8 @@ function PostCard({ post }: { post: Testimonial }) {
         <img
           src={post.avatar}
           alt={post.name}
-          loading="lazy"
+          width={36}
+          height={36}
           className="size-9 shrink-0 rounded-full object-cover"
         />
         <span className="min-w-0 flex-1 leading-tight">
@@ -127,7 +128,7 @@ function MinimalWireframePhone({
               <Link
                 href="/library"
                 onClick={() => playSound("tap")}
-                className="rounded-[6px] bg-black/[0.055] px-2.5 py-[3px] text-[10.5px] font-medium text-foreground no-underline transition-colors hover:bg-black/[0.095] dark:bg-white/[0.09] dark:hover:bg-white/[0.14]"
+                className="tactile-btn tactile-btn-primary h-7 rounded-[7px] px-2.5 text-[10.5px] font-medium no-underline"
               >
                 Explore
               </Link>
@@ -169,26 +170,27 @@ function MinimalWireframePhone({
               </div>
             </div>
 
-            {/* Quiet Minimal Bottom Links */}
-            <div className="flex items-center justify-between border-t border-black/[0.055] pt-3.5 text-[11.5px] dark:border-white/[0.07]">
+            {/* Bottom actions */}
+            <div className="flex items-center gap-2 border-t border-black/[0.055] pt-3.5 dark:border-white/[0.07]">
               <Link
                 href="/library"
                 onClick={() => playSound("tap")}
-                className="inline-flex items-center gap-1 font-medium text-foreground no-underline transition-colors hover:text-[#2563eb]"
+                className="tactile-btn tactile-btn-primary h-9 flex-1 justify-center gap-1.5 text-[12px] no-underline"
               >
                 <span>Open Library</span>
-                <ArrowUpRight className="size-3.5" strokeWidth={1.7} />
+                <ArrowUpRight className="size-3.5" strokeWidth={1.9} />
               </Link>
 
               <button
                 type="button"
+                aria-label="Search the library"
                 onClick={() => {
                   playSound("morph");
                   onOpenSearch();
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                className="tactile-btn tactile-btn-secondary h-9 cursor-pointer gap-1.5 px-3 text-[11.5px]"
               >
-                <Search className="size-3" strokeWidth={1.7} />
+                <Search className="size-3" strokeWidth={1.9} />
                 <span>⌘K</span>
               </button>
             </div>
@@ -210,10 +212,10 @@ const LIBRARY_LINKS = [
 
 const COMPONENT_LINKS = [
   { label: "Dynamic Island", href: "/components/dynamic-island" },
-  { label: "Workflow Canvas", href: "/components/action-workflow-canvas" },
-  { label: "Dither Trend Chart", href: "/components/dither-trend-chart" },
-  { label: "Tool Approval Card", href: "/components/tool-approval-card" },
-  { label: "Scan Tick Meter", href: "/components/scan-tick-meter" },
+  { label: "Tag Input", href: "/components/tag-input" },
+  { label: "Kanban Board", href: "/components/kanban-board" },
+  { label: "Context Router", href: "/components/agent-context-router" },
+  { label: "AI Workspace", href: "/components/ai-chatbot-block" },
 ];
 
 const DEVELOPER_LINKS = [

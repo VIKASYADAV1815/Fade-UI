@@ -3,6 +3,7 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { FitPreview, useNearViewport } from "@/components/preview/FitPreview";
+import { LiveLoop, type AutoClick } from "@/components/preview/LiveLoop";
 import {
   AgentContextRouter,
   AiChatbotBlock,
@@ -15,14 +16,6 @@ import type { IslandState } from "@/registry/components/dynamic-island/dynamic-i
 import { playSound } from "@/lib/sound";
 
 const ISLAND_SEQUENCE: IslandState[] = ["airdrop", "call", "navigation"];
-
-/** A real button inside a live component, pressed `at` ms into each loop. */
-interface AutoClick {
-  at: number;
-  selector: string;
-  /** Which match to press when the selector finds several */
-  index?: number;
-}
 
 // Every sequence undoes itself, so the demo loops without ever being reset.
 const CHAT_CLICKS: AutoClick[] = [
@@ -47,50 +40,6 @@ const ROUTER_CLICKS: AutoClick[] = [
   { at: 4200, selector: "button.h-\\[56px\\]", index: 1 },
   { at: 6800, selector: "button.h-\\[56px\\]", index: 1 },
 ];
-
-/**
- * Presses a component's own buttons on a loop, so every effect is the original
- * one. The component stays mounted, so nothing ever blanks out.
- */
-function LiveLoop({
-  active,
-  loopMs,
-  clicks,
-  children,
-}: {
-  active: boolean;
-  loopMs: number;
-  clicks: AutoClick[];
-  children: ReactNode;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!active) return;
-    let timers: number[] = [];
-    const run = () => {
-      timers = clicks.map(({ at, selector, index = 0 }) =>
-        window.setTimeout(
-          () => ref.current?.querySelectorAll<HTMLElement>(selector)[index]?.click(),
-          at
-        )
-      );
-    };
-    run();
-    const loop = window.setInterval(run, loopMs);
-    return () => {
-      window.clearInterval(loop);
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [active, loopMs, clicks]);
-
-  return (
-    // inert: visitors can't tab into the demo and it can't steal focus or scroll
-    <div ref={ref} inert className="w-full">
-      {children}
-    </div>
-  );
-}
 
 function IslandLoop({ active }: { active: boolean }) {
   const [step, setStep] = useState(0);

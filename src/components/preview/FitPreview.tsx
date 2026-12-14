@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  createContext,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -8,6 +10,9 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+
+/** Scaled previews are inert thumbnails unless a parent says otherwise */
+export const FitInteractiveContext = createContext(false);
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -62,6 +67,7 @@ export function FitPreview({
   const contentRef = useRef<HTMLDivElement>(null);
   const nearViewport = useNearViewport(hostRef, lazyMargin);
   const near = lazy ? nearViewport : true;
+  const interactive = useContext(FitInteractiveContext);
   const [hostWidth, setHostWidth] = useState(0);
   const [contentHeight, setContentHeight] = useState(naturalHeight);
 
@@ -95,7 +101,9 @@ export function FitPreview({
     <div
       ref={hostRef}
       style={{ height: Math.ceil(contentHeight * scale) }}
-      className="pointer-events-none relative w-full select-none overflow-hidden"
+      className={`relative w-full select-none overflow-hidden ${
+        interactive ? "" : "pointer-events-none"
+      }`}
     >
       {near && hostWidth > 0 && (
         <div

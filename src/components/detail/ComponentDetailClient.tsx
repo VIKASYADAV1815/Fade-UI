@@ -33,6 +33,7 @@ import {
   renderRegistryPreview,
   SLUG_SIGNATURE_ACCENT,
 } from "@/components/detail/RegistrySandbox";
+import { FitInteractiveContext } from "@/components/preview/FitPreview";
 import { useStudio } from "@/components/providers/StudioProvider";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -58,7 +59,7 @@ const ACCENT_SWATCHES = [
 ];
 
 /** Fixed-geometry pieces that are scaled down (not reflowed) on the phone frame. */
-const SCALE_ON_PHONE = new Set(["mechanical-keyboard", "pocket-wallet", "core-stack"]);
+const SCALE_ON_PHONE = new Set(["mechanical-keyboard", "pocket-wallet"]);
 
 const PROP_COLUMNS =
   "grid-cols-[minmax(0,150px)_minmax(0,200px)_minmax(0,100px)_minmax(0,1fr)]";
@@ -845,12 +846,14 @@ export function ComponentDetailClient({
                   isIslandOnPhone ? "items-stretch" : "items-center"
                 }`}
               >
-                {renderRegistryPreview(item.slug, {
-                  accentHex,
-                  soundEnabled,
-                  compact: viewport === "mobile" && SCALE_ON_PHONE.has(item.slug),
-                  onDevice: isIslandOnPhone,
-                })}
+                <FitInteractiveContext.Provider value>
+                  {renderRegistryPreview(item.slug, {
+                    accentHex,
+                    soundEnabled,
+                    compact: viewport === "mobile" && SCALE_ON_PHONE.has(item.slug),
+                    onDevice: isIslandOnPhone,
+                  })}
+                </FitInteractiveContext.Provider>
               </div>
             </div>
 

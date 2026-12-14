@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { renderRegistryPreview } from "@/components/detail/RegistrySandbox";
+import { REGISTRY_MANIFEST } from "@/registry/manifest";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -32,56 +34,32 @@ interface RegistrySample {
   files: { path: string; lines: string }[];
 }
 
+/** Built from the manifest, so names, files and dependencies are always real */
+function sample(id: string, slug: string): RegistrySample {
+  const item = REGISTRY_MANIFEST.find((entry) => entry.slug === slug)!;
+  return {
+    id,
+    label: item.name,
+    pkg: `@fade/${slug}`,
+    deps: (item.dependencies ?? []).join(" · "),
+    size: `${item.files.length} files`,
+    files: item.files.slice(0, 3).map((file) => {
+      const name = file.slice(file.lastIndexOf("/") + 1);
+      return {
+        path: `components/fade-ui/${slug}/${name}`,
+        lines: name.slice(name.lastIndexOf(".") + 1),
+      };
+    }),
+  };
+}
+
 const SAMPLES: RegistrySample[] = [
-  {
-    id: "island",
-    label: "Dynamic Island",
-    pkg: "@fade/dynamic-island",
-    deps: "motion · lucide-react",
-    size: "4.2 kB",
-    files: [
-      { path: "src/components/ui/dynamic-island.tsx", lines: "168 loc" },
-      { path: "src/lib/tokens.ts", lines: "34 loc" },
-      { path: "src/lib/sound.ts", lines: "52 loc" },
-    ],
-  },
-  {
-    id: "chart",
-    label: "Dither Trend Chart",
-    pkg: "@fade/dither-trend-chart",
-    deps: "motion",
-    size: "3.6 kB",
-    files: [
-      { path: "src/components/ui/dither-trend-chart.tsx", lines: "142 loc" },
-      { path: "src/lib/sound.ts", lines: "52 loc" },
-      { path: "src/app/globals.css", lines: "28 loc" },
-    ],
-  },
-  {
-    id: "approval",
-    label: "Tool Approval Card",
-    pkg: "@fade/tool-approval-card",
-    deps: "motion · lucide-react",
-    size: "3.1 kB",
-    files: [
-      { path: "src/components/ui/tool-approval-card.tsx", lines: "124 loc" },
-      { path: "src/lib/tokens.ts", lines: "34 loc" },
-      { path: "src/lib/sound.ts", lines: "52 loc" },
-    ],
-  },
-  {
-    id: "workflow",
-    label: "Workflow Canvas",
-    pkg: "@fade/action-workflow-canvas",
-    deps: "motion · lucide-react",
-    size: "5.4 kB",
-    files: [
-      { path: "src/components/ui/action-workflow-canvas.tsx", lines: "214 loc" },
-      { path: "src/components/ui/tapered-comet-beam.tsx", lines: "86 loc" },
-      { path: "src/lib/tokens.ts", lines: "34 loc" },
-    ],
-  },
+  sample("island", "dynamic-island"),
+  sample("router", "agent-context-router"),
+  sample("analytics", "analytics-overview-block"),
+  sample("kanban", "kanban-board"),
 ];
+
 
 const AGENT_CLIENTS: {
   id: AgentClient;
@@ -99,13 +77,13 @@ const AGENT_CLIENTS: {
     id: "claude",
     label: "Claude Code",
     configPath: ".mcp.json",
-    prompt: "Scaffold @fade/tool-approval-card wired to our deploy confirmation.",
+    prompt: "Add @fade/agent-context-router to the deploy screen.",
   },
   {
     id: "antigravity",
     label: "Antigravity",
     configPath: "antigravity.mcp.json",
-    prompt: "Install @fade/dither-trend-chart and bind to light and dark tokens.",
+    prompt: "Install @fade/analytics-overview-block with our theme tokens.",
   },
 ];
 
@@ -113,7 +91,7 @@ const EDITORIAL_SPECS = [
   {
     icon: Terminal,
     title: "Copy-paste TypeScript",
-    body: "Install with shadcn CLI straight into src/components/ui. Plain readable TSX with zero runtime lock-in.",
+    body: "Install with shadcn CLI straight into components/fade-ui. Plain readable TSX with zero runtime lock-in.",
   },
   {
     icon: Code2,
@@ -327,11 +305,11 @@ export function McpCliSection() {
               })}
             </div>
 
-            <div className="flex items-center gap-4 border-t border-black/[0.06] pt-5 text-[12px] dark:border-white/[0.07]">
+            <div className="flex items-center gap-2 border-t border-black/[0.06] pt-5 text-[12px] dark:border-white/[0.07]">
               <Link
                 href="/docs/installation"
                 onClick={() => playSound("tap")}
-                className="inline-flex items-center gap-1 font-medium text-foreground no-underline transition-opacity hover:opacity-75"
+                className="tactile-btn tactile-btn-secondary h-8 gap-1.5 px-3 text-[12px] no-underline"
               >
                 <span>Installation guide</span>
                 <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
@@ -339,7 +317,7 @@ export function McpCliSection() {
               <Link
                 href="/library"
                 onClick={() => playSound("tap")}
-                className="inline-flex items-center gap-1 text-muted-foreground no-underline transition-colors hover:text-foreground"
+                className="inline-flex h-8 items-center gap-1 rounded-[9px] px-3 text-muted-foreground no-underline transition-colors hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/[0.06]"
               >
                 <span>Browse library</span>
               </Link>
@@ -351,17 +329,17 @@ export function McpCliSection() {
               now elevated with architectural 3D Z-axis perspective tilt */}
           <div
             className="relative -mx-4 px-4 sm:mx-0 sm:px-0"
-            style={{ perspective: "1500px" }}
+            style={{ perspective: "1800px" }}
           >
             <div
-              className="py-4 pl-2 transition-transform duration-500 ease-out sm:pl-6 lg:[transform:rotateX(5.5deg)_rotateY(-8.5deg)_rotateZ(1.35deg)] lg:hover:[transform:rotateX(2.5deg)_rotateY(-4.5deg)_rotateZ(0.55deg)]"
+              className="py-4 pl-2 max-sm:[zoom:0.48] sm:pl-6 sm:max-md:[zoom:0.75] md:max-lg:[zoom:0.9] lg:py-12 lg:[transform:rotateX(19deg)_rotateY(-17deg)_rotateZ(5deg)_scale(1.04)]"
               style={{
-                transformOrigin: "18% 45%",
+                transformOrigin: "20% 50%",
                 transformStyle: "preserve-3d",
                 maskImage:
-                  "linear-gradient(to right, black 0%, black 76%, rgba(0,0,0,0.68) 87%, transparent 100%)",
+                  "linear-gradient(to right, black 0%, black 74%, rgba(0,0,0,0.6) 88%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to right, black 0%, black 76%, rgba(0,0,0,0.68) 87%, transparent 100%)",
+                  "linear-gradient(to right, black 0%, black 74%, rgba(0,0,0,0.6) 88%, transparent 100%)",
               }}
             >
               <div
@@ -373,7 +351,7 @@ export function McpCliSection() {
                 }}
               >
                 {/* OUTER MATTE APP SHELL — Untouched Bezels, Matched to Real Tactile Workspace Theme */}
-                <div className="grid min-h-[536px] w-full min-w-[740px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] shadow-[-12px_8px_46px_-14px_rgba(0,0,0,0.09),0_26px_68px_-24px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-[#0b0b0d] dark:shadow-[-14px_10px_52px_-12px_rgba(0,0,0,0.72)]">
+                <div className="grid min-h-[536px] w-full min-w-[740px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
                   {/* ========================================================
                       INNER LEFT SIDEBAR — Matched to Our Monochrome Commit-Tree Sidebar
                      ======================================================== */}
@@ -580,7 +558,7 @@ export function McpCliSection() {
                             </div>
 
                             {/* Elevated Command Capsule Matched to Workspace Theme */}
-                            <div className="mt-4 overflow-hidden rounded-[13px] border border-black/[0.07] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-white/[0.07] dark:bg-[#0b0b0d]">
+                            <div className="mt-4 overflow-hidden rounded-[13px] border border-black/[0.07] bg-surface dark:border-white/[0.07] dark:bg-[#0b0b0d]">
                               <div className="flex items-center justify-between gap-3 px-4 py-3">
                                 <div className="flex min-w-0 items-center gap-2 font-mono text-[11.5px]">
                                   <span className="text-[#2563eb]">$</span>
@@ -619,107 +597,30 @@ export function McpCliSection() {
                               <div className="flex items-center justify-between border-t border-black/[0.05] bg-tile/45 px-4 py-2 text-[10.5px] text-muted-foreground dark:border-white/[0.055] dark:bg-[#111114]">
                                 <span className="inline-flex items-center gap-1.5">
                                   <FolderOpen className="size-3 text-muted-foreground" />
-                                  <span>Writes straight to src/components/ui</span>
+                                  <span>
+                                    Writes to components/fade-ui · {installProgress} of{" "}
+                                    {activeSample.files.length} files
+                                  </span>
                                 </span>
                                 <span className="font-mono text-[10px]">{activeSample.deps}</span>
                               </div>
                             </div>
                           </div>
 
-                          {/* Lower Two-Card Row — Matched to Our Crisp Matte / Obsidian Cards */}
-                          <div className="grid grid-cols-[minmax(0,420px)_240px] gap-3">
-                            <div className="rounded-[13px] border border-black/[0.06] bg-surface p-3.5 dark:border-white/[0.065] dark:bg-[#0b0b0d]">
-                              <div className="mb-2.5 flex items-center justify-between text-[11px]">
-                                <span className="font-medium text-foreground">Generated files</span>
-                                <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-                                  {installProgress} / {activeSample.files.length} written
-                                </span>
-                              </div>
-                              <div className="flex flex-col divide-y divide-black/[0.045] dark:divide-white/[0.05]">
-                                {activeSample.files.map((file, idx) => {
-                                  const written = idx < installProgress;
-                                  return (
-                                    <div
-                                      key={file.path}
-                                      className="flex items-center justify-between py-2 first:pt-0.5 last:pb-0.5"
-                                    >
-                                      <div className="flex min-w-0 items-center gap-2">
-                                        <FileCode2 className="size-3.5 shrink-0 text-muted-foreground" />
-                                        <span className="truncate font-mono text-[10.5px] text-foreground">
-                                          {file.path}
-                                        </span>
-                                      </div>
-                                      <div className="flex shrink-0 items-center gap-2">
-                                        <span className="font-mono text-[10px] text-faint-foreground">
-                                          {file.lines}
-                                        </span>
-                                        <span
-                                          className={`inline-flex size-4 items-center justify-center rounded-full ${
-                                            written
-                                              ? "bg-[#10b981]/15 text-[#10b981]"
-                                              : "bg-black/[0.04] text-muted-foreground/30 dark:bg-white/[0.06]"
-                                          }`}
-                                        >
-                                          <Check className="size-2.5" strokeWidth={2.5} />
-                                        </span>
-                                      </div>
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            </div>
-
-                            {/* Peeking Secondary Card */}
-                            <div className="rounded-[13px] border border-black/[0.06] bg-surface p-3.5 dark:border-white/[0.065] dark:bg-[#0b0b0d]">
-                              <div className="text-[11px] font-medium text-foreground">
-                                Peer checks
-                              </div>
-                              <div className="mt-3 space-y-2.5 text-[11px] text-muted-foreground">
-                                <div className="flex items-center justify-between">
-                                  <span>TypeScript</span>
-                                  <span className="font-mono text-[#10b981]">Strict</span>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                  <span>SSR Safe</span>
-                                  <span className="font-mono text-foreground">Yes</span>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                  <span>Bundle</span>
-                                  <span className="font-mono text-foreground">
-                                    {activeSample.size}
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Bottom Peeking Row */}
-                          <div className="grid grid-cols-[190px_340px] gap-3">
-                            <div className="rounded-[13px] border border-black/[0.055] bg-surface p-3.5 dark:border-white/[0.06] dark:bg-[#0b0b0d]">
-                              <div className="text-[10.5px] text-muted-foreground">
-                                Registry latency
-                              </div>
-                              <div className="mt-1 font-mono text-[17px] font-medium tracking-[-0.02em] text-foreground tabular-nums">
-                                14ms
-                              </div>
-                            </div>
-                            <div className="rounded-[13px] border border-black/[0.055] bg-surface p-3.5 dark:border-white/[0.06] dark:bg-[#0b0b0d]">
-                              <div className="text-[10.5px] text-muted-foreground">
-                                Compatible agents
-                              </div>
-                              <div className="mt-2 flex items-center gap-3 text-[11px] text-foreground">
-                                <span className="inline-flex items-center gap-1.5">
-                                  <CursorLogo className="size-3.5" /> Cursor
-                                </span>
-                                <span className="inline-flex items-center gap-1.5">
-                                  <ClaudeLogo className="size-3.5" /> Claude
-                                </span>
-                                <span className="inline-flex items-center gap-1.5">
-                                  <AntigravityLogo className="size-3.5" /> Antigravity
-                                </span>
-                              </div>
-                            </div>
-                          </div>
+                          {/* A still of a real workflow, kept quiet */}
+                          <Link
+                            href="/components/agent-context-router"
+                            aria-label="Open the Context Router workflow"
+                            className="block max-w-[600px] overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline dark:border-white/[0.065] dark:bg-[#0b0b0d]"
+                          >
+                            <span className="pointer-events-none block">
+                              {renderRegistryPreview("agent-context-router", {
+                                compact: true,
+                                interactive: false,
+                                soundEnabled: false,
+                              })}
+                            </span>
+                          </Link>
                         </motion.div>
                       )}
 

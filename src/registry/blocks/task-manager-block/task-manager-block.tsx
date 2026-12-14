@@ -1,46 +1,19 @@
 "use client";
 
+
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import {
-  Kanban,
-  List,
-  Plus,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  X,
-} from "lucide-react";
+import { Kanban, List, Plus, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
-import {
-  ASSIGNEES,
-  COLUMNS,
-  INITIAL_TASKS,
-  SILK_EASE,
-  SPRING_SNAPPY,
-} from "./constants";
+import { ASSIGNEES, COLUMNS, INITIAL_TASKS, SILK_EASE, SPRING_SNAPPY } from "./constants";
 import { CreateTaskModal } from "./create-task-modal";
 import { TaskCard, TaskCardSurface } from "./task-card";
 import { TaskInspectorDrawer } from "./task-inspector-drawer";
 import { TaskListView } from "./task-list-view";
-import type {
-  TaskAssignee,
-  TaskItem,
-  TaskManagerBlockProps,
-  TaskPriority,
-  TaskStatus,
-  TaskViewMode,
-} from "./types";
-
-interface DragSessionMeta {
-  task: TaskItem;
-  width: number;
-  initialX: number;
-  initialY: number;
-  isDark: boolean;
-}
+import type { TaskAssignee, TaskItem, TaskManagerBlockProps, TaskPriority, TaskStatus, TaskViewMode } from "./types";
+import type { DragSessionMeta } from "./task-manager-block-types";
 
 /**
  * Fade UI — Modular Task Manager Workspace Block:

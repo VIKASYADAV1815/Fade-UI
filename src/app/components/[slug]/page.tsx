@@ -4,10 +4,16 @@ import { notFound } from "next/navigation";
 import { ComponentDetailClient } from "@/components/detail/ComponentDetailClient";
 import { REGISTRY_MANIFEST } from "@/registry/manifest";
 
-function readComponentSource(file?: string): string | undefined {
-  if (!file) return undefined;
+/** Every file of the item, each under a header with its file name */
+function readComponentSource(files: string[]): string | undefined {
   try {
-    return fs.readFileSync(path.join(process.cwd(), file), "utf8");
+    return files
+      .map((file) => {
+        const code = fs.readFileSync(path.join(process.cwd(), file), "utf8");
+        if (files.length === 1) return code;
+        return `// ===== ${path.basename(file)} =====\n\n${code}`;
+      })
+      .join("\n");
   } catch {
     return undefined;
   }
@@ -29,7 +35,7 @@ export default async function ComponentDetailPage({
     notFound();
   }
 
-  const sourceCode = readComponentSource(item.files[0]);
+  const sourceCode = readComponentSource(item.files);
 
   return <ComponentDetailClient item={item} sourceCode={sourceCode} />;
 }

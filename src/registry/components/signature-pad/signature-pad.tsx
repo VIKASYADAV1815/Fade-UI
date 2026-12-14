@@ -1,66 +1,15 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
+
+import React, { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Check,
-  Download,
-  Eraser,
-  PenLine,
-  Play,
-  ShieldCheck,
-  Undo2,
-} from "lucide-react";
+import { Check, Download, Eraser, PenLine, Play, ShieldCheck, Undo2 } from "lucide-react";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
+import type { InkPreset, PadPhase, SignaturePadProps, StrokePoint, DrawnStroke, InkDustParticle } from "./types";
+import { SILK_EASE, SEAL_STEPS } from "./constants";
 
-const SILK_EASE = [0.22, 1, 0.36, 1] as const;
-
-type InkPreset = "auto" | "cobalt" | "emerald";
-type PadPhase = "idle" | "ready" | "sealing" | "sealed";
-
-export interface SignaturePadProps extends React.HTMLAttributes<HTMLDivElement> {
-  onSave?: (dataUrl: string) => void;
-  height?: number;
-  accent?: string;
-  soundEnabled?: boolean;
-}
-
-interface StrokePoint {
-  x: number;
-  y: number;
-  time: number;
-  width: number;
-}
-
-interface DrawnStroke {
-  color: string;
-  points: StrokePoint[];
-}
-
-interface InkDustParticle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  r: number;
-  g: number;
-  b: number;
-  alpha: number;
-  life: number;
-  maxLife: number;
-  delay: number;
-  phase: number;
-}
-
-const SEAL_STEPS = ["Verifying ink...", "Sealing..."] as const;
+export type { SignaturePadProps } from "./types";
 
 export function SignaturePad({
   className,

@@ -151,6 +151,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["motion", "lucide-react"],
     files: [
       "src/registry/components/smart-code-diff/smart-code-diff.tsx",
+      "src/registry/components/smart-code-diff/constants.ts",
+      "src/registry/components/smart-code-diff/parts.tsx",
+      "src/registry/components/smart-code-diff/types.ts",
     ],
   },
   {
@@ -169,6 +172,8 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/components/signature-pad/signature-pad.tsx",
+      "src/registry/components/signature-pad/constants.ts",
+      "src/registry/components/signature-pad/types.ts",
     ],
   },
   {
@@ -188,6 +193,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/components/apple-notifications/apple-notifications.tsx",
+      "src/registry/components/apple-notifications/constants.ts",
+      "src/registry/components/apple-notifications/icons.tsx",
+      "src/registry/components/apple-notifications/parts.tsx",
+      "src/registry/components/apple-notifications/types.ts",
     ],
   },
   {
@@ -299,6 +308,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/components/comment-thread/comment-thread.tsx",
+      "src/registry/components/comment-thread/constants.ts",
+      "src/registry/components/comment-thread/parts.tsx",
+      "src/registry/components/comment-thread/types.ts",
     ],
   },
   {
@@ -357,6 +369,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-run-pipeline/agent-run-pipeline.tsx",
+      "src/registry/workflows/agent-run-pipeline/constants.ts",
+      "src/registry/workflows/agent-run-pipeline/parts.tsx",
+      "src/registry/workflows/agent-run-pipeline/types.ts",
     ],
   },
   {
@@ -376,6 +391,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-branch-timeline/agent-branch-timeline.tsx",
+      "src/registry/workflows/agent-branch-timeline/constants.ts",
+      "src/registry/workflows/agent-branch-timeline/parts.tsx",
+      "src/registry/workflows/agent-branch-timeline/types.ts",
     ],
   },
   {
@@ -395,6 +413,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-waterfall-trace/agent-waterfall-trace.tsx",
+      "src/registry/workflows/agent-waterfall-trace/constants.ts",
+      "src/registry/workflows/agent-waterfall-trace/icons.tsx",
+      "src/registry/workflows/agent-waterfall-trace/parts.tsx",
+      "src/registry/workflows/agent-waterfall-trace/types.ts",
     ],
   },
   {
@@ -414,6 +436,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-state-loop/agent-state-loop.tsx",
+      "src/registry/workflows/agent-state-loop/constants.ts",
+      "src/registry/workflows/agent-state-loop/icons.tsx",
+      "src/registry/workflows/agent-state-loop/parts.tsx",
+      "src/registry/workflows/agent-state-loop/types.ts",
     ],
   },
   {
@@ -433,6 +459,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-context-router/agent-context-router.tsx",
+      "src/registry/workflows/agent-context-router/constants.ts",
+      "src/registry/workflows/agent-context-router/icons.tsx",
+      "src/registry/workflows/agent-context-router/parts.tsx",
+      "src/registry/workflows/agent-context-router/types.ts",
     ],
   },
   {
@@ -452,6 +482,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-model-arena/agent-model-arena.tsx",
+      "src/registry/workflows/agent-model-arena/constants.ts",
+      "src/registry/workflows/agent-model-arena/icons.tsx",
+      "src/registry/workflows/agent-model-arena/parts.tsx",
+      "src/registry/workflows/agent-model-arena/types.ts",
     ],
   },
   {
@@ -471,6 +505,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-approval-gate/agent-approval-gate.tsx",
+      "src/registry/workflows/agent-approval-gate/constants.ts",
+      "src/registry/workflows/agent-approval-gate/icons.tsx",
+      "src/registry/workflows/agent-approval-gate/parts.tsx",
+      "src/registry/workflows/agent-approval-gate/types.ts",
     ],
   },
   {
@@ -490,6 +528,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/workflows/agent-memory-graph/agent-memory-graph.tsx",
+      "src/registry/workflows/agent-memory-graph/constants.ts",
+      "src/registry/workflows/agent-memory-graph/parts.tsx",
+      "src/registry/workflows/agent-memory-graph/types.ts",
     ],
   },
   {
@@ -509,6 +550,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/components/milestone-task-card/milestone-task-card.tsx",
+      "src/registry/components/milestone-task-card/constants.ts",
+      "src/registry/components/milestone-task-card/parts.tsx",
+      "src/registry/components/milestone-task-card/types.ts",
     ],
   },
   {
@@ -528,6 +572,9 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/blocks/editorial-bento-block/editorial-bento-block.tsx",
+      "src/registry/blocks/editorial-bento-block/constants.ts",
+      "src/registry/blocks/editorial-bento-block/parts.tsx",
+      "src/registry/blocks/editorial-bento-block/types.ts",
     ],
   },
   {
@@ -547,6 +594,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/blocks/ai-chatbot-block/ai-chatbot-block.tsx",
+      "src/registry/blocks/ai-chatbot-block/constants.ts",
+      "src/registry/blocks/ai-chatbot-block/icons.tsx",
+      "src/registry/blocks/ai-chatbot-block/parts.tsx",
+      "src/registry/blocks/ai-chatbot-block/types.ts",
     ],
   },
   {
@@ -566,6 +617,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     dependencies: ["framer-motion", "lucide-react"],
     files: [
       "src/registry/blocks/ai-chat-ui/ai-chat-ui.tsx",
+      "src/registry/blocks/ai-chat-ui/constants.ts",
+      "src/registry/blocks/ai-chat-ui/icons.tsx",
+      "src/registry/blocks/ai-chat-ui/parts.tsx",
+      "src/registry/blocks/ai-chat-ui/types.ts",
     ],
   },
   {
@@ -590,6 +645,7 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/blocks/task-manager-block/task-card.tsx",
       "src/registry/blocks/task-manager-block/task-inspector-drawer.tsx",
       "src/registry/blocks/task-manager-block/task-list-view.tsx",
+      "src/registry/blocks/task-manager-block/task-manager-block-types.ts",
       "src/registry/blocks/task-manager-block/types.ts",
     ],
   },
@@ -638,6 +694,7 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/blocks/onboarding-flow-block/onboarding-flow-block.tsx",
       "src/registry/blocks/onboarding-flow-block/constants.ts",
       "src/registry/blocks/onboarding-flow-block/live-preview-pane.tsx",
+      "src/registry/blocks/onboarding-flow-block/onboarding-flow-block-constants.ts",
       "src/registry/blocks/onboarding-flow-block/provision-step.tsx",
       "src/registry/blocks/onboarding-flow-block/step-rail.tsx",
       "src/registry/blocks/onboarding-flow-block/team-step.tsx",
@@ -689,6 +746,8 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/blocks/inbox-workspace-block/inbox-workspace-block.tsx",
       "src/registry/blocks/inbox-workspace-block/constants.ts",
       "src/registry/blocks/inbox-workspace-block/inbox-list-pane.tsx",
+      "src/registry/blocks/inbox-workspace-block/parts.tsx",
+      "src/registry/blocks/inbox-workspace-block/thread-detail-pane-types.ts",
       "src/registry/blocks/inbox-workspace-block/thread-detail-pane.tsx",
       "src/registry/blocks/inbox-workspace-block/types.ts",
     ],
@@ -713,7 +772,10 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/blocks/calendar-schedule-block/calendar-rail.tsx",
       "src/registry/blocks/calendar-schedule-block/constants.ts",
       "src/registry/blocks/calendar-schedule-block/event-inspector-pane.tsx",
+      "src/registry/blocks/calendar-schedule-block/parts.tsx",
       "src/registry/blocks/calendar-schedule-block/quick-event-modal.tsx",
+      "src/registry/blocks/calendar-schedule-block/schedule-canvas-constants.ts",
+      "src/registry/blocks/calendar-schedule-block/schedule-canvas-types.ts",
       "src/registry/blocks/calendar-schedule-block/schedule-canvas.tsx",
       "src/registry/blocks/calendar-schedule-block/types.ts",
     ],
