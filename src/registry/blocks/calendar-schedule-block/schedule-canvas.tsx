@@ -63,41 +63,57 @@ const TRACK_SURFACE_CLASSES: Record<
     card: string;
     selected: string;
     time: string;
+    meta: string;
     pill: string;
+    ring: string;
   }
 > = {
   product: {
-    card: "bg-[#eff4ff] hover:bg-[#e6efff] dark:bg-[#1a2236] dark:hover:bg-[#1f2942]",
-    selected: "bg-[#e5eeff] ring-1 ring-[#2563eb]/45 dark:bg-[#222d47] dark:ring-0",
+    card: "bg-gradient-to-b from-[#f4f8ff] to-[#ebf2ff]/90 shadow-[0_1px_2px_rgba(15,23,42,0.045),inset_0_1px_0_rgba(255,255,255,0.85)] ring-1 ring-[#2563eb]/[0.13] hover:from-[#edf4ff] hover:to-[#e3ecff] hover:shadow-[0_3px_10px_-4px_rgba(37,99,235,0.18)] dark:bg-none dark:bg-[#182033] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:ring-0 dark:hover:bg-[#1e2840]",
+    selected:
+      "bg-gradient-to-b from-[#edf4ff] to-[#e2ecff] shadow-[0_4px_14px_-6px_rgba(37,99,235,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[#2563eb]/35 dark:bg-none dark:bg-[#212d47] dark:shadow-[0_6px_16px_-8px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(147,197,253,0.12)] dark:ring-0",
     time: "text-[#1d4ed8]/85 dark:text-[#93c5fd]/90",
-    pill: "bg-[#2563eb] text-white",
+    meta: "text-[#1e40af]/65 dark:text-[#93c5fd]/65",
+    pill: "bg-[#2563eb] text-white shadow-[0_1px_2px_rgba(37,99,235,0.3)]",
+    ring: "ring-[#ebf2ff] dark:ring-[#182033]",
   },
   engineering: {
-    card: "bg-[#ecfdf5] hover:bg-[#e1faee] dark:bg-[#152822] dark:hover:bg-[#19322a]",
-    selected: "bg-[#dcfce7] ring-1 ring-[#10b981]/45 dark:bg-[#1b382f] dark:ring-0",
+    card: "bg-gradient-to-b from-[#f1fdf7] to-[#e5f9ef]/90 shadow-[0_1px_2px_rgba(15,23,42,0.045),inset_0_1px_0_rgba(255,255,255,0.85)] ring-1 ring-[#10b981]/[0.15] hover:from-[#e8fbf1] hover:to-[#dbf6e8] hover:shadow-[0_3px_10px_-4px_rgba(16,185,129,0.18)] dark:bg-none dark:bg-[#14251f] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:ring-0 dark:hover:bg-[#182e27]",
+    selected:
+      "bg-gradient-to-b from-[#e7fbf0] to-[#daf6e7] shadow-[0_4px_14px_-6px_rgba(16,185,129,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[#10b981]/38 dark:bg-none dark:bg-[#1a342c] dark:shadow-[0_6px_16px_-8px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(110,231,183,0.12)] dark:ring-0",
     time: "text-[#047857]/85 dark:text-[#6ee7b7]/90",
-    pill: "bg-[#10b981] text-white",
+    meta: "text-[#065f46]/65 dark:text-[#6ee7b7]/65",
+    pill: "bg-[#10b981] text-white shadow-[0_1px_2px_rgba(16,185,129,0.3)]",
+    ring: "ring-[#e8f9f0] dark:ring-[#14251f]",
   },
   design: {
-    card: "bg-[#f5f0ff] hover:bg-[#eee6ff] dark:bg-[#221a35] dark:hover:bg-[#2a2042]",
-    selected: "bg-[#ebe2ff] ring-1 ring-[#7c3aed]/45 dark:bg-[#30244b] dark:ring-0",
+    card: "bg-gradient-to-b from-[#f8f5ff] to-[#f0eaff]/90 shadow-[0_1px_2px_rgba(15,23,42,0.045),inset_0_1px_0_rgba(255,255,255,0.85)] ring-1 ring-[#7c3aed]/[0.13] hover:from-[#f3edff] hover:to-[#e9e0ff] hover:shadow-[0_3px_10px_-4px_rgba(124,58,237,0.18)] dark:bg-none dark:bg-[#201933] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:ring-0 dark:hover:bg-[#271f3e]",
+    selected:
+      "bg-gradient-to-b from-[#f1eaff] to-[#e7dcff] shadow-[0_4px_14px_-6px_rgba(124,58,237,0.26),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[#7c3aed]/35 dark:bg-none dark:bg-[#2d2248] dark:shadow-[0_6px_16px_-8px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(196,181,253,0.12)] dark:ring-0",
     time: "text-[#6d28d9]/85 dark:text-[#c4b5fd]/90",
-    pill: "bg-[#7c3aed] text-white",
+    meta: "text-[#5b21b6]/65 dark:text-[#c4b5fd]/65",
+    pill: "bg-[#7c3aed] text-white shadow-[0_1px_2px_rgba(124,58,237,0.3)]",
+    ring: "ring-[#f0eaff] dark:ring-[#201933]",
   },
   personal: {
-    card: "bg-[#fff8eb] hover:bg-[#fef1d8] dark:bg-[#2a2216] dark:hover:bg-[#33291a]",
-    selected: "bg-[#fdecc8] ring-1 ring-[#d97706]/45 dark:bg-[#3a2e1d] dark:ring-0",
+    card: "bg-gradient-to-b from-[#fffaf0] to-[#fef2dc]/90 shadow-[0_1px_2px_rgba(15,23,42,0.045),inset_0_1px_0_rgba(255,255,255,0.85)] ring-1 ring-[#d97706]/[0.15] hover:from-[#fff5e2] hover:to-[#fdebd0] hover:shadow-[0_3px_10px_-4px_rgba(217,119,6,0.18)] dark:bg-none dark:bg-[#272015] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:ring-0 dark:hover:bg-[#302719]",
+    selected:
+      "bg-gradient-to-b from-[#fff4de] to-[#fce7c1] shadow-[0_4px_14px_-6px_rgba(217,119,6,0.26),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[#d97706]/38 dark:bg-none dark:bg-[#372c1c] dark:shadow-[0_6px_16px_-8px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(252,211,77,0.12)] dark:ring-0",
     time: "text-[#b45309]/85 dark:text-[#fcd34d]/90",
-    pill: "bg-[#d97706] text-white",
+    meta: "text-[#92400e]/65 dark:text-[#fcd34d]/65",
+    pill: "bg-[#d97706] text-white shadow-[0_1px_2px_rgba(217,119,6,0.3)]",
+    ring: "ring-[#fef2dc] dark:ring-[#272015]",
   },
 };
 
 function AvatarStack({
   attendees,
   max = 3,
+  ringClass = "ring-white dark:ring-[#16161b]",
 }: {
   attendees: CalendarAttendee[];
   max?: number;
+  ringClass?: string;
 }) {
   const shown = attendees.slice(0, max);
   const extra = Math.max(0, attendees.length - max);
@@ -111,21 +127,33 @@ function AvatarStack({
             src={person.avatar}
             alt={person.name}
             title={person.name}
-            className="size-4 rounded-full object-cover ring-[1.5px] ring-white dark:ring-[#16161b]"
+            loading="lazy"
+            className={cn(
+              "size-[18px] rounded-full object-cover ring-[1.5px]",
+              ringClass
+            )}
           />
         ) : (
           <span
             key={person.id}
             title={person.name}
             style={{ backgroundColor: person.tint }}
-            className="grid size-4 place-items-center rounded-full text-[7.5px] font-medium text-white ring-[1.5px] ring-white dark:ring-[#16161b]"
+            className={cn(
+              "grid size-[18px] place-items-center rounded-full text-[7.5px] font-medium text-white ring-[1.5px]",
+              ringClass
+            )}
           >
             {person.initials}
           </span>
         )
       )}
       {extra > 0 && (
-        <span className="grid size-4 place-items-center rounded-full bg-black/[0.08] text-[7.5px] font-medium text-foreground/80 ring-[1.5px] ring-white dark:bg-white/[0.12] dark:text-white/85 dark:ring-[#16161b]">
+        <span
+          className={cn(
+            "grid size-[18px] place-items-center rounded-full bg-black/[0.08] text-[7.5px] font-medium text-foreground/80 ring-[1.5px] dark:bg-white/[0.14] dark:text-white/85",
+            ringClass
+          )}
+        >
           +{extra}
         </span>
       )}
@@ -173,9 +201,9 @@ function WeekEventBlock({
   }, [isJustCreated, event.title, event.startHour, event.duration, track.color]);
 
   const topPx = (event.startHour - START_HOUR) * HOUR_HEIGHT + 2;
-  const heightPx = Math.max(30, event.duration * HOUR_HEIGHT - 4);
-  const isCompact = heightPx < 54;
-  const isSpacious = heightPx >= 64;
+  const heightPx = Math.max(36, event.duration * HOUR_HEIGHT - 4);
+  const isTight = heightPx < 62;
+  const showFooter = heightPx >= 64;
 
   return (
     <motion.div
@@ -196,45 +224,62 @@ function WeekEventBlock({
         if (interactive) onSelect(event);
       }}
       className={cn(
-        "group absolute inset-x-[3px] z-10 flex cursor-pointer flex-col justify-between overflow-hidden rounded-[7.5px] py-1.5 pr-1.5 pl-2.5 text-left transition-colors",
+        "group absolute inset-x-[3.5px] z-10 flex cursor-pointer flex-col justify-between overflow-hidden rounded-[8.5px] py-1.5 pr-2 pl-2.5 text-left transition-all duration-150",
         isSelected ? surface.selected : surface.card
       )}
     >
       {/* Crisp 2.5px Left Track Spine */}
       <span
         style={{ backgroundColor: track.color }}
-        className="pointer-events-none absolute inset-y-[5px] left-[3px] w-[2.5px] rounded-full"
+        className="pointer-events-none absolute inset-y-[5px] left-[3.5px] w-[2.5px] rounded-full opacity-90"
       />
 
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-1">
-          <p className="line-clamp-2 text-[10.5px] leading-[1.24] font-medium tracking-[-0.014em] text-foreground">
+          <p
+            className={cn(
+              "text-[10.5px] leading-[1.22] font-medium tracking-[-0.014em] text-foreground",
+              isTight ? "truncate" : "line-clamp-2"
+            )}
+          >
             {event.title}
           </p>
-          {event.isLive && (
+          {event.isLive ? (
             <span
               style={{ backgroundColor: track.color }}
               className="mt-0.5 size-1.5 shrink-0 rounded-full"
               title="Live now"
             />
+          ) : (
+            event.meetingUrl &&
+            isTight && (
+              <Video
+                className={cn("mt-0.5 size-2.5 shrink-0 opacity-65", surface.time)}
+                strokeWidth={2}
+              />
+            )
           )}
         </div>
-        {!isCompact && (
-          <p
-            className={cn(
-              "mt-0.5 truncate text-[9px] font-medium tabular-nums",
-              surface.time
-            )}
-          >
-            {formatTimeRange(event.startHour, event.duration)}
-          </p>
-        )}
+
+        {/* Always show crisp time range — even on 1h blocks */}
+        <p
+          className={cn(
+            "mt-0.5 truncate text-[9px] font-medium tabular-nums",
+            surface.time
+          )}
+        >
+          {formatTimeRange(event.startHour, event.duration)}
+        </p>
       </div>
 
-      {isSpacious && (
+      {showFooter && (
         <div className="mt-1 flex items-center justify-between gap-1">
-          <AvatarStack attendees={event.attendees} max={3} />
-          {event.isLive && event.meetingUrl && (
+          <AvatarStack
+            attendees={event.attendees}
+            max={3}
+            ringClass={surface.ring}
+          />
+          {event.isLive && event.meetingUrl ? (
             <button
               type="button"
               onClick={(e) => {
@@ -242,13 +287,22 @@ function WeekEventBlock({
                 if (interactive) onJoinCall(event);
               }}
               className={cn(
-                "inline-flex h-[18px] shrink-0 cursor-pointer items-center gap-0.5 rounded-[4.5px] px-1.5 text-[8.5px] font-medium transition-opacity hover:opacity-90",
+                "inline-flex h-[18px] shrink-0 cursor-pointer items-center gap-0.5 rounded-[5px] px-1.5 text-[8.5px] font-medium transition-opacity hover:opacity-90",
                 surface.pill
               )}
             >
               <Video className="size-2.5" strokeWidth={2.2} />
               <span>Join</span>
             </button>
+          ) : (
+            <span
+              className={cn(
+                "truncate text-[8.5px] font-medium",
+                surface.meta
+              )}
+            >
+              {event.meetingUrl ? "Meet" : "Focus"}
+            </span>
           )}
         </div>
       )}

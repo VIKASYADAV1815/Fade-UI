@@ -18,11 +18,11 @@ export const SPRING_SNAPPY = {
 export const OWNER_NAME = "Vikas Yadav";
 export const OWNER_EMAIL = "vikas@fadeui.com";
 export const OWNER_AVATAR =
-  "https://i.postimg.cc/3xgQH76g/Whats-App-Image-2026-02-19-at-8-23-43-PM.jpg";
+  "https://www.vikass.me/images/vikas-portrait.webp";
 
 export const START_HOUR = 9;
 export const END_HOUR = 17;
-export const HOUR_HEIGHT = 54;
+export const HOUR_HEIGHT = 58;
 export const HOURS = [9, 10, 11, 12, 13, 14, 15, 16];
 export const CURRENT_DAY_INDEX = 1; // Tue Dec 15
 export const CURRENT_TIME_HOUR = 11.33; // 11:20 AM
@@ -129,6 +129,8 @@ export const TEAM_ATTENDEES: Record<string, CalendarAttendee> = {
     name: "Elena Park",
     initials: "EP",
     role: "Design Lead",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces&auto=format&q=80",
     tint: "#7c3aed",
     accepted: true,
   },
@@ -137,6 +139,8 @@ export const TEAM_ATTENDEES: Record<string, CalendarAttendee> = {
     name: "Aarav Mehta",
     initials: "AM",
     role: "Infra Engineer",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&crop=faces&auto=format&q=80",
     tint: "#10b981",
     accepted: true,
   },
@@ -145,6 +149,8 @@ export const TEAM_ATTENDEES: Record<string, CalendarAttendee> = {
     name: "Rohan Kapoor",
     initials: "RK",
     role: "Product Ops",
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&crop=faces&auto=format&q=80",
     tint: "#d97706",
     accepted: true,
   },
@@ -153,6 +159,8 @@ export const TEAM_ATTENDEES: Record<string, CalendarAttendee> = {
     name: "Nadia Lin",
     initials: "NL",
     role: "Motion Craft",
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=96&h=96&fit=crop&crop=faces&auto=format&q=80",
     tint: "#0891b2",
     accepted: false,
   },

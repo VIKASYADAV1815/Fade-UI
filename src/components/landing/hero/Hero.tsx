@@ -334,19 +334,19 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[calc(100svh-56px)] w-full flex-col justify-between overflow-x-clip border-b border-black/[0.05] dark:border-white/[0.06]"
+      className="relative flex min-h-[calc(100svh-56px)] w-full flex-col justify-between overflow-x-clip border-b border-black/[0.05] bg-background lg:bg-[#f7f7f9]/70 dark:border-white/[0.06] dark:lg:bg-[#070709]"
     >
-      <div className="grid w-full flex-1 grid-cols-1 lg:grid-cols-[580px_minmax(0,1fr)] xl:grid-cols-[630px_minmax(0,1fr)] 2xl:grid-cols-[670px_minmax(0,1fr)]">
-        {/* LEFT COLUMN */}
-        <div className="relative z-20 flex flex-col bg-background lg:border-r lg:border-black/[0.065] lg:shadow-[18px_0_44px_-14px_rgba(15,23,42,0.09),3px_0_10px_-3px_rgba(15,23,42,0.045)] dark:lg:border-white/[0.075] dark:lg:shadow-[22px_0_52px_-12px_rgba(0,0,0,0.75)]">
+      <div className="grid w-full flex-1 grid-cols-1 lg:grid-cols-[555px_minmax(0,1fr)] xl:grid-cols-[595px_minmax(0,1fr)] 2xl:grid-cols-[640px_minmax(0,1fr)]">
+        {/* LEFT COLUMN — Subtle Right-Side Curve on Desktop Division */}
+        <div className="relative z-20 flex flex-col overflow-hidden bg-background lg:rounded-r-[20px] lg:border-r lg:border-black/[0.065] lg:shadow-[18px_0_44px_-14px_rgba(15,23,42,0.09),3px_0_10px_-3px_rgba(15,23,42,0.045)] dark:lg:border-white/[0.075] dark:lg:shadow-[22px_0_52px_-12px_rgba(0,0,0,0.75)]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-4 z-10 w-px bg-black/[0.045] sm:left-6 dark:bg-white/[0.06]"
+            className="pointer-events-none absolute inset-y-0 left-6 z-10 hidden w-px bg-black/[0.045] sm:block dark:bg-white/[0.06]"
           />
 
-          <div className="grid grid-cols-[16px_1fr] sm:grid-cols-[24px_1fr]">
-            <div className="h-5 sm:h-7" />
-            <div className="h-5 sm:h-7" />
+          <div className="grid grid-cols-1 sm:grid-cols-[24px_1fr]">
+            <div className="hidden h-7 sm:block" />
+            <div className="h-3 sm:h-7" />
           </div>
           <ThinGridRule />
 
@@ -355,24 +355,26 @@ export function Hero() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="grid grid-cols-[16px_minmax(0,1fr)_auto] items-stretch sm:grid-cols-[24px_minmax(0,1fr)_auto]"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch sm:grid-cols-[24px_minmax(0,1fr)_auto]"
           >
-            <div />
-            <div className="flex items-center border-r border-black/[0.045] px-4 py-2.5 sm:px-6 dark:border-white/[0.06]">
+            <div className="hidden sm:block" />
+            <div className="flex min-w-0 items-center border-r border-black/[0.045] px-4 py-2.5 sm:px-6 dark:border-white/[0.06]">
               <button
                 type="button"
                 onClick={() => {
                   playSound("morph");
                   setSpotlightOpen(true);
                 }}
-                className="group inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left text-[11.5px] text-muted-foreground transition-colors hover:text-foreground"
+                className="group inline-flex min-w-0 cursor-pointer items-center gap-2 text-left text-[11.5px] text-muted-foreground transition-colors hover:text-foreground sm:gap-2.5"
               >
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2563eb]/10 px-2 py-[2px] text-[9.5px] font-semibold text-[#2563eb] ring-1 ring-[#2563eb]/20">
                   <span className="size-1.5 rounded-full bg-[#2563eb]" />
                   New
                 </span>
                 <span className="truncate">Shadcn Registry &amp; MCP ready</span>
-                <AgentIconStack items={["cursor", "claude", "antigravity"]} size="md" />
+                <span className="hidden sm:inline-flex">
+                  <AgentIconStack items={["cursor", "claude", "antigravity"]} size="md" />
+                </span>
                 <ArrowUpRight className="size-3 shrink-0 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
               </button>
             </div>
@@ -382,7 +384,7 @@ export function Hero() {
                 playSound("tick");
                 setSpotlightOpen(true);
               }}
-              className="group flex cursor-pointer items-center gap-1.5 px-3.5 py-2.5 text-[11px] font-medium text-faint-foreground transition-colors hover:text-foreground sm:px-5"
+              className="group flex shrink-0 cursor-pointer items-center gap-1.5 px-3.5 py-2.5 text-[11px] font-medium text-faint-foreground transition-colors hover:text-foreground sm:px-5"
             >
               <span className="rounded-[5px] bg-tile px-1.5 py-[1px] text-[10px] font-medium text-muted-foreground ring-1 ring-black/[0.05] transition-colors group-hover:text-foreground dark:ring-white/[0.08]">
                 ⌘K
@@ -397,13 +399,13 @@ export function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, delay: 0.05, ease: EASE_OUT_EXPO }}
-            className="grid grid-cols-[16px_1fr] sm:grid-cols-[24px_1fr]"
+            className="grid grid-cols-1 sm:grid-cols-[24px_1fr]"
           >
-            <div />
-            <div className="relative overflow-hidden px-4 py-9 sm:px-6 sm:py-11">
+            <div className="hidden sm:block" />
+            <div className="relative overflow-hidden px-4 py-7 sm:px-6 sm:py-11">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-2 right-0 h-[210px] w-[300px]"
+                className="pointer-events-none absolute -top-2 right-0 h-[180px] w-[220px] sm:h-[210px] sm:w-[300px]"
                 style={{
                   backgroundImage:
                     "radial-gradient(circle at 1.5px 1.5px, rgba(37, 99, 235, 0.24) 1.15px, transparent 0)",
@@ -415,12 +417,12 @@ export function Hero() {
                 }}
               />
 
-              <h1 className="relative z-10 max-w-[540px] text-balance text-[34px] font-medium leading-[1.06] tracking-[-0.036em] text-foreground sm:text-[44px] xl:text-[48px]">
+              <h1 className="relative z-10 max-w-[540px] text-balance text-[30px] font-medium leading-[1.08] tracking-[-0.034em] text-foreground sm:text-[44px] sm:leading-[1.06] xl:text-[48px]">
                 Craft fluid interfaces{" "}
                 <span className="text-muted-foreground/85">that fade with precision.</span>
               </h1>
 
-              <p className="relative z-10 mt-4 max-w-[490px] text-balance text-[13.5px] font-normal leading-[1.64] text-muted-foreground sm:text-[14.5px]">
+              <p className="relative z-10 mt-3.5 max-w-[490px] text-balance text-[13px] font-normal leading-[1.62] text-muted-foreground sm:mt-4 sm:text-[14.5px] sm:leading-[1.64]">
                 Apple-grade React components, branching AI workflows, and living product blocks —
                 engineered with silky blur-fades, vapor dissolve, and micro-acoustics. Copy source
                 straight in with shadcn CLI or MCP.
@@ -434,16 +436,27 @@ export function Hero() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="grid grid-cols-[16px_1fr] sm:grid-cols-[24px_auto_auto_minmax(0,1fr)]"
+            className="grid grid-cols-1 sm:grid-cols-[24px_auto_auto_minmax(0,1fr)]"
           >
             <div className="hidden sm:block" />
-            <div className="flex flex-wrap items-center gap-3 px-4 py-4 sm:hidden">
-              <TactileButton withArrow href="/library">
-                Explore Library
-              </TactileButton>
-              <TactileButton variant="secondary" withArrow href="/components">
-                Components
-              </TactileButton>
+            <div className="flex flex-col gap-2.5 px-4 py-4 sm:hidden">
+              <div className="grid grid-cols-2 gap-2.5">
+                <TactileButton withArrow href="/library" className="w-full justify-center">
+                  Explore Library
+                </TactileButton>
+                <TactileButton
+                  variant="secondary"
+                  withArrow
+                  href="/components"
+                  className="w-full justify-center"
+                >
+                  Components
+                </TactileButton>
+              </div>
+              <div className="flex items-center justify-between pt-0.5 text-[11px] text-muted-foreground">
+                <span className="font-medium text-foreground/85">Own the source</span>
+                <span>React 19 · Tailwind v4 · MIT</span>
+              </div>
             </div>
 
             <div className="hidden items-center justify-center border-r border-black/[0.045] px-5 py-4.5 sm:flex dark:border-white/[0.06]">
@@ -474,12 +487,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.14, ease: EASE_OUT_EXPO }}
-            className="grid grid-cols-[16px_1fr] sm:grid-cols-[24px_1fr_auto_1fr]"
+            className="grid grid-cols-1 sm:grid-cols-[24px_1fr_auto_1fr]"
           >
-            <div />
             <div className="hidden sm:block" />
-            <div className="px-4 py-4.5 sm:border-x sm:border-black/[0.045] sm:px-6 dark:sm:border-white/[0.06]">
-              <div className="relative w-full sm:w-[418px]">
+            <div className="hidden sm:block" />
+            <div className="px-4 py-4 sm:border-x sm:border-black/[0.045] sm:px-6 sm:py-4.5 dark:sm:border-white/[0.06]">
+              <div className="relative mx-auto w-full max-w-[418px] sm:mx-0 sm:w-[418px]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-4 -bottom-1.5 h-5 rounded-[16px] bg-black/[0.04] blur-[6px] dark:bg-black/60"
@@ -496,9 +509,9 @@ export function Hero() {
                         copyCli();
                       }
                     }}
-                    className="group flex cursor-pointer items-center justify-between gap-2.5 rounded-[14px] bg-surface px-3 py-2 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_6px_16px_-8px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05] transition-all duration-150 hover:ring-black/[0.09] active:scale-[0.996] dark:bg-[#1c1c1f] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] dark:ring-white/[0.08]"
+                    className="group flex cursor-pointer items-center justify-between gap-2 rounded-[14px] bg-surface px-3 py-2 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_6px_16px_-8px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05] transition-all duration-150 hover:ring-black/[0.09] active:scale-[0.996] dark:bg-[#1c1c1f] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] dark:ring-white/[0.08]"
                   >
-                    <div className="flex min-w-0 items-center gap-2 text-[12px] font-normal">
+                    <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-normal sm:gap-2 sm:text-[12px]">
                       <span className="select-none font-medium text-[#2563eb]">$</span>
                       <span className="truncate tracking-[-0.008em]">
                         <span className="text-muted-foreground">{cli.runner} </span>
@@ -547,7 +560,7 @@ export function Hero() {
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 px-2 py-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5">
                     <LayoutGroup id="hero-pm-switch">
                       <div className="inline-flex items-center gap-0.5 rounded-[8px] bg-black/[0.035] p-0.5 dark:bg-white/[0.04]">
                         {(["npx", "pnpm", "bun"] as const).map((key) => {
@@ -580,8 +593,8 @@ export function Hero() {
                       </div>
                     </LayoutGroup>
 
-                    <div className="inline-flex items-center gap-2 pr-0.5 text-[10.5px] text-faint-foreground">
-                      <span>Works with</span>
+                    <div className="inline-flex items-center gap-1.5 pr-0.5 text-[10.5px] text-faint-foreground sm:gap-2">
+                      <span className="hidden sm:inline">Works with</span>
                       <AgentIconStack
                         items={["cursor", "claude", "antigravity", "gemini"]}
                         size="sm"
@@ -600,9 +613,9 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.2, ease: EASE_OUT_EXPO }}
-            className="grid grid-cols-[16px_1fr] sm:grid-cols-[24px_repeat(4,minmax(0,1fr))]"
+            className="grid grid-cols-1 sm:grid-cols-[24px_repeat(4,minmax(0,1fr))]"
           >
-            <div />
+            <div className="hidden sm:block" />
             <div className="grid grid-cols-2 sm:hidden">
               {metrics.map((metric, i) => (
                 <div
@@ -643,11 +656,11 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45, delay: 0.24, ease: EASE_OUT_EXPO }}
-            className="grid flex-1 grid-cols-[16px_1fr] sm:grid-cols-[24px_1fr]"
+            className="grid flex-1 grid-cols-1 sm:grid-cols-[24px_1fr]"
           >
-            <div />
+            <div className="hidden sm:block" />
             <div className="flex flex-col">
-              <div className="border-b border-black/[0.045] px-4 py-2.5 text-center text-[13px] font-medium tracking-[-0.015em] text-muted-foreground sm:px-5 dark:border-white/[0.06]">
+              <div className="border-b border-black/[0.045] px-4 py-2.5 text-center text-[12.5px] font-medium tracking-[-0.015em] text-muted-foreground sm:px-5 sm:text-[13px] dark:border-white/[0.06]">
                 Supported by
               </div>
 
@@ -655,7 +668,7 @@ export function Hero() {
                 {SUPPORTERS.map((partner, idx) => (
                   <div
                     key={partner.name}
-                    className={`group/sup flex items-center justify-center gap-2 px-3 py-4 text-foreground/60 transition-colors duration-200 hover:bg-black/[0.012] hover:text-foreground dark:hover:bg-white/[0.016] ${
+                    className={`group/sup flex items-center justify-center gap-2 px-3 py-3.5 text-foreground/60 transition-colors duration-200 hover:bg-black/[0.012] hover:text-foreground sm:py-4 dark:hover:bg-white/[0.016] ${
                       idx % 2 === 0
                         ? "border-r border-black/[0.045] dark:border-white/[0.06]"
                         : ""
@@ -680,7 +693,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* RIGHT COLUMN — Draggable Dotted Architectural Showcase */}
+        {/* RIGHT COLUMN — Compact Upward Auto-Scrolling Real-Component Bento Wall */}
         <HeroSteppedTrail />
       </div>
     </section>

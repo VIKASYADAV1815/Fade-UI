@@ -178,6 +178,8 @@ export function CurvatureBeam({
 
     const startTime = performance.now() + delayMs;
     let rafId = 0;
+    let isVisible = true;
+    let disposed = false;
 
     const hideBeam = () => {
       outerPolyRef.current?.setAttribute("d", "");
@@ -186,6 +188,10 @@ export function CurvatureBeam({
     };
 
     const tick = (now: number) => {
+      if (disposed || !isVisible) {
+        rafId = 0;
+        return;
+      }
       const elapsed = now - startTime;
       if (elapsed < 0) {
         hideBeam();
@@ -313,12 +319,44 @@ export function CurvatureBeam({
         headDotRef.current.setAttribute("opacity", (headVisible * 0.95).toFixed(3));
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (!disposed && isVisible) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (!disposed && isVisible && rafId === 0) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    let io: IntersectionObserver | null = null;
+    const observeTarget = pathEl.ownerSVGElement ?? pathEl;
+    if (typeof IntersectionObserver !== "undefined" && observeTarget) {
+      io = new IntersectionObserver(
+        (entries) => {
+          const nextVis = entries[0]?.isIntersecting ?? true;
+          if (nextVis === isVisible) return;
+          isVisible = nextVis;
+          if (isVisible) {
+            startLoop();
+          } else if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { rootMargin: "100px 0px" }
+      );
+      io.observe(observeTarget);
+    }
+
+    startLoop();
     return () => {
-      window.cancelAnimationFrame(rafId);
+      disposed = true;
+      io?.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [d, duration, delay, repeatDelay, repeat, emphasized, curveSlowdown, tailLength]);
 

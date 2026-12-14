@@ -29,7 +29,7 @@ import { FindMy } from './find-my'
 import { Navigation } from './navigation'
 import { Calling } from './calling'
 
-type IslandState =
+export type IslandState =
   | 'idle'
   | 'airdrop'
   | 'timer'
@@ -46,75 +46,109 @@ type IslandState =
 interface DynamicIslandProps {
   className?: string
   defaultState?: IslandState
+  /** Optional external state for smooth programmatic morphing without remounting */
+  controlledState?: IslandState
+  /** Hide the side activity control deck for compact showcase tiles */
+  hideControls?: boolean
   soundEnabled?: boolean
+}
+
+function getIslandGeometry(
+  state: IslandState,
+  navStep: 0 | 1 | 2,
+): { width: number; height: number; borderRadius: number } {
+  switch (state) {
+    case 'idle':
+      return { width: 120, height: 36, borderRadius: 24 }
+    case 'airdrop':
+      return { width: 320, height: 160, borderRadius: 34 }
+    case 'airdrop-mini':
+      return { width: 220, height: 40, borderRadius: 24 }
+    case 'find-my':
+      return { width: 240, height: 40, borderRadius: 24 }
+    case 'timer':
+      return { width: 240, height: 48, borderRadius: 26 }
+    case 'ring':
+    case 'silent':
+    case 'call':
+    case 'record':
+      return { width: 204, height: 40, borderRadius: 24 }
+    case 'calling':
+      return { width: 356, height: 84, borderRadius: 42 }
+    case 'music':
+      return { width: 340, height: 180, borderRadius: 44 }
+    case 'navigation':
+      return navStep === 0
+        ? { width: 208, height: 42, borderRadius: 24 }
+        : { width: 340, height: 160, borderRadius: 42 }
+  }
 }
 
 export default function DynamicIsland({
   className,
   defaultState = 'idle',
+  controlledState,
+  hideControls = false,
   soundEnabled = true,
 }: DynamicIslandProps) {
   const deckId = useId()
-  const [state, setState] = useState<IslandState>(defaultState)
+  const [internalState, setInternalState] = useState<IslandState>(defaultState)
   const [navStep, setNavStep] = useState<0 | 1 | 2>(0)
+
+  const state = controlledState ?? internalState
 
   const selectState = (next: IslandState) => {
     if (soundEnabled) playSound('tick')
-    setState(next)
+    setInternalState(next)
   }
 
   React.useEffect(() => {
     if (state === 'navigation') {
+      setNavStep(1)
       const interval = setInterval(() => {
         setNavStep((prev) => ((prev + 1) % 3) as 0 | 1 | 2)
-      }, 2000)
+      }, 1900)
       return () => clearInterval(interval)
     } else {
       setNavStep(0)
     }
   }, [state])
 
+  const geometry = getIslandGeometry(state, navStep)
+
   return (
     <div
       className={cn(
-        'relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden bg-transparent px-4 py-5 font-sans md:flex-row md:gap-8',
+        'relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden bg-transparent font-sans',
+        hideControls ? 'px-2 py-2' : 'px-4 py-5 md:flex-row md:gap-8',
         className,
       )}
     >
-      {/* --- LEFT: DYNAMIC ISLAND DISPLAY --- */}
-      <div className="flex w-full max-w-[390px] flex-1 flex-col items-center justify-center">
-        <div className="relative flex min-h-[190px] w-full items-center justify-center">
+      {/* --- LEFT: DYNAMIC ISLAND DISPLAY (True Numeric Spring Morph — 120fps even under CSS scale!) --- */}
+      <div className="flex w-full max-w-[380px] flex-1 flex-col items-center justify-center">
+        <div className="relative flex min-h-[192px] w-full items-center justify-center">
           <motion.div
-            layout
+            initial={false}
+            animate={{
+              width: geometry.width,
+              height: geometry.height,
+              borderRadius: geometry.borderRadius,
+            }}
             transition={{
               type: 'spring',
-              stiffness: 310,
-              damping: 27,
-              mass: 0.92,
+              stiffness: 330,
+              damping: 28,
+              mass: 0.85,
             }}
-            className={cn(
-              'relative z-50 flex items-center justify-center overflow-hidden rounded-[32px] bg-black text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] dark:shadow-none',
-              state === 'idle' ? 'h-[36px] w-[120px] rounded-[24px]' : '',
-              state === 'airdrop' ? 'h-[160px] w-[320px] rounded-[32px]' : '',
-              state === 'airdrop-mini' ? 'h-[40px] w-[220px] rounded-[24px]' : '',
-              state === 'find-my' ? 'h-[40px] w-[240px] rounded-[24px]' : '',
-              state === 'timer' ? 'h-[48px] w-[240px] rounded-[24px]' : '',
-              state === 'ring' || state === 'silent' ? 'h-[40px] w-[200px] rounded-[24px]' : '',
-              state === 'call' ? 'h-[40px] w-[200px] rounded-[24px]' : '',
-              state === 'calling' ? 'h-[84px] w-[370px] rounded-[42px]' : '',
-              state === 'record' ? 'h-[40px] w-[200px] rounded-[24px]' : '',
-              state === 'music' ? 'h-[180px] w-[340px] rounded-[44px]' : '',
-              state === 'navigation' && navStep === 0 ? 'h-[40px] w-[200px] rounded-[24px]' : '',
-              state === 'navigation' && navStep !== 0 ? 'h-[160px] w-[340px] rounded-[44px]' : '',
-            )}
+            className="relative z-50 flex items-center justify-center overflow-hidden bg-black text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] will-change-[width,height,border-radius] dark:shadow-none"
           >
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={state === 'ring' || state === 'silent' ? `ring-${state}` : state}
-                initial={{ opacity: 0, scale: 0.92, filter: 'blur(6px)' }}
+                initial={{ opacity: 0, scale: 0.88, filter: 'blur(7px)' }}
                 animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.94, filter: 'blur(5px)' }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, scale: 0.9, filter: 'blur(6px)' }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full"
               >
                 {state === 'idle' && <div className="h-full w-full" />}
@@ -136,7 +170,8 @@ export default function DynamicIsland({
         </div>
       </div>
 
-      {/* --- RIGHT: EXACT SLIM ACTIVITY PILL DOCK (Unchanged UI, Positioned on Right) --- */}
+      {/* --- RIGHT: EXACT SLIM ACTIVITY PILL DOCK --- */}
+      {!hideControls && (
       <div className="relative z-40 grid w-full max-w-[216px] shrink-0 grid-cols-2 gap-1 rounded-[14px] border border-black/[0.075] bg-black/[0.03] p-1.5 backdrop-blur-xl dark:border-transparent dark:bg-[#141416]">
         {(
           [
@@ -164,6 +199,7 @@ export default function DynamicIsland({
           />
         ))}
       </div>
+      )}
     </div>
   )
 }

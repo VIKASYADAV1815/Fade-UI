@@ -329,11 +329,24 @@
     will-change: transform;
   }
 
+  .hero-bento-stream {
+    animation: bento-endless-up 52s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
   .bento-carousel-group:hover .bento-track-col-a,
   .bento-carousel-group:hover .bento-track-col-b,
   .bento-carousel-group:hover .bento-track-col-c,
   .bento-carousel-group:hover .hero-trail-track {
     animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bento-stream {
+      animation: none;
+    }
   }
 
   /* ==========================================================================
