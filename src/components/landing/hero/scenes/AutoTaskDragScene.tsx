@@ -83,21 +83,21 @@ export function AutoTaskDragScene() {
 
   const cursor =
     phase === "idle"
-      ? { x: 18, y: 42, clicking: false, visible: true }
+      ? { x: 18, y: 27, clicking: false, visible: true }
       : phase === "grab"
-        ? { x: 19, y: 40, clicking: true, visible: true }
+        ? { x: 19, y: 26, clicking: true, visible: true }
         : phase === "drag"
-          ? { x: 52, y: 36, clicking: true, visible: true }
+          ? { x: 52, y: 24, clicking: true, visible: true }
           : phase === "drop"
-            ? { x: 52, y: 38, clicking: false, visible: true }
+            ? { x: 52, y: 25, clicking: false, visible: true }
             : phase === "dissolve"
-              ? { x: 92, y: 37, clicking: true, visible: true }
-              : { x: 90, y: 44, clicking: false, visible: false };
+              ? { x: 92, y: 24, clicking: true, visible: true }
+              : { x: 90, y: 29, clicking: false, visible: false };
 
   return (
     <div
       ref={rootRef}
-      className="relative flex h-[244px] w-full flex-col justify-between overflow-hidden bg-[#f2f3f5] p-3 font-sans text-foreground antialiased dark:bg-[#0d0d10]"
+      className="relative flex h-[360px] w-full sm:h-[392px] flex-col justify-between overflow-hidden bg-[#f2f3f5] p-3 font-sans text-foreground antialiased dark:bg-[#0d0d10]"
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between px-0.5">
@@ -363,11 +363,11 @@ export function AutoTaskDragScene() {
         <AnimatePresence>
           {isDragging && (
             <motion.div
-              initial={{ left: "2%", top: "17%", scale: 1, opacity: 0.96 }}
+              initial={{ left: "2%", top: "9.8%", scale: 1, opacity: 0.96 }}
               animate={
                 phase === "drag"
-                  ? { left: "35.5%", top: "14%", scale: 1.045, opacity: 1 }
-                  : { left: "2%", top: "15%", scale: 1.035, opacity: 1 }
+                  ? { left: "35.5%", top: "8%", scale: 1.045, opacity: 1 }
+                  : { left: "2%", top: "8.6%", scale: 1.035, opacity: 1 }
               }
               exit={{ opacity: 0, transition: { duration: 0.06 } }}
               transition={{ duration: 0.92, ease: SILK_EASE }}

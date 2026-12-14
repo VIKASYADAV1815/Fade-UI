@@ -35,9 +35,9 @@ function HeroDynamicIslandCard() {
   return (
     <div
       ref={wrapRef}
-      className="flex h-[212px] w-full items-center justify-center overflow-hidden"
+      className="flex h-[248px] w-full items-center justify-center overflow-hidden sm:h-[268px]"
     >
-      <div className="pointer-events-none flex origin-center scale-[0.84] select-none items-center justify-center sm:scale-[0.78] xl:scale-[0.88] 2xl:scale-[0.94]">
+      <div className="pointer-events-none flex origin-center scale-[0.88] select-none items-center justify-center sm:scale-[0.84] xl:scale-[0.94] 2xl:scale-100">
         <DynamicIsland
           controlledState={ISLAND_SEQUENCE[step]}
           hideControls

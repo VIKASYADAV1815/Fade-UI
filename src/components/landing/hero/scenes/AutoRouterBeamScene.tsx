@@ -59,9 +59,9 @@ export function AutoRouterBeamScene() {
   return (
     <div
       ref={rootRef}
-      className="relative flex h-[212px] w-full flex-col justify-between overflow-hidden bg-[#f2f3f5] p-3 font-sans text-foreground antialiased dark:bg-[#0d0d10]"
+      className="relative flex h-[284px] w-full flex-col justify-between overflow-hidden bg-[#f2f3f5] p-4 font-sans text-foreground antialiased sm:h-[308px] dark:bg-[#0d0d10]"
     >
-      <div className="flex items-center justify-between px-0.5 text-[10px]">
+      <div className="flex items-center justify-between px-0.5 text-[11px]">
         <span className="font-medium tracking-[-0.015em] text-foreground">
           Context Router{" "}
           <span className="ml-1 font-normal text-muted-foreground tabular-nums">
@@ -73,9 +73,9 @@ export function AutoRouterBeamScene() {
         </span>
       </div>
 
-      <div className="grid flex-1 grid-cols-[minmax(0,1fr)_88px_minmax(0,1.25fr)] items-center gap-0 pt-1">
+      <div className="grid flex-1 grid-cols-[minmax(0,1fr)_96px_minmax(0,1.25fr)] items-center gap-0 pt-2">
         {/* Left Source Cards */}
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2.5">
           {SOURCES.map((src, idx) => {
             const Icon = src.icon;
             const isEmphasized = idx === activeIdx;
@@ -86,24 +86,24 @@ export function AutoRouterBeamScene() {
                   scale: isEmphasized ? 1.015 : 1,
                 }}
                 transition={{ duration: 0.25, ease: SILK_EASE }}
-                className={`flex items-center justify-between gap-1.5 rounded-[8px] px-2 py-1.5 transition-colors ${
+                className={`flex items-center justify-between gap-2 rounded-[9px] px-2.5 py-2 transition-colors ${
                   isEmphasized
                     ? "bg-white shadow-[0_2px_8px_-3px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.06] dark:bg-[#1c1c25] dark:shadow-none dark:ring-0"
                     : "bg-white/70 ring-1 ring-black/[0.035] dark:bg-[#15151b] dark:ring-0"
                 }`}
               >
-                <div className="flex min-w-0 items-center gap-1.5">
+                <div className="flex min-w-0 items-center gap-2">
                   <span
                     style={{ backgroundColor: `${src.color}18`, color: src.color }}
-                    className="grid size-5 shrink-0 place-items-center rounded-[5.5px]"
+                    className="grid size-6 shrink-0 place-items-center rounded-[6.5px]"
                   >
-                    <Icon className="size-3" strokeWidth={2} />
+                    <Icon className="size-3.5" strokeWidth={2} />
                   </span>
-                  <div className="min-w-0 leading-[1.18]">
-                    <p className="truncate text-[10px] font-medium">
+                  <div className="min-w-0 leading-[1.2]">
+                    <p className="truncate text-[11px] font-medium">
                       {src.label}
                     </p>
-                    <p className="truncate text-[8.5px] text-muted-foreground tabular-nums">
+                    <p className="truncate text-[9.5px] text-muted-foreground tabular-nums">
                       {src.meta}
                     </p>
                   </div>
@@ -114,7 +114,7 @@ export function AutoRouterBeamScene() {
                       ? { backgroundColor: src.color, color: "#fff" }
                       : undefined
                   }
-                  className={`grid size-4 shrink-0 place-items-center rounded-[4px] text-[8.5px] font-medium tabular-nums transition-colors ${
+                  className={`grid size-4.5 shrink-0 place-items-center rounded-[4.5px] text-[9px] font-medium tabular-nums transition-colors ${
                     !isEmphasized
                       ? "bg-black/[0.045] text-muted-foreground dark:bg-white/[0.07]"
                       : ""
@@ -130,7 +130,7 @@ export function AutoRouterBeamScene() {
         {/* Center Tapered Curvature Beams */}
         <svg
           viewBox="0 0 108 168"
-          className="h-[158px] w-full overflow-visible"
+          className="h-[208px] w-full overflow-visible"
           fill="none"
           aria-hidden="true"
         >
@@ -157,21 +157,21 @@ export function AutoRouterBeamScene() {
         </svg>
 
         {/* Right Grounded Synthesis Sheet */}
-        <div className="flex h-[156px] flex-col justify-between rounded-[10px] bg-white p-2.5 shadow-[0_1px_3px_rgba(15,23,42,0.045)] ring-1 ring-black/[0.05] dark:bg-[#16161c] dark:shadow-none dark:ring-0">
+        <div className="flex h-[206px] flex-col justify-between rounded-[11px] bg-white p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.045)] ring-1 ring-black/[0.05] dark:bg-[#16161c] dark:shadow-none dark:ring-0">
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-medium text-foreground">
+              <span className="text-[11px] font-medium text-foreground">
                 Grounded synthesis
               </span>
               <span
                 style={{ color: active.color }}
-                className="text-[9px] font-medium tabular-nums"
+                className="text-[9.5px] font-medium tabular-nums"
               >
                 cite [{active.num}]
               </span>
             </div>
 
-            <div className="mt-2 space-y-1.5 text-[10px] leading-[1.42] text-muted-foreground">
+            <div className="mt-2.5 space-y-2 text-[11px] leading-[1.48] text-muted-foreground">
               <p className="text-foreground/90">
                 <span className="font-medium text-foreground">
                   CSP nonce + KV TTL
@@ -182,18 +182,18 @@ export function AutoRouterBeamScene() {
                     backgroundColor: `${active.color}18`,
                     color: active.color,
                   }}
-                  className="rounded-[3.5px] px-1 py-[0.5px] font-medium"
+                  className="rounded-[4px] px-1.5 py-[1px] font-medium"
                 >
                   {active.label}
                 </span>
               </p>
-              <p className="line-clamp-2 text-[9.5px]">
-                Warm edge cache keeps Frankfurt p99 under 24ms with zero table lock.
+              <p className="text-[10.5px] leading-[1.48]">
+                Warm edge cache keeps Frankfurt p99 under 24ms with zero table lock across regional edge nodes.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-black/[0.045] pt-1.5 text-[9px] text-muted-foreground tabular-nums dark:border-white/[0.05]">
+          <div className="flex items-center justify-between border-t border-black/[0.045] pt-2 text-[9.5px] text-muted-foreground tabular-nums dark:border-white/[0.05]">
             <span>9.4k tokens</span>
             <span className="font-medium text-foreground/80">142ms</span>
           </div>

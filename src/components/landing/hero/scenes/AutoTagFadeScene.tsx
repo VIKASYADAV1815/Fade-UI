@@ -127,7 +127,7 @@ export function AutoTagFadeScene() {
   return (
     <div
       ref={rootRef}
-      className="relative flex h-[212px] w-full flex-col justify-center overflow-hidden px-4 py-4 font-sans text-foreground antialiased"
+      className="relative flex h-[248px] w-full flex-col justify-center overflow-hidden px-5 py-5 font-sans text-foreground antialiased sm:h-[268px]"
     >
       <div className="mx-auto w-full max-w-[310px]">
         <div className="mb-2 flex items-center justify-between px-1 text-[10px] font-medium text-muted-foreground">

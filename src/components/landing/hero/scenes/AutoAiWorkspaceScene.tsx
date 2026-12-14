@@ -120,15 +120,15 @@ export function AutoAiWorkspaceScene() {
   const sent = phase === "thinking" || phase === "streaming" || phase === "done";
   const cursorPos =
     phase === "typing"
-      ? { x: 64, y: 84, clicking: false }
+      ? { x: 64, y: 91, clicking: false }
       : phase === "clicking"
-        ? { x: 92.5, y: 84, clicking: true }
+        ? { x: 92.5, y: 91, clicking: true }
         : { x: 82, y: 42, clicking: false };
 
   return (
     <div
       ref={rootRef}
-      className="relative grid h-[272px] w-full grid-cols-1 overflow-hidden bg-[#f2f3f5] font-sans text-foreground antialiased sm:grid-cols-[164px_1fr] dark:bg-[#0d0d10]"
+      className="relative grid h-[380px] w-full sm:h-[420px] grid-cols-1 overflow-hidden bg-[#f2f3f5] font-sans text-foreground antialiased sm:grid-cols-[164px_1fr] dark:bg-[#0d0d10]"
     >
       {/* Left Recessed Rail (Exact AI Workspace Signature) */}
       <div className="hidden flex-col justify-between px-2 py-2.5 sm:flex">

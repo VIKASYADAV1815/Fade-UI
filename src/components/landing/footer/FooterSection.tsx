@@ -745,18 +745,18 @@ export function FooterSection() {
             }}
           />
 
-          {/* Monumental Blended Fading Wordmark Resting Right Along Bottom Water Edge */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center overflow-hidden pb-1.5 select-none sm:pb-2.5">
+          {/* Monumental Blended Fading Wordmark Flush Along Exact Bottom Edge */}
+          <div className="pointer-events-none absolute inset-x-0 -bottom-1 z-20 flex justify-center overflow-hidden select-none sm:-bottom-1.5">
             <span
-              className="text-[48px] font-medium leading-[0.86] tracking-[-0.045em] text-[#1d429e]/42 sm:text-[68px] md:text-[88px] lg:text-[106px] dark:text-[#cfe0ff]/48"
+              className="text-[40px] font-medium leading-[0.8] tracking-[-0.04em] text-[#173a96]/82 drop-shadow-[0_1px_14px_rgba(248,248,248,0.9)] sm:text-[54px] md:text-[68px] lg:text-[84px] dark:text-[#e6efff]/86 dark:drop-shadow-[0_2px_22px_rgba(6,8,14,0.92)]"
               style={{
                 maskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.12) 92%, transparent 100%)",
+                  "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 46%, rgba(0,0,0,0.44) 82%, rgba(0,0,0,0.14) 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.12) 92%, transparent 100%)",
+                  "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 46%, rgba(0,0,0,0.44) 82%, rgba(0,0,0,0.14) 100%)",
               }}
             >
-              Fade<span className="ml-[0.06em] font-normal opacity-70">UI</span>
+              Fade<span className="ml-[0.05em] font-normal opacity-80">UI</span>
             </span>
           </div>
         </div>

@@ -32,7 +32,7 @@ export function AutoCalendarSlotScene() {
   const [auraStamp, setAuraStamp] = useState(0);
   const [cursor, setCursor] = useState({
     x: 16,
-    y: 44,
+    y: 28,
     clicking: false,
     visible: true,
   });
@@ -46,13 +46,13 @@ export function AutoCalendarSlotScene() {
     const runCycle = () => {
       if (disposed) return;
       setSlotted(false);
-      setCursor({ x: 14, y: 48, clicking: false, visible: true });
+      setCursor({ x: 14, y: 30, clicking: false, visible: true });
 
       // Glide cursor cleanly onto "Slot ->" button
       timers.push(
         window.setTimeout(() => {
           if (!disposed)
-            setCursor({ x: 21.5, y: 31, clicking: false, visible: true });
+            setCursor({ x: 21.5, y: 19.5, clicking: false, visible: true });
         }, 620)
       );
 
@@ -60,7 +60,7 @@ export function AutoCalendarSlotScene() {
       timers.push(
         window.setTimeout(() => {
           if (disposed) return;
-          setCursor({ x: 21.5, y: 31, clicking: true, visible: true });
+          setCursor({ x: 21.5, y: 19.5, clicking: true, visible: true });
           if (taskRowRef.current) {
             safeHeroDisperse({
               element: taskRowRef.current,
@@ -90,14 +90,14 @@ export function AutoCalendarSlotScene() {
       timers.push(
         window.setTimeout(() => {
           if (!disposed)
-            setCursor({ x: 64, y: 69, clicking: false, visible: true });
+            setCursor({ x: 64, y: 44, clicking: false, visible: true });
         }, 2050)
       );
 
       timers.push(
         window.setTimeout(() => {
           if (!disposed)
-            setCursor({ x: 64, y: 69, clicking: false, visible: false });
+            setCursor({ x: 64, y: 44, clicking: false, visible: false });
         }, 3350)
       );
 
@@ -118,7 +118,7 @@ export function AutoCalendarSlotScene() {
   return (
     <div
       ref={rootRef}
-      className="relative grid h-[256px] w-full grid-cols-1 overflow-hidden bg-[#f2f3f5] font-sans text-foreground antialiased sm:grid-cols-[164px_1fr] dark:bg-[#0d0d10]"
+      className="relative grid h-[380px] w-full sm:h-[410px] grid-cols-1 overflow-hidden bg-[#f2f3f5] font-sans text-foreground antialiased sm:grid-cols-[164px_1fr] dark:bg-[#0d0d10]"
     >
       {/* Left Recessed Rail */}
       <div className="hidden flex-col justify-between px-2 py-2.5 sm:flex">
