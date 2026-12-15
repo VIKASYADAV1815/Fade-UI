@@ -58,7 +58,7 @@ export function IntroductionClient() {
               <span>v1.0</span>
             </div>
 
-            <h1 className="mt-3 text-[28px] font-medium leading-[1.12] tracking-[-0.03em] text-foreground sm:text-[34px]">
+            <h1 className="mt-3 text-[21px] font-medium leading-[1.2] tracking-[-0.03em] text-foreground sm:text-[24px]">
               Introduction
             </h1>
             <p className="mt-2.5 max-w-[600px] text-[13.5px] leading-[1.65] text-muted-foreground">
@@ -82,7 +82,7 @@ export function IntroductionClient() {
             id="principles"
             className="mt-12 scroll-mt-20 border-t border-black/[0.055] pt-10 dark:border-white/[0.06]"
           >
-            <h2 className="text-[19px] font-medium tracking-[-0.022em] text-foreground">
+            <h2 className="text-[15px] font-medium tracking-[-0.022em] text-foreground">
               Core principles
             </h2>
             <p className="mt-1 text-[12.5px] text-muted-foreground">
@@ -114,7 +114,7 @@ export function IntroductionClient() {
             id="architecture"
             className="mt-12 scroll-mt-20 border-t border-black/[0.055] pt-10 dark:border-white/[0.06]"
           >
-            <h2 className="text-[19px] font-medium tracking-[-0.022em] text-foreground">
+            <h2 className="text-[15px] font-medium tracking-[-0.022em] text-foreground">
               Library structure
             </h2>
             <p className="mt-1 text-[12.5px] text-muted-foreground">
@@ -158,7 +158,7 @@ export function IntroductionClient() {
             id="faq"
             className="mt-12 scroll-mt-20 border-t border-black/[0.055] pt-10 dark:border-white/[0.06]"
           >
-            <h2 className="text-[19px] font-medium tracking-[-0.022em] text-foreground">
+            <h2 className="text-[15px] font-medium tracking-[-0.022em] text-foreground">
               Quick answers
             </h2>
 

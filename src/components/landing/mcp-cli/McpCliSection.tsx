@@ -20,6 +20,12 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandMark";
 import { playSound } from "@/lib/sound";
+import { MCP_CONFIG } from "@/lib/site";
+import {
+  AntigravityIcon as AntigravityLogo,
+  ClaudeIcon as ClaudeLogo,
+  CursorIcon as CursorLogo,
+} from "@/components/ui/AgentLogos";
 
 type StageMode = "cli" | "mcp";
 type PackageManager = "npx" | "pnpm" | "bun";
@@ -105,52 +111,6 @@ const EDITORIAL_SPECS = [
   },
 ];
 
-function CursorLogo({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="sleek-cursor-g" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#2563EB" />
-        </linearGradient>
-      </defs>
-      <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" fill="url(#sleek-cursor-g)" />
-      <path d="M12 2.5L20.5 7.25L12 12L3.5 7.25L12 2.5Z" fill="#BAE6FD" fillOpacity="0.48" />
-    </svg>
-  );
-}
-
-function ClaudeLogo({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M12 2.2L13.75 8.35L19.1 4.9L15.65 10.25L21.8 12L15.65 13.75L19.1 19.1L13.75 15.65L12 21.8L10.25 15.65L4.9 19.1L8.35 13.75L2.2 12L8.35 10.25L4.9 4.9L10.25 8.35L12 2.2Z"
-        fill="#D97757"
-      />
-    </svg>
-  );
-}
-
-function AntigravityLogo({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="sleek-ag-g" x1="5" y1="3" x2="19" y2="20" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2563EB" />
-          <stop offset="100%" stopColor="#7C3AED" />
-        </linearGradient>
-      </defs>
-      <path d="M12 3L19.5 19.5H15.8L12 10.8L8.2 19.5H4.5L12 3Z" fill="url(#sleek-ag-g)" />
-      <path
-        d="M7.5 15.6C9.8 13.9 14.2 13.9 16.5 15.6"
-        stroke="#38BDF8"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function AgentLogo({ client, className = "size-3.5" }: { client: AgentClient; className?: string }) {
   if (client === "claude") return <ClaudeLogo className={className} />;
   if (client === "antigravity") return <AntigravityLogo className={className} />;
@@ -185,14 +145,7 @@ export function McpCliSection() {
   const activeAgent = AGENT_CLIENTS.find((c) => c.id === agentClient) ?? AGENT_CLIENTS[0];
 
   const cliCommand = getCliCommand(pm, activeSample.pkg);
-  const mcpConfigText = `{
-  "mcpServers": {
-    "fade-ui": {
-      "command": "npx",
-      "args": ["-y", "@fade/mcp@latest"]
-    }
-  }
-}`;
+  const mcpConfigText = MCP_CONFIG;
 
   function handleCopy(text: string, key: string) {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -327,35 +280,15 @@ export function McpCliSection() {
           {/* RIGHT 4D PERSPECTIVE DISSOLVING WORKSPACE MOCKUP
               Outer bezels, rounded corners, and 2-axis dissolve mask preserved intact,
               now elevated with architectural 3D Z-axis perspective tilt */}
-          <div
-            className="relative -mx-4 px-4 sm:mx-0 sm:px-0"
-            style={{ perspective: "1800px" }}
-          >
-            <div
-              className="py-4 pl-2 max-sm:[zoom:0.48] sm:pl-6 sm:max-md:[zoom:0.75] md:max-lg:[zoom:0.9] lg:py-12 lg:[transform:rotateX(19deg)_rotateY(-17deg)_rotateZ(5deg)_scale(1.04)]"
-              style={{
-                transformOrigin: "20% 50%",
-                transformStyle: "preserve-3d",
-                maskImage:
-                  "linear-gradient(to right, black 0%, black 74%, rgba(0,0,0,0.6) 88%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, black 0%, black 74%, rgba(0,0,0,0.6) 88%, transparent 100%)",
-              }}
-            >
-              <div
-                style={{
-                  maskImage:
-                    "linear-gradient(to bottom, black 0%, black 76%, rgba(0,0,0,0.58) 90%, transparent 100%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black 0%, black 76%, rgba(0,0,0,0.58) 90%, transparent 100%)",
-                }}
-              >
+          <div className="relative min-w-0 lg:[perspective:1800px]">
+            <div className="lg:py-12 lg:pl-6 lg:[transform-origin:20%_50%] lg:[transform-style:preserve-3d] lg:[transform:rotateX(19deg)_rotateY(-17deg)_rotateZ(5deg)_scale(1.04)] lg:[mask-image:linear-gradient(to_right,black_0%,black_74%,rgba(0,0,0,0.6)_88%,transparent_100%)]">
+              <div className="lg:[mask-image:linear-gradient(to_bottom,black_0%,black_76%,rgba(0,0,0,0.58)_90%,transparent_100%)]">
                 {/* OUTER MATTE APP SHELL — Untouched Bezels, Matched to Real Tactile Workspace Theme */}
-                <div className="grid min-h-[536px] w-full min-w-[740px] grid-cols-[218px_minmax(0,1fr)] overflow-hidden rounded-tl-[18px] rounded-tr-[14px] border border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
+                <div className="grid w-full grid-cols-1 overflow-hidden rounded-[16px] border lg:min-w-[740px] lg:grid-cols-[218px_minmax(0,1fr)] lg:rounded-b-none lg:rounded-tl-[18px] lg:rounded-tr-[14px] border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
                   {/* ========================================================
                       INNER LEFT SIDEBAR — Matched to Our Monochrome Commit-Tree Sidebar
                      ======================================================== */}
-                  <aside className="flex flex-col justify-between p-3.5">
+                  <aside className="hidden flex-col justify-between p-3.5 lg:flex">
                     <div>
                       {/* Workspace Header */}
                       <div className="flex items-center justify-between px-1.5 pb-3">
@@ -495,9 +428,9 @@ export function McpCliSection() {
                   {/* ========================================================
                       INNER RIGHT WORKSPACE SHEET — Matched to Real #f8f8f8 / #141416 Workspace
                      ======================================================== */}
-                  <div className="mt-2 flex flex-col rounded-tl-[16px] border-l border-t border-black/[0.06] bg-background px-7 pb-12 pt-7 dark:border-white/[0.07] dark:bg-[#141416]">
+                  <div className="flex min-w-0 flex-col border-black/[0.06] bg-background px-3 pb-3 pt-4 lg:mt-2 lg:rounded-tl-[16px] lg:border-l lg:border-t lg:px-5 lg:pt-5 dark:border-white/[0.07] dark:bg-[#141416]">
                     {/* Slim Top Breadcrumb Row Inside Mockup */}
-                    <div className="mb-6 flex items-center justify-between text-[11px] text-muted-foreground">
+                    <div className="mb-3 flex items-center justify-between text-[11px] text-muted-foreground">
                       <div className="flex items-center gap-1.5">
                         <span>fade ui</span>
                         <span className="opacity-35">/</span>
@@ -521,9 +454,9 @@ export function McpCliSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -5 }}
                           transition={{ duration: 0.16 }}
-                          className="flex flex-col gap-5"
+                          className="flex flex-col gap-3"
                         >
-                          <div className="max-w-[530px]">
+                          <div>
                             <div className="flex flex-wrap items-center justify-between gap-3">
                               <div className="flex items-center gap-2">
                                 <h3 className="text-[17px] font-medium tracking-[-0.024em] text-foreground">
@@ -562,14 +495,14 @@ export function McpCliSection() {
                               <div className="flex items-center justify-between gap-3 px-4 py-3">
                                 <div className="flex min-w-0 items-center gap-2 font-mono text-[11.5px]">
                                   <span className="text-[#2563eb]">$</span>
-                                  <span className="truncate text-foreground">{cliCommand}</span>
+                                  <span className="break-words text-foreground lg:truncate">{cliCommand}</span>
                                 </div>
 
                                 <div className="flex shrink-0 items-center gap-1.5">
                                   <button
                                     type="button"
                                     onClick={simulateCliInstall}
-                                    className="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-[6px] bg-tile px-2 text-[10.5px] font-medium text-foreground transition-colors hover:bg-tile-hover dark:bg-[#1b1b20] dark:hover:bg-[#24242b]"
+                                    className="hidden h-6.5 cursor-pointer items-center gap-1 rounded-[6px] bg-tile px-2 text-[10.5px] font-medium text-foreground transition-colors hover:bg-tile-hover sm:inline-flex dark:bg-[#1b1b20] dark:hover:bg-[#24242b]"
                                   >
                                     <Play className="size-2.5 fill-current text-[#2563eb]" />
                                     <span>{isSimulatingInstall ? "Writing" : "Run"}</span>
@@ -602,16 +535,31 @@ export function McpCliSection() {
                                     {activeSample.files.length} files
                                   </span>
                                 </span>
-                                <span className="font-mono text-[10px]">{activeSample.deps}</span>
+                                <span className="hidden font-mono text-[10px] sm:inline">{activeSample.deps}</span>
                               </div>
                             </div>
                           </div>
+
+                          {/* Narrow screens: a card that stays readable */}
+                          <Link
+                            href="/components/milestone-task-card"
+                            aria-label="Open the Milestone Task Card"
+                            className="block overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline lg:hidden dark:border-white/[0.065] dark:bg-[#0b0b0d]"
+                          >
+                            <span className="pointer-events-none mx-auto block max-w-[360px]">
+                              {renderRegistryPreview("milestone-task-card", {
+                                compact: true,
+                                interactive: false,
+                                soundEnabled: false,
+                              })}
+                            </span>
+                          </Link>
 
                           {/* A still of a real workflow, kept quiet */}
                           <Link
                             href="/components/agent-context-router"
                             aria-label="Open the Context Router workflow"
-                            className="block max-w-[600px] overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline dark:border-white/[0.065] dark:bg-[#0b0b0d]"
+                            className="hidden overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline lg:block dark:border-white/[0.065] dark:bg-[#0b0b0d]"
                           >
                             <span className="pointer-events-none block">
                               {renderRegistryPreview("agent-context-router", {

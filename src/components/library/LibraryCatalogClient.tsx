@@ -30,9 +30,11 @@ import {
   ASSET_PILLARS,
   DOMAIN_COLLECTIONS,
   getPillarMeta,
+  ILLUSTRATION_CATEGORIES,
   type AccessTier,
   type AssetPillar,
   type DomainCollection,
+  type IllustrationCategory,
   type RegistryItem,
 } from "@/registry/types";
 
@@ -82,6 +84,42 @@ const SINGLE_TILE_HEIGHT: Record<string, string> = {
   "billing-console-block": "min-h-[290px]",
   "inbox-workspace-block": "min-h-[290px]",
   "calendar-schedule-block": "min-h-[290px]",
+  "ai-prompt-lens": "min-h-[268px]",
+  "inline-mention-card": "min-h-[245px]",
+  "invoice-sheet-stack": "min-h-[288px]",
+  "kanban-drop-vignette": "min-h-[275px]",
+  "voice-waveform-card": "min-h-[250px]",
+  "usage-flow-bridge": "min-h-[300px]",
+  "webhook-retry-card": "min-h-[268px]",
+  "calendar-invite-card": "min-h-[245px]",
+  "search-index-tilt": "min-h-[278px]",
+  "memory-context-tilt": "min-h-[272px]",
+  "token-diff-tooltip": "min-h-[268px]",
+  "shortcut-command-dock": "min-h-[248px]",
+  "notification-dismiss-card": "min-h-[272px]",
+  "api-rate-shield": "min-h-[252px]",
+  "mobile-compose-sheet": "min-h-[304px]",
+  "timeline-poll-strip": "min-h-[248px]",
+  "file-upload-pill": "min-h-[215px]",
+  "passkey-vault-card": "min-h-[272px]",
+  "conversion-lift-card": "min-h-[258px]",
+  "role-access-card": "min-h-[225px]",
+  "deploy-region-strip": "min-h-[205px]",
+  "ai-translate-card": "min-h-[248px]",
+  "brand-integrations-card": "min-h-[268px]",
+  "commit-branch-tree": "min-h-[272px]",
+  "ai-model-selector": "min-h-[268px]",
+  "agent-node-flow": "min-h-[242px]",
+  "edge-observatory-map": "min-h-[258px]",
+  "editorial-studio-card": "min-h-[248px]",
+  "agent-trace-inspector": "min-h-[268px]",
+  "agent-activity-stack": "min-h-[262px]",
+  "secret-env-vault": "min-h-[268px]",
+  "ecosystem-flower-grid": "min-h-[246px]",
+  "macbook-deploy-peek": "min-h-[240px]",
+  "cli-terminal-peek": "min-h-[236px]",
+  "mobile-checkout-peek": "min-h-[268px]",
+  "perspective-analytics-deck": "min-h-[262px]",
 };
 
 function distributeIntoColumns<T>(items: T[], columnCount: number): T[][] {
@@ -128,6 +166,9 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
   const [viewportMaxCols, setViewportMaxCols] = useState<GridColumns>(3);
   const [pillar, setPillar] = useState<AssetPillar | "all">(initialPillar);
   const [domain, setDomain] = useState<DomainCollection | "all">(initialDomain);
+  const [illustrationCat, setIllustrationCat] = useState<IllustrationCategory | "all">(
+    (searchParams.get("cat") as IllustrationCategory | "all") || "all"
+  );
   const [tier, setTier] = useState<AccessTier | "all">(initialTier);
   const [onlySound, setOnlySound] = useState<boolean>(initialSound);
   const [onlyPhysics, setOnlyPhysics] = useState<boolean>(initialPhysics);
@@ -178,6 +219,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
   const hasFilters =
     (!lockedPillar && pillar !== "all") ||
     domain !== "all" ||
+    illustrationCat !== "all" ||
     tier !== "all" ||
     onlySound ||
     onlyPhysics ||
@@ -189,6 +231,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     const params = new URLSearchParams();
     if (!lockedPillar && pillar !== "all") params.set("pillar", pillar);
     if (domain !== "all") params.set("domain", domain);
+    if (illustrationCat !== "all") params.set("cat", illustrationCat);
     if (tier !== "all") params.set("tier", tier);
     if (onlySound) params.set("sound", "1");
     if (onlyPhysics) params.set("physics", "1");
@@ -202,6 +245,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     lockedPillar,
     pillar,
     domain,
+    illustrationCat,
     tier,
     onlySound,
     onlyPhysics,
@@ -217,18 +261,30 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     return REGISTRY_MANIFEST.filter((i) => i.pillar === effectivePillar);
   }, [effectivePillar]);
 
-  const items = useMemo(
-    () =>
-      filterRegistry(REGISTRY_MANIFEST, {
-        pillar: effectivePillar,
-        domain,
-        tier,
-        onlySound,
-        onlyPhysics,
-        query,
-      }),
-    [effectivePillar, domain, tier, onlySound, onlyPhysics, query]
-  );
+  const items = useMemo(() => {
+    const base = filterRegistry(REGISTRY_MANIFEST, {
+      pillar: effectivePillar,
+      domain,
+      tier,
+      onlySound,
+      onlyPhysics,
+      query,
+    });
+    if (effectivePillar === "illustrations" && illustrationCat !== "all") {
+      return base.filter((i) => i.illustrationCategory === illustrationCat);
+    }
+    return base;
+  }, [effectivePillar, domain, illustrationCat, tier, onlySound, onlyPhysics, query]);
+
+  const illustrationCategoryCounts = useMemo(() => {
+    const illItems = REGISTRY_MANIFEST.filter((i) => i.pillar === "illustrations");
+    const counts: Record<string, number> = { all: illItems.length };
+    for (const cat of ILLUSTRATION_CATEGORIES) {
+      if (cat.id === "all") continue;
+      counts[cat.id] = illItems.filter((i) => i.illustrationCategory === cat.id).length;
+    }
+    return counts;
+  }, []);
 
   const collectionCards = useMemo(() => getAutoCollectionCards(), []);
 
@@ -253,6 +309,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
   const resetAll = () => {
     if (!lockedPillar) setPillar("all");
     setDomain("all");
+    setIllustrationCat("all");
     setTier("all");
     setOnlySound(false);
     setOnlyPhysics(false);
@@ -361,7 +418,10 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
         {/* Reserved Top Safe Zone — Quiet Category Meta Left + Free/Pro Badge Top-Right */}
         <div className="flex h-5 shrink-0 items-center justify-between gap-2 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 [@media(hover:none)]:opacity-100">
           <span className="truncate text-[10.5px] font-medium text-muted-foreground">
-            {pillarMeta.label} · <span className="capitalize">{item.domains[0]}</span>
+            {pillarMeta.label} ·{" "}
+            <span className="capitalize">
+              {item.illustrationCategory ?? item.domains[0]}
+            </span>
           </span>
           <span className={item.tier === "pro" ? "badge-pro shrink-0" : "badge-free shrink-0"}>
             {item.tier === "pro" ? "Pro" : "Free"}
@@ -438,13 +498,24 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
         {/* Crisp Editorial Page Header */}
         <div className="flex flex-col justify-between gap-3 px-4 pb-4 sm:px-6 md:flex-row md:items-end">
           <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-[26px] font-medium leading-[1.12] tracking-[-0.03em] text-foreground sm:text-[32px]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-[21px] font-medium leading-[1.2] tracking-[-0.026em] text-foreground sm:text-[23px]">
                 {activeMeta.heading}
               </h1>
               <span className="rounded-[6px] bg-tile px-2 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums">
                 {showingCollections ? `${collectionCards.length} collections` : items.length}
               </span>
+              {effectivePillar === "illustrations" && (
+                <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-black/[0.06] bg-surface px-2.5 py-0.5 text-[11px] font-medium shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-transparent dark:bg-[#191920] dark:shadow-none">
+                  <span className="size-1.5 rounded-full bg-brand" />
+                  <span
+                    className="text-shimmer"
+                    style={{ animationDuration: "2.6s" }}
+                  >
+                    Open any card for micro-interactions
+                  </span>
+                </span>
+              )}
             </div>
             <p className="mt-1.5 max-w-[540px] text-[13px] leading-[1.58] text-muted-foreground">
               {activeMeta.description}
@@ -580,6 +651,45 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
                           <span>{p.label}</span>
                           <span className="font-mono text-[10px] opacity-55 tabular-nums">
                             {pillarCounts[p.id] ?? 0}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
+            ) : lockedPillar === "illustrations" ? (
+              <LayoutGroup id={`${layoutId}-illustration-cats`}>
+                <div className="no-scrollbar inline-flex items-center gap-0.5 overflow-x-auto rounded-[9px] bg-black/[0.04] p-0.5 dark:bg-white/[0.05]">
+                  {ILLUSTRATION_CATEGORIES.filter(
+                    (cat) => cat.id === "all" || (illustrationCategoryCounts[cat.id] ?? 0) > 0
+                  ).map((cat) => {
+                    const active = illustrationCat === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => {
+                          setIllustrationCat(cat.id);
+                          playSound("tick");
+                        }}
+                        className={`relative shrink-0 cursor-pointer rounded-[7px] px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                          active
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId={`${layoutId}-illcat-thumb`}
+                            transition={SPRING_SNAPPY}
+                            className="pointer-events-none absolute inset-0 rounded-[7px] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#222229]"
+                          />
+                        )}
+                        <span className="relative z-10 inline-flex items-center gap-1.5">
+                          <span>{cat.shortLabel}</span>
+                          <span className="text-[10px] opacity-55 tabular-nums">
+                            {illustrationCategoryCounts[cat.id] ?? 0}
                           </span>
                         </span>
                       </button>
