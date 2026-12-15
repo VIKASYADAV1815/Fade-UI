@@ -1,4 +1,31 @@
-/**
- * Register real code-driven animated React illustrations here.
- */
-export {};
+export { default as AiPromptLens } from "./ai-prompt-lens/ai-prompt-lens";
+export { default as InlineMentionCard } from "./inline-mention-card/inline-mention-card";
+export { default as InvoiceSheetStack } from "./invoice-sheet-stack/invoice-sheet-stack";
+export { default as KanbanDropVignette } from "./kanban-drop-vignette/kanban-drop-vignette";
+export { default as VoiceWaveformCard } from "./voice-waveform-card/voice-waveform-card";
+export { default as UsageFlowBridge } from "./usage-flow-bridge/usage-flow-bridge";
+export { default as WebhookRetryCard } from "./webhook-retry-card/webhook-retry-card";
+export { default as CalendarInviteCard } from "./calendar-invite-card/calendar-invite-card";
+export { default as SearchIndexTilt } from "./search-index-tilt/search-index-tilt";
+export { default as MemoryContextTilt } from "./memory-context-tilt/memory-context-tilt";
+export { default as TokenDiffTooltip } from "./token-diff-tooltip/token-diff-tooltip";
+export { default as ShortcutCommandDock } from "./shortcut-command-dock/shortcut-command-dock";
+export { default as NotificationDismissCard } from "./notification-dismiss-card/notification-dismiss-card";
+export { default as ApiRateShield } from "./api-rate-shield/api-rate-shield";
+export { default as MobileComposeSheet } from "./mobile-compose-sheet/mobile-compose-sheet";
+export { default as TimelinePollStrip } from "./timeline-poll-strip/timeline-poll-strip";
+export { default as FileUploadPill } from "./file-upload-pill/file-upload-pill";
+export { default as PasskeyVaultCard } from "./passkey-vault-card/passkey-vault-card";
+export { default as ConversionLiftCard } from "./conversion-lift-card/conversion-lift-card";
+export { default as RoleAccessCard } from "./role-access-card/role-access-card";
+export { default as DeployRegionStrip } from "./deploy-region-strip/deploy-region-strip";
+export { default as AiTranslateCard } from "./ai-translate-card/ai-translate-card";
+export { default as BrandIntegrationsCard } from "./brand-integrations-card/brand-integrations-card";
+export { default as CommitBranchTree } from "./commit-branch-tree/commit-branch-tree";
+export { default as AiModelSelector } from "./ai-model-selector/ai-model-selector";
+export { default as AgentNodeFlow } from "./agent-node-flow/agent-node-flow";
+export { default as EdgeObservatoryMap } from "./edge-observatory-map/edge-observatory-map";
+export { default as EditorialStudioCard } from "./editorial-studio-card/editorial-studio-card";
+export { default as AgentTraceInspector } from "./agent-trace-inspector/agent-trace-inspector";
+export { default as AgentActivityStack } from "./agent-activity-stack/agent-activity-stack";
+export { default as SecretEnvVault } from "./secret-env-vault/secret-env-vault";

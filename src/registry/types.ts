@@ -13,6 +13,15 @@ export type DomainCollection =
   | "hardware"
   | "marketing";
 
+export type IllustrationCategory =
+  | "ai"
+  | "messaging"
+  | "billing"
+  | "tasks"
+  | "flows"
+  | "security"
+  | "growth";
+
 export type AccessTier = "free" | "pro";
 
 export interface RegistryItem {
@@ -21,6 +30,7 @@ export interface RegistryItem {
   summary: string;
   pillar: AssetPillar;
   domains: DomainCollection[];
+  illustrationCategory?: IllustrationCategory;
   tier: AccessTier;
   hasSound?: boolean;
   hasPhysics?: boolean;
@@ -155,4 +165,19 @@ export const DOMAIN_COLLECTIONS: {
     shortLabel: "Marketing",
     description: "Editorial heroes, living bentos & spring pricing",
   },
+];
+
+export const ILLUSTRATION_CATEGORIES: {
+  id: IllustrationCategory | "all";
+  label: string;
+  shortLabel: string;
+}[] = [
+  { id: "all", label: "All Illustrations", shortLabel: "All" },
+  { id: "ai", label: "AI & Prompts", shortLabel: "AI" },
+  { id: "messaging", label: "Messaging", shortLabel: "Messaging" },
+  { id: "billing", label: "Docs & Billing", shortLabel: "Billing" },
+  { id: "tasks", label: "Tasks & Schedule", shortLabel: "Tasks" },
+  { id: "flows", label: "Flows & Systems", shortLabel: "Flows" },
+  { id: "security", label: "Security & Auth", shortLabel: "Security" },
+  { id: "growth", label: "Growth & Metrics", shortLabel: "Growth" },
 ];

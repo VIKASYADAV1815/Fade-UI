@@ -131,8 +131,8 @@ export function Hero() {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-[24px_1fr]">
-            <div className="hidden h-7 sm:block" />
-            <div className="h-3 sm:h-7" />
+            <div className="hidden h-3 sm:block" />
+            <div className="h-2 sm:h-3" />
           </div>
           <ThinGridRule />
 
@@ -144,7 +144,7 @@ export function Hero() {
             className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch sm:grid-cols-[24px_minmax(0,1fr)_auto]"
           >
             <div className="hidden sm:block" />
-            <div className="flex min-w-0 items-center border-r border-black/[0.045] px-4 py-2.5 sm:px-6 dark:border-white/[0.06]">
+            <div className="flex min-w-0 items-center border-r border-black/[0.045] px-4 py-2 sm:px-6 dark:border-white/[0.06]">
               <button
                 type="button"
                 onClick={() => {
@@ -173,7 +173,7 @@ export function Hero() {
                 playSound("tick");
                 setSpotlightOpen(true);
               }}
-              className="group flex shrink-0 cursor-pointer items-center gap-1.5 px-3.5 py-2.5 text-[11px] font-medium text-faint-foreground transition-colors hover:text-foreground sm:px-5"
+              className="group flex shrink-0 cursor-pointer items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium text-faint-foreground transition-colors hover:text-foreground sm:px-5"
             >
               <span className="rounded-[5px] bg-tile px-1.5 py-[1px] text-[10px] font-medium text-muted-foreground ring-1 ring-black/[0.05] transition-colors group-hover:text-foreground dark:ring-white/[0.08]">
                 ⌘K
@@ -191,7 +191,7 @@ export function Hero() {
             className="grid grid-cols-1 sm:grid-cols-[24px_1fr]"
           >
             <div className="hidden sm:block" />
-            <div className="relative overflow-hidden px-4 py-7 sm:px-6 sm:py-11">
+            <div className="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-2 right-0 h-[180px] w-[220px] sm:h-[210px] sm:w-[300px]"
@@ -233,19 +233,19 @@ export function Hero() {
               </TactileButton>
             </div>
 
-            <div className="hidden items-center justify-center border-r border-black/[0.045] px-5 py-4.5 sm:flex dark:border-white/[0.06]">
+            <div className="hidden items-center justify-center border-r border-black/[0.045] px-5 py-3.5 sm:flex dark:border-white/[0.06]">
               <TactileButton withArrow href="/library">
                 Explore Library
               </TactileButton>
             </div>
 
-            <div className="hidden items-center justify-center border-r border-black/[0.045] px-5 py-4.5 sm:flex dark:border-white/[0.06]">
+            <div className="hidden items-center justify-center border-r border-black/[0.045] px-5 py-3.5 sm:flex dark:border-white/[0.06]">
               <TactileButton variant="secondary" withArrow href="/components">
                 Browse Components
               </TactileButton>
             </div>
 
-            <div className="flex flex-col justify-center gap-1.5 border-t border-black/[0.045] px-4 py-3 sm:border-t-0 sm:px-5 sm:py-3.5 dark:border-white/[0.06]">
+            <div className="flex flex-col justify-center gap-1 border-t border-black/[0.045] px-4 py-2.5 sm:border-t-0 sm:px-5 sm:py-3 dark:border-white/[0.06]">
               <span className="text-[13px] font-medium leading-tight tracking-[-0.018em] text-foreground">
                 Own the source
               </span>
@@ -272,7 +272,7 @@ export function Hero() {
           >
             <div className="hidden sm:block" />
             <div className="hidden sm:block" />
-            <div className="px-4 py-4 sm:border-x sm:border-black/[0.045] sm:px-6 sm:py-4.5 dark:sm:border-white/[0.06]">
+            <div className="px-4 py-3 sm:border-x sm:border-black/[0.045] sm:px-6 sm:py-3.5 dark:sm:border-white/[0.06]">
               <div className="relative mx-auto w-full max-w-[418px] sm:mx-0 sm:w-[418px]">
                 <div
                   aria-hidden="true"
@@ -430,7 +430,7 @@ export function Hero() {
               return (
                 <div
                   key={metric.label}
-                  className={`group/m hidden flex-col items-start justify-center px-4 py-3.5 transition-colors hover:bg-black/[0.014] sm:flex dark:hover:bg-white/[0.018] ${
+                  className={`group/m hidden flex-col items-start justify-center px-4 py-2.5 transition-colors hover:bg-black/[0.014] sm:flex dark:hover:bg-white/[0.018] ${
                     i < 3 ? "border-r border-black/[0.045] dark:border-white/[0.06]" : ""
                   }`}
                 >
@@ -463,7 +463,7 @@ export function Hero() {
           >
             <div className="hidden sm:block" />
             <div className="flex flex-col">
-              <div className="border-b border-black/[0.045] px-4 py-2.5 text-center text-[12.5px] font-medium tracking-[-0.015em] text-muted-foreground sm:px-5 sm:text-[13px] dark:border-white/[0.06]">
+              <div className="border-b border-black/[0.045] px-4 py-2 text-center text-[12px] font-medium tracking-[-0.015em] text-muted-foreground sm:px-5 sm:text-[12.5px] dark:border-white/[0.06]">
                 Supported by
               </div>
 
@@ -472,7 +472,7 @@ export function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playSound("tap")}
-                className="group/sup flex flex-1 flex-col items-center justify-center gap-1 px-4 py-4 text-center no-underline transition-colors hover:bg-black/[0.014] dark:hover:bg-white/[0.018]"
+                className="group/sup flex flex-1 flex-col items-center justify-center gap-0.5 px-4 py-3 text-center no-underline transition-colors hover:bg-black/[0.014] dark:hover:bg-white/[0.018]"
               >
                 <span className="text-shimmer text-[14px] font-medium tracking-[-0.018em]">
                   Be the first one

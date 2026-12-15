@@ -85,6 +85,7 @@ const CARD_PREVIEWS: Record<string, string> = {
   "pillar-components": "smart-code-diff",
   "pillar-workflows": "agent-run-pipeline",
   "pillar-blocks": "ai-chatbot-block",
+  "pillar-illustrations": "ai-prompt-lens",
   "domain-ios": "dynamic-island",
   "domain-agents": "agent-model-arena",
   "domain-workflows": "agent-waterfall-trace",

@@ -3,40 +3,71 @@
 import type { ReactNode } from "react";
 import { Blocks, Cpu, GitBranch, Layers, LayoutTemplate } from "lucide-react";
 import {
+  AgentActivityStack,
   AgentApprovalGate,
   AgentBranchTimeline,
   AgentContextRouter,
   AgentMemoryGraph,
   AgentModelArena,
+  AgentNodeFlow,
   AgentRunPipeline,
   AgentStateLoop,
+  AgentTraceInspector,
   AgentWaterfallTrace,
   AiChatbotBlock,
   AiChatUi,
+  AiModelSelector,
+  AiPromptLens,
+  AiTranslateCard,
   AnalyticsOverviewBlock,
+  ApiRateShield,
   AppleNotificationStack,
   BillingConsoleBlock,
+  BrandIntegrationsCard,
+  CalendarInviteCard,
   CalendarScheduleBlock,
   CommentThread,
+  CommitBranchTree,
   ConfettiButton,
+  ConversionLiftCard,
   CoreStack,
+  DeployRegionStrip,
   DynamicCheckout,
   DynamicIsland,
+  EdgeObservatoryMap,
   EditorialBentoBlock,
+  EditorialStudioCard,
   EventScheduler,
+  FileUploadPill,
   GravityToastStack,
   InboxWorkspaceBlock,
+  InlineMentionCard,
   InteractiveFileTree,
+  InvoiceSheetStack,
   KanbanBoard,
+  KanbanDropVignette,
   MechanicalKeyboard,
+  MemoryContextTilt,
   MilestoneTaskCard,
+  MobileComposeSheet,
+  NotificationDismissCard,
   OnboardingFlowBlock,
+  PasskeyVaultCard,
   PocketWallet,
+  RoleAccessCard,
+  SearchIndexTilt,
+  SecretEnvVault,
+  ShortcutCommandDock,
   SignaturePad,
   SmartCodeDiff,
   StackCarousel,
   TagInput,
   TaskManagerBlock,
+  TimelinePollStrip,
+  TokenDiffTooltip,
+  UsageFlowBridge,
+  VoiceWaveformCard,
+  WebhookRetryCard,
 } from "@/registry";
 import { FitPreview } from "@/components/preview/FitPreview";
 
@@ -58,6 +89,7 @@ export interface RegistryPreviewOptions {
   interactive?: boolean;
   accentHex?: string;
   soundEnabled?: boolean;
+  fadeEnabled?: boolean;
   /** Rendered as the whole screen of a phone frame */
   onDevice?: boolean;
 }
@@ -97,6 +129,37 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "billing-console-block": "#2563eb",
   "inbox-workspace-block": "#2563eb",
   "calendar-schedule-block": "#2563eb",
+  "ai-prompt-lens": "#2563eb",
+  "inline-mention-card": "#2563eb",
+  "invoice-sheet-stack": "#2563eb",
+  "kanban-drop-vignette": "#2563eb",
+  "voice-waveform-card": "#2563eb",
+  "usage-flow-bridge": "#2563eb",
+  "webhook-retry-card": "#2563eb",
+  "calendar-invite-card": "#2563eb",
+  "search-index-tilt": "#2563eb",
+  "memory-context-tilt": "#2563eb",
+  "token-diff-tooltip": "#2563eb",
+  "shortcut-command-dock": "#2563eb",
+  "notification-dismiss-card": "#2563eb",
+  "api-rate-shield": "#2563eb",
+  "mobile-compose-sheet": "#2563eb",
+  "timeline-poll-strip": "#2563eb",
+  "file-upload-pill": "#2563eb",
+  "passkey-vault-card": "#2563eb",
+  "conversion-lift-card": "#2563eb",
+  "role-access-card": "#2563eb",
+  "deploy-region-strip": "#2563eb",
+  "ai-translate-card": "#2563eb",
+  "brand-integrations-card": "#2563eb",
+  "commit-branch-tree": "#2563eb",
+  "ai-model-selector": "#2563eb",
+  "agent-node-flow": "#2563eb",
+  "edge-observatory-map": "#2563eb",
+  "editorial-studio-card": "#2563eb",
+  "agent-trace-inspector": "#2563eb",
+  "agent-activity-stack": "#2563eb",
+  "secret-env-vault": "#2563eb",
 };
 
 export const REGISTRY_PREVIEW_MAP: Record<
@@ -673,6 +736,638 @@ export const REGISTRY_PREVIEW_MAP: Record<
         <CalendarScheduleBlock
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "ai-prompt-lens": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={255} maxScale={0.86}>
+        <div className="w-[356px]">
+          <AiPromptLens
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <AiPromptLens
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "inline-mention-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={358} naturalHeight={225} maxScale={0.86}>
+        <div className="w-[344px]">
+          <InlineMentionCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[344px]">
+        <InlineMentionCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "invoice-sheet-stack": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={340} naturalHeight={210} maxScale={0.86}>
+        <div className="w-[322px]">
+          <InvoiceSheetStack
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[322px]">
+        <InvoiceSheetStack
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "kanban-drop-vignette": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={390} naturalHeight={250} maxScale={0.84}>
+        <div className="w-[376px]">
+          <KanbanDropVignette
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[376px]">
+        <KanbanDropVignette
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "voice-waveform-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={362} naturalHeight={208} maxScale={0.86}>
+        <div className="w-[348px]">
+          <VoiceWaveformCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[348px]">
+        <VoiceWaveformCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "usage-flow-bridge": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={374} naturalHeight={285} maxScale={0.8}>
+        <div className="w-[360px]">
+          <UsageFlowBridge
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[360px]">
+        <UsageFlowBridge
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "webhook-retry-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={240} maxScale={0.84}>
+        <div className="w-[356px]">
+          <WebhookRetryCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <WebhookRetryCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "calendar-invite-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={358} naturalHeight={212} maxScale={0.86}>
+        <div className="w-[344px]">
+          <CalendarInviteCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[344px]">
+        <CalendarInviteCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "search-index-tilt": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={392} naturalHeight={275} maxScale={0.82}>
+        <div className="w-[376px]">
+          <SearchIndexTilt
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[376px]">
+        <SearchIndexTilt
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "memory-context-tilt": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={372} naturalHeight={268} maxScale={0.82}>
+        <div className="w-[356px]">
+          <MemoryContextTilt
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <MemoryContextTilt
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "token-diff-tooltip": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={380} naturalHeight={240} maxScale={0.84}>
+        <div className="w-[366px]">
+          <TokenDiffTooltip
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[366px]">
+        <TokenDiffTooltip
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "shortcut-command-dock": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={362} naturalHeight={215} maxScale={0.86}>
+        <div className="w-[348px]">
+          <ShortcutCommandDock
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[348px]">
+        <ShortcutCommandDock
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "notification-dismiss-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={240} maxScale={0.84}>
+        <div className="w-[356px]">
+          <NotificationDismissCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <NotificationDismissCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "api-rate-shield": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={225} maxScale={0.84}>
+        <div className="w-[356px]">
+          <ApiRateShield
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <ApiRateShield
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "mobile-compose-sheet": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={268} naturalHeight={290} maxScale={0.84}>
+        <div className="w-[248px]">
+          <MobileComposeSheet
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[248px]">
+        <MobileComposeSheet
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "timeline-poll-strip": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={308} naturalHeight={210} maxScale={0.88}>
+        <div className="w-[292px]">
+          <TimelinePollStrip
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[292px]">
+        <TimelinePollStrip
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "file-upload-pill": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={352} naturalHeight={132} maxScale={0.9}>
+        <div className="w-[336px]">
+          <FileUploadPill
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[336px]">
+        <FileUploadPill
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "passkey-vault-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={308} naturalHeight={255} maxScale={0.86}>
+        <div className="w-[292px]">
+          <PasskeyVaultCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[292px]">
+        <PasskeyVaultCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "conversion-lift-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={366} naturalHeight={225} maxScale={0.84}>
+        <div className="w-[352px]">
+          <ConversionLiftCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[352px]">
+        <ConversionLiftCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "role-access-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={358} naturalHeight={172} maxScale={0.88}>
+        <div className="w-[344px]">
+          <RoleAccessCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[344px]">
+        <RoleAccessCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "deploy-region-strip": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={384} naturalHeight={110} maxScale={0.88}>
+        <div className="w-[368px]">
+          <DeployRegionStrip
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[368px]">
+        <DeployRegionStrip
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "ai-translate-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={224} maxScale={0.86}>
+        <div className="w-[356px]">
+          <AiTranslateCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <AiTranslateCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "brand-integrations-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={348} naturalHeight={240} maxScale={0.84}>
+        <div className="w-[332px]">
+          <BrandIntegrationsCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[332px]">
+        <BrandIntegrationsCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "commit-branch-tree": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={276} maxScale={0.8}>
+        <div className="w-[356px]">
+          <CommitBranchTree
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <CommitBranchTree
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "ai-model-selector": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={342} naturalHeight={250} maxScale={0.84}>
+        <div className="w-[328px]">
+          <AiModelSelector
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[328px]">
+        <AiModelSelector
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "agent-node-flow": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={400} naturalHeight={208} maxScale={0.84}>
+        <div className="w-[388px]">
+          <AgentNodeFlow
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[388px]">
+        <AgentNodeFlow
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "edge-observatory-map": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={396} naturalHeight={238} maxScale={0.84}>
+        <div className="w-[384px]">
+          <EdgeObservatoryMap
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[384px]">
+        <EdgeObservatoryMap
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "editorial-studio-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={396} naturalHeight={224} maxScale={0.84}>
+        <div className="w-[384px]">
+          <EditorialStudioCard
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[384px]">
+        <EditorialStudioCard
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "agent-trace-inspector": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={240} maxScale={0.84}>
+        <div className="w-[356px]">
+          <AgentTraceInspector
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <AgentTraceInspector
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "agent-activity-stack": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={364} naturalHeight={234} maxScale={0.85}>
+        <div className="w-[352px]">
+          <AgentActivityStack
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[352px]">
+        <AgentActivityStack
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "secret-env-vault": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={244} maxScale={0.84}>
+        <div className="w-[356px]">
+          <SecretEnvVault
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[356px]">
+        <SecretEnvVault
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
           interactive={opts?.interactive ?? true}
         />
       </div>
@@ -1751,6 +2446,595 @@ export function Example() {
         defaultValue: "true",
         description: "When false, renders a clean static schedule snapshot for library catalog tiles.",
       },
+    ],
+  },
+  "ai-prompt-lens": {
+    code: `"use client";
+
+import AiPromptLens from "@/components/fade-ui/ai-prompt-lens/ai-prompt-lens";
+
+export function AiFeatureVisual() {
+  return <AiPromptLens accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import AiPromptLens from "@/components/fade-ui/ai-prompt-lens/ai-prompt-lens";
+
+export function FeatureCard() {
+  return <AiPromptLens accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the send detent." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when switching models." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables interactive model selection." },
+    ],
+  },
+  "inline-mention-card": {
+    code: `"use client";
+
+import InlineMentionCard from "@/components/fade-ui/inline-mention-card/inline-mention-card";
+
+export function InlineFeatureVisual() {
+  return <InlineMentionCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import InlineMentionCard from "@/components/fade-ui/inline-mention-card/inline-mention-card";
+
+export function FeatureCard() {
+  return <InlineMentionCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the primary action pill and inline highlight." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle audio when toggling schedule confirmation." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the toolbar to toggle scheduled state." },
+    ],
+  },
+  "invoice-sheet-stack": {
+    code: `"use client";
+
+import InvoiceSheetStack from "@/components/fade-ui/invoice-sheet-stack/invoice-sheet-stack";
+
+export function BillingFeatureVisual() {
+  return <InvoiceSheetStack accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import InvoiceSheetStack from "@/components/fade-ui/invoice-sheet-stack/invoice-sheet-stack";
+
+export function FeatureCard() {
+  return <InvoiceSheetStack accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the status dot and drawn signature ink." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays confirmation audio when signing the invoice." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the signature well to animate approval." },
+    ],
+  },
+  "kanban-drop-vignette": {
+    code: `"use client";
+
+import KanbanDropVignette from "@/components/fade-ui/kanban-drop-vignette/kanban-drop-vignette";
+
+export function TasksFeatureVisual() {
+  return <KanbanDropVignette accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import KanbanDropVignette from "@/components/fade-ui/kanban-drop-vignette/kanban-drop-vignette";
+
+export function FeatureCard() {
+  return <KanbanDropVignette accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the dotted drop target and avatar badge." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tap sound when snapping the card across columns." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking to spring-snap the tilted card into Ready for Review." },
+    ],
+  },
+  "voice-waveform-card": {
+    code: `"use client";
+
+import VoiceWaveformCard from "@/components/fade-ui/voice-waveform-card/voice-waveform-card";
+
+export function VoiceFeatureVisual() {
+  return <VoiceWaveformCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import VoiceWaveformCard from "@/components/fade-ui/voice-waveform-card/voice-waveform-card";
+
+export function FeatureCard() {
+  return <VoiceWaveformCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the play detent and played waveform bars." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when toggling playback, seeking, or switching speed." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient waveform progression and click-to-seek." },
+    ],
+  },
+  "usage-flow-bridge": {
+    code: `"use client";
+
+import UsageFlowBridge from "@/components/fade-ui/usage-flow-bridge/usage-flow-bridge";
+
+export function FlowFeatureVisual() {
+  return <UsageFlowBridge accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import UsageFlowBridge from "@/components/fade-ui/usage-flow-bridge/usage-flow-bridge";
+
+export function FeatureCard() {
+  return <UsageFlowBridge accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active SVG rail filament and hub icon." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when selecting a provider source card." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient rail cycling and hover/click provider focus." },
+    ],
+  },
+  "webhook-retry-card": {
+    code: `"use client";
+
+import WebhookRetryCard from "@/components/fade-ui/webhook-retry-card/webhook-retry-card";
+
+export function WebhookFeatureVisual() {
+  return <WebhookRetryCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import WebhookRetryCard from "@/components/fade-ui/webhook-retry-card/webhook-retry-card";
+
+export function FeatureCard() {
+  return <WebhookRetryCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active retry dot." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick or confirmation sound when inspecting attempts." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient retry replay and hover/click attempt selection." },
+    ],
+  },
+  "calendar-invite-card": {
+    code: `"use client";
+
+import CalendarInviteCard from "@/components/fade-ui/calendar-invite-card/calendar-invite-card";
+
+export function InviteFeatureVisual() {
+  return <CalendarInviteCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import CalendarInviteCard from "@/components/fade-ui/calendar-invite-card/calendar-invite-card";
+
+export function FeatureCard() {
+  return <CalendarInviteCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the video icon and active Going RSVP label." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle audio when switching RSVP responses." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient RSVP switching and click selection." },
+    ],
+  },
+  "search-index-tilt": {
+    code: `"use client";
+
+import SearchIndexTilt from "@/components/fade-ui/search-index-tilt/search-index-tilt";
+
+export function SearchFeatureVisual() {
+  return <SearchIndexTilt accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import SearchIndexTilt from "@/components/fade-ui/search-index-tilt/search-index-tilt";
+
+export function FeatureCard() {
+  return <SearchIndexTilt accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the active result border and relevance score." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when focusing a search result." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient focus sweep and hover/click row lerp." },
+    ],
+  },
+  "memory-context-tilt": {
+    code: `"use client";
+
+import MemoryContextTilt from "@/components/fade-ui/memory-context-tilt/memory-context-tilt";
+
+export function MemoryFeatureVisual() {
+  return <MemoryContextTilt accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import MemoryContextTilt from "@/components/fade-ui/memory-context-tilt/memory-context-tilt";
+
+export function FeatureCard() {
+  return <MemoryContextTilt accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the header icon and token budget bar." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a subtle tick when focusing a remembered context item." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient memory recall and hover/click row focus." },
+    ],
+  },
+  "token-diff-tooltip": {
+    code: `"use client";
+
+import TokenDiffTooltip from "@/components/fade-ui/token-diff-tooltip/token-diff-tooltip";
+
+export function SpecFeatureVisual() {
+  return <TokenDiffTooltip accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import TokenDiffTooltip from "@/components/fade-ui/token-diff-tooltip/token-diff-tooltip";
+
+export function FeatureCard() {
+  return <TokenDiffTooltip accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the primary glossy gradient inline highlight." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when focusing a highlighted token." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient tooltip cycling and hover/click token inspection." },
+    ],
+  },
+  "shortcut-command-dock": {
+    code: `"use client";
+
+import ShortcutCommandDock from "@/components/fade-ui/shortcut-command-dock/shortcut-command-dock";
+
+export function ShortcutFeatureVisual() {
+  return <ShortcutCommandDock accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import ShortcutCommandDock from "@/components/fade-ui/shortcut-command-dock/shortcut-command-dock";
+
+export function FeatureCard() {
+  return <ShortcutCommandDock accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the active keycap LED dot and glossy command pill." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft mechanical tap when pressing any keycap." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables ambient keycap press sequence and click/hover presses." },
+    ],
+  },
+  "notification-dismiss-card": {
+    code: `"use client";
+
+import NotificationDismissCard from "@/components/fade-ui/notification-dismiss-card/notification-dismiss-card";
+
+export function AlertsFeatureVisual() {
+  return <NotificationDismissCard accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import NotificationDismissCard from "@/components/fade-ui/notification-dismiss-card/notification-dismiss-card";
+
+export function FeatureCard() {
+  return <NotificationDismissCard accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent tint used for pixel dispersion particles." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "When true, dissolves dismissed alerts with HiDPI pixel dispersion; when false, uses smooth slide exit." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle morph/tick audio on dismiss and restore." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables click-to-dismiss and restore actions." },
+    ],
+  },
+  "api-rate-shield": {
+    code: `"use client";
+
+import ApiRateShield from "@/components/fade-ui/api-rate-shield/api-rate-shield";
+
+export function RateLimitFeatureVisual() {
+  return <ApiRateShield accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import ApiRateShield from "@/components/fade-ui/api-rate-shield/api-rate-shield";
+
+export function FeatureCard() {
+  return <ApiRateShield accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the shield icon, normal traffic bars, and status pill." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when switching between Normal, Burst, and Limit modes." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the bottom mode switcher to animate the histogram." },
+    ],
+  },
+  "mobile-compose-sheet": {
+    code: `"use client";
+
+import MobileComposeSheet from "@/components/fade-ui/mobile-compose-sheet/mobile-compose-sheet";
+
+export function MobileFeatureVisual() {
+  return <MobileComposeSheet accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import MobileComposeSheet from "@/components/fade-ui/mobile-compose-sheet/mobile-compose-sheet";
+
+export function FeatureCard() {
+  return <MobileComposeSheet accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the send detent and glossy inline highlight." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays confirmation audio when toggling send." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the send button to toggle delivered state." },
+    ],
+  },
+  "timeline-poll-strip": {
+    code: `"use client";
+
+import TimelinePollStrip from "@/components/fade-ui/timeline-poll-strip/timeline-poll-strip";
+
+export function TimelineFeatureVisual() {
+  return <TimelinePollStrip accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import TimelinePollStrip from "@/components/fade-ui/timeline-poll-strip/timeline-poll-strip";
+
+export function FeatureCard() {
+  return <TimelinePollStrip accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the active timeline node ring and dot." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when focusing a timeline milestone." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables gliding milestone pill on hover and click." },
+    ],
+  },
+  "file-upload-pill": {
+    code: `"use client";
+
+import FileUploadPill from "@/components/fade-ui/file-upload-pill/file-upload-pill";
+
+export function UploadFeatureVisual() {
+  return <FileUploadPill accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import FileUploadPill from "@/components/fade-ui/file-upload-pill/file-upload-pill";
+
+export function FeatureCard() {
+  return <FileUploadPill accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active upload progress bar." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle confirmation audio when completing upload." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the card to toggle between Uploading and Ready." },
+    ],
+  },
+  "passkey-vault-card": {
+    code: `"use client";
+
+import PasskeyVaultCard from "@/components/fade-ui/passkey-vault-card/passkey-vault-card";
+
+export function SecurityFeatureVisual() {
+  return <PasskeyVaultCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import PasskeyVaultCard from "@/components/fade-ui/passkey-vault-card/passkey-vault-card";
+
+export function FeatureCard() {
+  return <PasskeyVaultCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the fingerprint glyph and resting progress arc." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays confirmation audio when authenticating." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the biometric sensor to animate verification." },
+    ],
+  },
+  "conversion-lift-card": {
+    code: `"use client";
+
+import ConversionLiftCard from "@/components/fade-ui/conversion-lift-card/conversion-lift-card";
+
+export function GrowthFeatureVisual() {
+  return <ConversionLiftCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import ConversionLiftCard from "@/components/fade-ui/conversion-lift-card/conversion-lift-card";
+
+export function FeatureCard() {
+  return <ConversionLiftCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the sparkline stroke, gradient fill, and crosshair dot." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when switching 30d/90d ranges or scrubbing points." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables interactive range switching and hover point scrubbing." },
+    ],
+  },
+  "role-access-card": {
+    code: `"use client";
+
+import RoleAccessCard from "@/components/fade-ui/role-access-card/role-access-card";
+
+export function AccessFeatureVisual() {
+  return <RoleAccessCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import RoleAccessCard from "@/components/fade-ui/role-access-card/role-access-card";
+
+export function FeatureCard() {
+  return <RoleAccessCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied when the Admin role is active." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when cycling member roles." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the role pill to cycle Admin, Editor, and Viewer." },
+    ],
+  },
+  "deploy-region-strip": {
+    code: `"use client";
+
+import DeployRegionStrip from "@/components/fade-ui/deploy-region-strip/deploy-region-strip";
+
+export function RegionsFeatureVisual() {
+  return <DeployRegionStrip accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import DeployRegionStrip from "@/components/fade-ui/deploy-region-strip/deploy-region-strip";
+
+export function FeatureCard() {
+  return <DeployRegionStrip accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active region latency readout." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when focusing a region tile." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables gliding active tile highlight on hover and click." },
+    ],
+  },
+  "ai-translate-card": {
+    code: `"use client";
+
+import AiTranslateCard from "@/components/fade-ui/ai-translate-card/ai-translate-card";
+
+export function TranslateFeatureVisual() {
+  return <AiTranslateCard soundEnabled />;
+}`,
+    usageCode: `import AiTranslateCard from "@/components/fade-ui/ai-translate-card/ai-translate-card";
+
+export function FeatureCard() {
+  return <AiTranslateCard soundEnabled />;
+}`,
+    props: [
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a subtle tick when switching target languages." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking ES, JP, or FR to morph the translation." },
+    ],
+  },
+  "brand-integrations-card": {
+    code: `"use client";
+
+import BrandIntegrationsCard from "@/components/fade-ui/brand-integrations-card/brand-integrations-card";
+
+export function IntegrationsFeatureVisual() {
+  return <BrandIntegrationsCard accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import BrandIntegrationsCard from "@/components/fade-ui/brand-integrations-card/brand-integrations-card";
+
+export function FeatureCard() {
+  return <BrandIntegrationsCard accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to connected check buttons." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays confirmation audio when connecting or disconnecting an app." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking each app button to toggle connection state." },
+    ],
+  },
+  "commit-branch-tree": {
+    code: `"use client";
+
+import CommitBranchTree from "@/components/fade-ui/commit-branch-tree/commit-branch-tree";
+
+export function GitFeatureVisual() {
+  return <CommitBranchTree soundEnabled />;
+}`,
+    usageCode: `import CommitBranchTree from "@/components/fade-ui/commit-branch-tree/commit-branch-tree";
+
+export function FeatureCard() {
+  return <CommitBranchTree soundEnabled />;
+}`,
+    props: [
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when focusing a commit row." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables interactive hover/click commit focus and branch rail highlighting." },
+    ],
+  },
+  "ai-model-selector": {
+    code: `"use client";
+
+import AiModelSelector from "@/components/fade-ui/ai-model-selector/ai-model-selector";
+
+export function ModelPickerVisual() {
+  return <AiModelSelector accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiModelSelector from "@/components/fade-ui/ai-model-selector/ai-model-selector";
+
+export function FeatureCard() {
+  return <AiModelSelector accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active model check mark." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Enables HiDPI pixel dispersion on the trigger label when switching models." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile morph/tick audio when selecting a model." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking any model row to switch the active selection." },
+    ],
+  },
+  "agent-node-flow": {
+    code: `"use client";
+
+import AgentNodeFlow from "@/components/fade-ui/agent-node-flow/agent-node-flow";
+
+export function WorkflowVisual() {
+  return <AgentNodeFlow accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import AgentNodeFlow from "@/components/fade-ui/agent-node-flow/agent-node-flow";
+
+export function FeatureCard() {
+  return <AgentNodeFlow accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the active branch pipe and traveling pulse." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when toggling the downstream branch route." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the Router, Vercel, or Supabase nodes to switch routes." },
+    ],
+  },
+  "edge-observatory-map": {
+    code: `"use client";
+
+import EdgeObservatoryMap from "@/components/fade-ui/edge-observatory-map/edge-observatory-map";
+
+export function GlobalEdgeVisual() {
+  return <EdgeObservatoryMap accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import EdgeObservatoryMap from "@/components/fade-ui/edge-observatory-map/edge-observatory-map";
+
+export function FeatureCard() {
+  return <EdgeObservatoryMap accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active relay pin ring and latency readout." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when switching edge relay pins." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows hovering or clicking SFO, FRA, and NRT pins." },
+    ],
+  },
+  "editorial-studio-card": {
+    code: `"use client";
+
+import EditorialStudioCard from "@/components/fade-ui/editorial-studio-card/editorial-studio-card";
+
+export function StudioArtworkVisual() {
+  return <EditorialStudioCard soundEnabled />;
+}`,
+    usageCode: `import EditorialStudioCard from "@/components/fade-ui/editorial-studio-card/editorial-studio-card";
+
+export function FeatureCard() {
+  return <EditorialStudioCard soundEnabled />;
+}`,
+    props: [
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when switching optical ink modes." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows toggling between Cobalt, Graphite, and Cyan ink treatments." },
+    ],
+  },
+  "agent-trace-inspector": {
+    code: `"use client";
+
+import AgentTraceInspector from "@/components/fade-ui/agent-trace-inspector/agent-trace-inspector";
+
+export function TraceFeatureVisual() {
+  return <AgentTraceInspector accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AgentTraceInspector from "@/components/fade-ui/agent-trace-inspector/agent-trace-inspector";
+
+export function FeatureCard() {
+  return <AgentTraceInspector accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active waterfall bar and status tag." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Enables HiDPI pixel dispersion on the payload output when inspecting another span." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile morph/tick audio when inspecting a span." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows hovering or clicking waterfall rows to inspect payloads." },
+    ],
+  },
+  "agent-activity-stack": {
+    code: `"use client";
+
+import AgentActivityStack from "@/components/fade-ui/agent-activity-stack/agent-activity-stack";
+
+export function AgentFeedVisual() {
+  return <AgentActivityStack soundEnabled />;
+}`,
+    usageCode: `import AgentActivityStack from "@/components/fade-ui/agent-activity-stack/agent-activity-stack";
+
+export function FeatureCard() {
+  return <AgentActivityStack soundEnabled />;
+}`,
+    props: [
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle morph audio when cycling stacked agent cards." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking any card in the stack to bring it to the front." },
+    ],
+  },
+  "secret-env-vault": {
+    code: `"use client";
+
+import SecretEnvVault from "@/components/fade-ui/secret-env-vault/secret-env-vault";
+
+export function SecurityFeatureVisual() {
+  return <SecretEnvVault accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import SecretEnvVault from "@/components/fade-ui/secret-env-vault/secret-env-vault";
+
+export function FeatureCard() {
+  return <SecretEnvVault accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to revealed secret values." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Enables HiDPI pixel dispersion when masking or revealing a secret token." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile morph, copy, and tick audio cues." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows toggling Production/Preview, revealing keys, and copying tokens." },
     ],
   },
 };

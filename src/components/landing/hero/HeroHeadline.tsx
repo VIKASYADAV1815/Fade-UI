@@ -87,16 +87,16 @@ function RotatingUseCase() {
 export function HeroHeadline() {
   return (
     <>
-      <h1 className="relative z-10 max-w-[540px] text-balance text-[30px] font-medium leading-[1.08] tracking-[-0.034em] text-foreground sm:text-[44px] sm:leading-[1.06] xl:text-[48px]">
+      <h1 className="relative z-10 max-w-[520px] text-balance text-[28px] font-medium leading-[1.08] tracking-[-0.034em] text-foreground sm:text-[38px] sm:leading-[1.08] xl:text-[42px]">
         Craft fluid interfaces{" "}
         <span className="text-muted-foreground/85">that fade with precision.</span>
       </h1>
 
-      <p className="relative z-10 mt-4 max-w-[500px] text-[15px] leading-[1.6] tracking-[-0.008em] text-muted-foreground sm:text-[17px]">
+      <p className="relative z-10 mt-3 max-w-[480px] text-[14px] leading-[1.58] tracking-[-0.008em] text-muted-foreground sm:text-[15.5px]">
         Production-ready React components, workflows and blocks. Clean TypeScript you own,
         added with the shadcn CLI or MCP.
       </p>
-      <p className="relative z-10 mt-4 text-[15px] leading-[1.6] text-muted-foreground sm:text-[17px]">
+      <p className="relative z-10 mt-2.5 text-[14px] leading-[1.58] text-muted-foreground sm:text-[15.5px]">
         Ready for your next <RotatingUseCase />
       </p>
     </>

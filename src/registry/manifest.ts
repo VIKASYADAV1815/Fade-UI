@@ -780,6 +780,628 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/blocks/calendar-schedule-block/types.ts",
     ],
   },
+  {
+    slug: "ai-prompt-lens",
+    name: "AI Prompt Lens",
+    summary:
+      "Floating AI composer paired with an overlapping model selector featuring official Claude, Gemini, ChatGPT, and Cursor SVGs, 3D hover tilt, ambient auto-cycling, and blur-fade morphing.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-prompt-lens",
+    mcpPrompt:
+      "Install Fade UI's AI Prompt Lens illustration with official Claude, Gemini, ChatGPT, and Cursor SVGs, hover tilt, ambient auto-cycling, and blur-fade composer.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/ai-prompt-lens/ai-prompt-lens.tsx",
+      "src/registry/illustrations/ai-prompt-lens/icons.tsx",
+    ],
+  },
+  {
+    slug: "inline-mention-card",
+    name: "Code Review Thread",
+    summary:
+      "Double-bezel code review vignette with accented diff metric, reviewer reply, subtle hover tilt, ambient open/resolved cycling, and tactile one-click resolution.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "messaging",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/inline-mention-card",
+    mcpPrompt:
+      "Install Fade UI's Code Review Thread illustration with double-bezel tray, diff highlight, hover tilt, and tactile Resolve morph.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/inline-mention-card/inline-mention-card.tsx",
+    ],
+  },
+  {
+    slug: "invoice-sheet-stack",
+    name: "Payout Settlement Deck",
+    summary:
+      "Three-card fanned settlement deck that spreads physically on hover, featuring a 5-segment auto-clearing progress meter, tabular payout amount, and instant settle toggle.",
+    pillar: "illustrations",
+    domains: ["marketing", "charts"],
+    illustrationCategory: "billing",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/invoice-sheet-stack",
+    mcpPrompt:
+      "Install Fade UI's Payout Settlement Deck illustration with fanned hover cards, 5-segment live clearing meter, and instant settlement state.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/invoice-sheet-stack/invoice-sheet-stack.tsx",
+    ],
+  },
+  {
+    slug: "kanban-drop-vignette",
+    name: "Kanban Drag Snapshot",
+    summary:
+      "Feathered two-column sprint vignette featuring a physically tilted task card with 3D hover lift, ambient auto-drop loop, and spring snap into a dotted Ready for Review target.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "tasks",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/kanban-drop-vignette",
+    mcpPrompt:
+      "Install Fade UI's Kanban Drag Snapshot illustration with feathered mini columns, tilted lifted card, 3D hover tilt, and ambient auto-drop spring physics.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/kanban-drop-vignette/kanban-drop-vignette.tsx",
+    ],
+  },
+  {
+    slug: "voice-waveform-card",
+    name: "Voice Synth Card",
+    summary:
+      "Minimal text-to-speech vignette featuring a progressive spoken-phrase transcript highlight, 28-bar reactive audio waveform with click-to-seek, play/pause detent, and blur-fade speed switcher.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/voice-waveform-card",
+    mcpPrompt:
+      "Install Fade UI's Voice Synth Card illustration with progressive spoken transcript highlight, 28-bar reactive waveform, and tactile speed toggle.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/voice-waveform-card/voice-waveform-card.tsx",
+    ],
+  },
+  {
+    slug: "usage-flow-bridge",
+    name: "Multi-Provider Flow",
+    summary:
+      "Three miniature Vercel, Supabase, and Stripe usage cards converging along orthogonal SVG rails with traveling accent filaments into a machined hub and consolidated PDF rollup sheet.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/usage-flow-bridge",
+    mcpPrompt:
+      "Install Fade UI's Multi-Provider Flow illustration with Vercel, Supabase, and Stripe usage cards, converging SVG light filaments, and consolidated rollup card.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/usage-flow-bridge/usage-flow-bridge.tsx",
+    ],
+  },
+  {
+    slug: "webhook-retry-card",
+    name: "Webhook Delivery Trace",
+    summary:
+      "Double-bezel webhook retry vignette with official Stripe mark in a soft recessed badge, 3 interactive delivery attempt rows with gliding selection pill, shimmering retry status, and blur-fade trace notes.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/webhook-retry-card",
+    mcpPrompt:
+      "Install Fade UI's Webhook Delivery Trace illustration with official Stripe icon badge, 3 interactive retry attempt rows, gliding highlight, and blur-fade trace notes.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/webhook-retry-card/webhook-retry-card.tsx",
+    ],
+  },
+  {
+    slug: "calendar-invite-card",
+    name: "Meeting Invite Card",
+    summary:
+      "Crisp meeting invitation vignette with soft grayish video badge, shimmering countdown label, attendee avatar stack, and a gliding 3-way RSVP segmented control.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "tasks",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/calendar-invite-card",
+    mcpPrompt:
+      "Install Fade UI's Meeting Invite Card illustration with video badge, shimmering countdown, attendee avatars, and gliding Going/Maybe/Decline RSVP control.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/calendar-invite-card/calendar-invite-card.tsx",
+    ],
+  },
+  {
+    slug: "search-index-tilt",
+    name: "Semantic Search Lens",
+    summary:
+      "Perspective-tilted search sheet with feathered diagonal fade, shimmering Indexed badge, grayish micro-icon boxes, and inner-only row lerp focusing across semantic results.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/search-index-tilt",
+    mcpPrompt:
+      "Install Fade UI's Semantic Search Lens illustration with 3D perspective tilt, diagonal feathered fade, shimmering Indexed tag, and inner-row lerp.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/search-index-tilt/search-index-tilt.tsx",
+    ],
+  },
+  {
+    slug: "memory-context-tilt",
+    name: "Agent Memory Stack",
+    summary:
+      "Perspective-tilted agent memory sheet melting smoothly at the bottom edge, featuring a live animated token budget bar, shimmering Active status, and lerping remembered context rows.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/memory-context-tilt",
+    mcpPrompt:
+      "Install Fade UI's Agent Memory Stack illustration with 3D perspective tilt, feathered bottom fade, live token budget bar, and lerping memory rows.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/memory-context-tilt/memory-context-tilt.tsx",
+    ],
+  },
+  {
+    slug: "token-diff-tooltip",
+    name: "Live Spec Tooltip",
+    summary:
+      "Editorial release-spec vignette featuring borderless glossy gradient text highlights, a floating dark metric tooltip with caret that glides between tokens, shimmering Verified status, and approval footer.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "messaging",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/token-diff-tooltip",
+    mcpPrompt:
+      "Install Fade UI's Live Spec Tooltip illustration with borderless glossy gradient text highlights, floating metric tooltip, and blur-fade focus transitions.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/token-diff-tooltip/token-diff-tooltip.tsx",
+    ],
+  },
+  {
+    slug: "shortcut-command-dock",
+    name: "Keycap Command Deck",
+    summary:
+      "Tactile recessed triple-keycap shortcut well (Cmd, K, Return) with mechanical press travel, floating dark tooltip, official Vercel badge, and a borderless glossy gradient command strip.",
+    pillar: "illustrations",
+    domains: ["hardware", "workflows"],
+    illustrationCategory: "flows",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/shortcut-command-dock",
+    mcpPrompt:
+      "Install Fade UI's Keycap Command Deck illustration with sculpted Cmd+K+Enter keycaps, floating tooltip, and glossy gradient command preview.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/shortcut-command-dock/shortcut-command-dock.tsx",
+    ],
+  },
+  {
+    slug: "notification-dismiss-card",
+    name: "Smart Alert Queue",
+    summary:
+      "Double-bezel activity queue with official GitHub, Stripe, and Vercel icon badges where dismissing any alert dissolves its real pixels via Fade UI's HiDPI dispersion engine (toggleable between Fade and Smooth).",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "messaging",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/notification-dismiss-card",
+    mcpPrompt:
+      "Install Fade UI's Smart Alert Queue illustration with GitHub, Stripe, and Vercel badges and HiDPI canvas pixel dispersion on dismiss.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/notification-dismiss-card/notification-dismiss-card.tsx",
+    ],
+  },
+  {
+    slug: "api-rate-shield",
+    name: "Edge Rate Limiter",
+    summary:
+      "Double-bezel API traffic guard featuring an 18-bar request burst histogram, dashed cap threshold hairline, glossy status pill, and a gliding Normal / Burst / Limit traffic switcher.",
+    pillar: "illustrations",
+    domains: ["charts", "workflows"],
+    illustrationCategory: "flows",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/api-rate-shield",
+    mcpPrompt:
+      "Install Fade UI's Edge Rate Limiter illustration with an 18-bar interactive request histogram, threshold hairline, and Normal/Burst/Limit switcher.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/api-rate-shield/api-rate-shield.tsx",
+    ],
+  },
+  {
+    slug: "mobile-compose-sheet",
+    name: "Mobile Draft Sheet",
+    summary:
+      "Tall portrait iPhone double-bezel vignette melting smoothly at the bottom edge, featuring an iOS status bar, recipient avatar chip, glossy gradient inline highlight, and interactive send detent.",
+    pillar: "illustrations",
+    domains: ["ios", "marketing"],
+    illustrationCategory: "messaging",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/mobile-compose-sheet",
+    mcpPrompt:
+      "Install Fade UI's Mobile Draft Sheet illustration with a feathered portrait iPhone bezel, glossy inline highlight, and interactive send button.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/mobile-compose-sheet/mobile-compose-sheet.tsx",
+    ],
+  },
+  {
+    slug: "timeline-poll-strip",
+    name: "Vertical Activity Pulse",
+    summary:
+      "Frameless open vertical timeline rail with feathered top and bottom fade, gliding elevated milestone pill on hover/click, overlapping avatar stack, and shimmering Live indicator.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "tasks",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/timeline-poll-strip",
+    mcpPrompt:
+      "Install Fade UI's Vertical Activity Pulse illustration with a frameless feathered vertical rail, gliding milestone pill, and attendee avatars.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/timeline-poll-strip/timeline-poll-strip.tsx",
+    ],
+  },
+  {
+    slug: "file-upload-pill",
+    name: "Live Upload Card",
+    summary:
+      "Compact horizontal file upload vignette featuring a sculptural miniature PDF badge, shimmering Uploading state, animated progress bar, and click-to-complete confirmation.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "billing",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/file-upload-pill",
+    mcpPrompt:
+      "Install Fade UI's Live Upload Card illustration with sculptural PDF badge, shimmering status, and click-to-complete progress bar.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/file-upload-pill/file-upload-pill.tsx",
+    ],
+  },
+  {
+    slug: "passkey-vault-card",
+    name: "Biometric Passkey Gate",
+    summary:
+      "Compact square hardware-security vignette featuring a machined circular Touch ID well, animated SVG verification ring, FIDO2 & AES-256-GCM spec chips, and click-to-authenticate confirmation.",
+    pillar: "illustrations",
+    domains: ["hardware", "marketing"],
+    illustrationCategory: "security",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/passkey-vault-card",
+    mcpPrompt:
+      "Install Fade UI's Biometric Passkey Gate illustration with machined circular Touch ID sensor, animated verification ring, and FIDO2 security chips.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/passkey-vault-card/passkey-vault-card.tsx",
+    ],
+  },
+  {
+    slug: "conversion-lift-card",
+    name: "Live Revenue Pulse",
+    summary:
+      "Architectural MRR growth vignette featuring a glossy gradient delta badge, interactive cubic Bezier area sparkline with hover crosshair points, 30d/90d gliding switcher, and official Stripe sync footer.",
+    pillar: "illustrations",
+    domains: ["charts", "marketing"],
+    illustrationCategory: "growth",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/conversion-lift-card",
+    mcpPrompt:
+      "Install Fade UI's Live Revenue Pulse illustration with glossy growth badge, interactive SVG area sparkline, 30d/90d switcher, and Stripe sync footer.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/conversion-lift-card/conversion-lift-card.tsx",
+    ],
+  },
+  {
+    slug: "role-access-card",
+    name: "Team Role Switcher",
+    summary:
+      "Quiet workspace permissions vignette pairing real member avatars with an interactive inline Admin / Editor / Viewer role pill and live scope description.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "security",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/role-access-card",
+    mcpPrompt:
+      "Install Fade UI's Team Role Switcher illustration with member avatars, clickable Admin/Editor/Viewer role pill, and live permission scope copy.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/role-access-card/role-access-card.tsx",
+    ],
+  },
+  {
+    slug: "deploy-region-strip",
+    name: "Live Edge Regions",
+    summary:
+      "Low-profile horizontal 3-region double-bezel status strip (IAD1, FRA1, BOM1) with gliding active sheet elevation, live latency readouts, and operational uptime ticks.",
+    pillar: "illustrations",
+    domains: ["charts", "marketing"],
+    illustrationCategory: "growth",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/deploy-region-strip",
+    mcpPrompt:
+      "Install Fade UI's Live Edge Regions horizontal strip with IAD1, FRA1, and BOM1 latency tiles and gliding active elevation.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/deploy-region-strip/deploy-region-strip.tsx",
+    ],
+  },
+  {
+    slug: "ai-translate-card",
+    name: "Live Gloss Translation",
+    summary:
+      "Editorial translation vignette pairing muted source copy with a brushed-chromatic metallic rim card, whisper under-glow, gliding ES/JP/FR switcher, and blur-fade text morphing.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-translate-card",
+    mcpPrompt:
+      "Install Fade UI's Live Gloss Translation illustration with a brushed-chromatic metallic rim, ES/JP/FR switcher, and blur-fade text transitions.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/ai-translate-card/ai-translate-card.tsx",
+    ],
+  },
+  {
+    slug: "brand-integrations-card",
+    name: "Instant App Connector",
+    summary:
+      "Clean double-bezel integrations card featuring official Gemini, Supabase, and Stripe icons in soft matte boxes and tactile one-click connect toggles.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/brand-integrations-card",
+    mcpPrompt:
+      "Install Fade UI's Instant App Connector illustration with double-bezel tray, official Gemini, Supabase, and Stripe SVGs, and interactive connect toggles.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/brand-integrations-card/brand-integrations-card.tsx",
+    ],
+  },
+  {
+    slug: "commit-branch-tree",
+    name: "Chromatic Commit Tree",
+    summary:
+      "Minimal dual-rail SVG branch graph (cobalt main and coral feature with a tight S-curve merge), soft haloed commit nodes, active-branch typographic hierarchy, and right-edge feathering.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/commit-branch-tree",
+    mcpPrompt:
+      "Install Fade UI's Chromatic Commit Tree illustration with dual-rail cobalt and coral SVG branches, tight S-curve merge, soft haloed nodes, and interactive branch focus.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/commit-branch-tree/commit-branch-tree.tsx",
+    ],
+  },
+  {
+    slug: "ai-model-selector",
+    name: "Model Selector Rail",
+    summary:
+      "Frameless floating model trigger pill paired with a bottom-feathered model rail featuring official Claude, Gemini, ChatGPT, and Cursor SVGs, gliding active pill, and real Fade FX dispersion on switch.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-model-selector",
+    mcpPrompt:
+      "Install Fade UI's Model Selector Rail illustration with frameless floating trigger pill, bottom-feathered model list, official Claude/Gemini/ChatGPT/Cursor SVGs, and real Fade FX dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/ai-model-selector/ai-model-selector.tsx",
+    ],
+  },
+  {
+    slug: "agent-node-flow",
+    name: "Branching Agent Flow",
+    summary:
+      "Frameless spatial workflow graph on a radial-faded dot canvas connecting GitHub, Claude Router, Vercel, and Supabase nodes with curved Bézier pipes, traveling light filament, and interactive route switching.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/agent-node-flow",
+    mcpPrompt:
+      "Install Fade UI's Branching Agent Flow illustration with radial-faded dot canvas, curved Bézier pipes, traveling pulse filament, official GitHub/Claude/Vercel/Supabase SVGs, and interactive branch routing.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/agent-node-flow/agent-node-flow.tsx",
+    ],
+  },
+  {
+    slug: "edge-observatory-map",
+    name: "Dotted Edge World Map",
+    summary:
+      "Frameless flat dotted world map over a subtle coordinate grid with interactive SFO, FRA, BOM, and NRT edge pins, geodesic CurvatureBeam comets, and a live latency readout.",
+    pillar: "illustrations",
+    domains: ["charts", "marketing"],
+    illustrationCategory: "growth",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/edge-observatory-map",
+    mcpPrompt:
+      "Install Fade UI's Dotted Edge World Map illustration with flat dotted continents, geodesic CurvatureBeam routes, and interactive SFO/FRA/BOM/NRT latency pins.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/edge-observatory-map/edge-observatory-map.tsx",
+      "src/registry/illustrations/edge-observatory-map/world-dots.ts",
+    ],
+  },
+  {
+    slug: "editorial-studio-card",
+    name: "Silicon Compute Core",
+    summary:
+      "Frameless transparent isometric AI silicon chip etching with radiating circuit pathways and an interactive Inference/Cluster/Edge compute switcher.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/editorial-studio-card",
+    mcpPrompt:
+      "Install Fade UI's Silicon Compute Core illustration with transparent isometric cobalt-ink AI chip etching and interactive Inference/Cluster/Edge switcher.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/editorial-studio-card/editorial-studio-card.tsx",
+    ],
+  },
+  {
+    slug: "agent-trace-inspector",
+    name: "Agent Trace Inspector",
+    summary:
+      "Frameless multi-span agent execution waterfall with official Claude, Supabase, and Stripe tool icons, proportional timing bars, and a floating payload inspector with real Fade FX dispersion.",
+    pillar: "illustrations",
+    domains: ["agents", "workflows"],
+    illustrationCategory: "ai",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/agent-trace-inspector",
+    mcpPrompt:
+      "Install Fade UI's Agent Trace Inspector illustration with frameless execution waterfall spans, official tool icons, and a floating payload inspector with Fade FX.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/agent-trace-inspector/agent-trace-inspector.tsx",
+    ],
+  },
+  {
+    slug: "agent-activity-stack",
+    name: "Receding Agent Feed",
+    summary:
+      "Frameless depth-receding stack of live AI agent updates over a radial-faded dot canvas with official Claude, Gemini, and OpenAI badges and interactive spring-depth cycling.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "messaging",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/agent-activity-stack",
+    mcpPrompt:
+      "Install Fade UI's Receding Agent Feed illustration with 3 layered depth-receding AI agent cards over a radial-faded dot grid and spring click-to-cycle physics.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/agent-activity-stack/agent-activity-stack.tsx",
+    ],
+  },
+  {
+    slug: "secret-env-vault",
+    name: "Encrypted Secrets Vault",
+    summary:
+      "Frameless AES-256 environment secrets vault with Production/Preview scope toggle, official Stripe, OpenAI, and Supabase icons, one-click copy, and real Fade FX dispersion when revealing or masking tokens.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "security",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/secret-env-vault",
+    mcpPrompt:
+      "Install Fade UI's Encrypted Secrets Vault illustration with Production/Preview switcher, official Stripe/OpenAI/Supabase badges, and real Fade FX reveal/mask dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/secret-env-vault/secret-env-vault.tsx",
+    ],
+  },
 ];
 
 export function filterRegistry(

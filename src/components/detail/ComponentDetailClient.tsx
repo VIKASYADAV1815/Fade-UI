@@ -61,6 +61,16 @@ const ACCENT_SWATCHES = [
 /** Fixed-geometry pieces that are scaled down (not reflowed) on the phone frame. */
 const SCALE_ON_PHONE = new Set(["mechanical-keyboard", "pocket-wallet"]);
 
+/** Items that actually dissolve, dismiss, or transform elements with Fade FX. */
+const FADE_FX_SLUGS = new Set([
+  "notification-dismiss-card",
+  "token-diff-tooltip",
+  "ai-translate-card",
+  "ai-model-selector",
+  "agent-trace-inspector",
+  "secret-env-vault",
+]);
+
 const PROP_COLUMNS =
   "grid-cols-[minmax(0,150px)_minmax(0,200px)_minmax(0,100px)_minmax(0,1fr)]";
 
@@ -201,6 +211,270 @@ const COMPONENT_EDITORIAL_COPY: Record<string, EditorialDetailCopy> = {
       "Zero-JS static forms without client-side canvas support.",
     ],
   },
+  "ai-prompt-lens": {
+    overview:
+      "A double-bezel AI model pedestal featuring official Claude, Gemini, ChatGPT, and Cursor brand SVGs, ambient auto-cycling focus lift, 3D hover tilt, and a feathered blur-fade streaming preview sheet.",
+    whenToUse: [
+      "AI feature bento tiles and hero product showcases illustrating multi-model orchestration.",
+      "Minimal marketing surfaces needing recognizable brand logos and calm ambient motion.",
+    ],
+    whenNotToUse: [
+      "Full conversational chat interfaces needing thread history, file uploads, and streaming transcripts.",
+    ],
+  },
+  "inline-mention-card": {
+    overview:
+      "A double-bezel code review vignette pairing an accented diff metric with a reviewer reply, subtle hover tilt, ambient open/resolved cycling, and tactile one-click resolution.",
+    whenToUse: [
+      "Developer tools, PR review, and team collaboration feature cards.",
+      "Bento grids needing crisp interactive feedback without heavy dashboard chrome.",
+    ],
+    whenNotToUse: [
+      "Full threaded discussion panels — use Fade UI's Comment Thread component instead.",
+    ],
+  },
+  "invoice-sheet-stack": {
+    overview:
+      "A three-card fanned settlement deck that spreads physically on hover, paired with a 5-segment auto-clearing progress meter, tabular payout amount, and instant settle toggle.",
+    whenToUse: [
+      "Treasury, fintech, and automated payout capability sections.",
+      "Product landing pages replacing static PNG mockups with theme-aware interactive React visuals.",
+    ],
+    whenNotToUse: [
+      "Full accounting ledgers requiring multi-row line items, tax tables, and CSV export.",
+    ],
+  },
+  "kanban-drop-vignette": {
+    overview:
+      "A feathered vertical sprint queue with ambient auto-focus sweep, hover-reactive physical card tilt, gliding left accent bar, and blur-fade priority status pill.",
+    whenToUse: [
+      "Project management, issue tracker, and workflow automation bento cards.",
+      "Hero or feature sections demonstrating triage clarity in a compact, self-contained visual.",
+    ],
+    whenNotToUse: [
+      "Full interactive project boards — use Fade UI's Kanban Board or Task Manager Workspace instead.",
+    ],
+  },
+  "voice-waveform-card": {
+    overview:
+      "A minimal text-to-speech illustration pairing a progressive spoken-phrase transcript with a 28-bar reactive waveform, click-to-seek bars, and a tactile speed switcher.",
+    whenToUse: [
+      "AI voice, audio synthesis, podcast, and accessibility feature cards.",
+      "Bento grids replacing static audio mockups with lightweight reactive React visuals.",
+    ],
+    whenNotToUse: [
+      "Full media players requiring real Web Audio PCM decoding, volume sliders, and track playlists.",
+    ],
+  },
+  "usage-flow-bridge": {
+    overview:
+      "Three miniature Vercel, Supabase, and Stripe usage cards converging along orthogonal SVG rails with traveling accent filaments into a machined hub and consolidated PDF rollup sheet.",
+    whenToUse: [
+      "Billing aggregation, usage-based metering, ETL, and integration showcase sections.",
+      "SaaS landing pages illustrating multi-source consolidation without heavy canvas libraries.",
+    ],
+    whenNotToUse: [
+      "Editable node-graph builders needing drag-and-drop wiring and zoomable viewports.",
+    ],
+  },
+  "webhook-retry-card": {
+    overview:
+      "A double-bezel webhook delivery trace featuring an official Stripe icon badge, 3 interactive retry attempt rows with gliding selection pill, shimmering retry status, and blur-fade trace notes.",
+    whenToUse: [
+      "Developer API, webhook reliability, and observability feature bento cards.",
+      "SaaS landing sections demonstrating automatic retries and exponential backoff cleanly.",
+    ],
+    whenNotToUse: [
+      "Full production webhook log explorers requiring pagination, JSON body search, and manual replay queues.",
+    ],
+  },
+  "calendar-invite-card": {
+    overview:
+      "A crisp floating meeting invitation vignette with a soft grayish video badge, shimmering countdown label, attendee avatar stack, and a gliding 3-way RSVP segmented detent.",
+    whenToUse: [
+      "Scheduling, calendar, and team collaboration capability cards.",
+      "Product marketing pages illustrating instant RSVP workflows in a clean floating sheet.",
+    ],
+    whenNotToUse: [
+      "Full calendar event editors — use Fade UI's Calendar Schedule Workspace or Event Scheduler instead.",
+    ],
+  },
+  "search-index-tilt": {
+    overview:
+      "A perspective-tilted semantic search sheet melting smoothly along a diagonal feathered fade, pairing real micro-snippets, grayish icon boxes, and inner-only result row lerping.",
+    whenToUse: [
+      "AI search, knowledge-base indexing, and RAG retrieval feature bento cards.",
+      "Editorial hero slots needing dimensional perspective depth without heavy 3D canvases.",
+    ],
+    whenNotToUse: [
+      "Interactive command palettes — use a flat, un-tilted search dialog for actual user typing.",
+    ],
+  },
+  "memory-context-tilt": {
+    overview:
+      "A perspective-tilted agent memory card with feathered bottom fade, animated token window meter, shimmering Active badge, and lerping remembered context rows.",
+    whenToUse: [
+      "AI assistant memory, personalization, and context-window feature sections.",
+      "Product marketing pages illustrating persistent workspace preferences cleanly.",
+    ],
+    whenNotToUse: [
+      "Editable user preference forms where flat checkboxes and inputs are needed.",
+    ],
+  },
+  "token-diff-tooltip": {
+    overview:
+      "An editorial release-spec illustration featuring borderless glossy gradient inline highlights and a floating sculptural dark tooltip that glides smoothly between metrics.",
+    whenToUse: [
+      "Changelog, performance benchmark, and documentation product cards.",
+      "SaaS landing sections highlighting measurable engineering metrics with zero clutter.",
+    ],
+    whenNotToUse: [
+      "Long-form blog prose where floating tooltips would cover adjacent paragraphs.",
+    ],
+  },
+  "shortcut-command-dock": {
+    overview:
+      "A hardware-inspired triple-keycap shortcut well (Cmd, K, Return) with real mechanical press travel, a floating dark tooltip, and a borderless glossy gradient command strip.",
+    whenToUse: [
+      "Keyboard-first productivity, IDE, and command-palette feature bento tiles.",
+      "Developer tools illustrating speed and keyboard ergonomics cleanly.",
+    ],
+    whenNotToUse: [
+      "Mobile-only consumer apps where hardware keyboard shortcuts do not apply.",
+    ],
+  },
+  "notification-dismiss-card": {
+    overview:
+      "A double-bezel alert queue featuring official GitHub, Stripe, and Vercel badges where dismissing any alert dissolves its real rendered pixels via Fade UI's HiDPI dispersion engine.",
+    whenToUse: [
+      "Activity feeds, notifications, and developer changelog bento tiles.",
+      "Showcasing Fade UI's signature pixel-dispersion dismissal with an optional Smooth fallback.",
+    ],
+    whenNotToUse: [
+      "System-level toast queues — use Gravity Toast Stack or Apple Notification Stack instead.",
+    ],
+  },
+  "api-rate-shield": {
+    overview:
+      "A double-bezel edge rate-limiting vignette with an 18-bar interactive request histogram, dashed cap threshold hairline, glossy status badge, and Normal / Burst / Limit mode switcher.",
+    whenToUse: [
+      "API gateway, edge security, and developer platform capability sections.",
+      "SaaS bento grids illustrating throttling and quota protection without heavy chart libraries.",
+    ],
+    whenNotToUse: [
+      "Live observability consoles needing real-time WebSocket time-series streams and zoom.",
+    ],
+  },
+  "mobile-compose-sheet": {
+    overview:
+      "A tall portrait iPhone double-bezel vignette melting smoothly at the bottom edge, pairing an iOS status bar, recipient avatar chip, glossy inline highlight, and interactive send detent.",
+    whenToUse: [
+      "Mobile app showcases, messaging bento tiles, and cross-platform feature sections.",
+      "Layouts wanting a narrow portrait silhouette to break up wide rectangular card grids.",
+    ],
+    whenNotToUse: [
+      "Full interactive mobile email composers requiring keyboard attachments and rich formatting.",
+    ],
+  },
+  "timeline-poll-strip": {
+    overview:
+      "A frameless open vertical timeline rail with feathered top and bottom fade, gliding elevated milestone pill on hover/click, overlapping avatar stack, and shimmering Live tag.",
+    whenToUse: [
+      "Activity feeds, release milestones, and team voting feature cards.",
+      "Minimal bento tiles needing an airy, boxless vertical composition.",
+    ],
+    whenNotToUse: [
+      "Dense multi-day Gantt charts or audit logs with dozens of simultaneous entries.",
+    ],
+  },
+  "file-upload-pill": {
+    overview:
+      "A compact horizontal file upload vignette pairing a sculptural miniature PDF badge, shimmering Uploading indicator, animated progress bar, and click-to-complete confirmation.",
+    whenToUse: [
+      "Document management, storage, and form-upload feature bento cards.",
+      "Compact horizontal visual slots breaking up taller vertical illustration grids.",
+    ],
+    whenNotToUse: [
+      "Production drag-and-drop file dropzones requiring multi-file queues and server presigned URLs.",
+    ],
+  },
+  "passkey-vault-card": {
+    overview:
+      "A compact square hardware-security illustration featuring a machined circular Touch ID well, animated SVG verification ring, FIDO2 & AES-256-GCM spec chips, and click-to-authenticate feedback.",
+    whenToUse: [
+      "Security, enterprise compliance, and passkey authentication landing page sections.",
+      "Bento grids needing a crisp square circular-centerpiece silhouette.",
+    ],
+    whenNotToUse: [
+      "Real WebAuthn registration dialogs — wire native navigator.credentials.get() flows separately.",
+    ],
+  },
+  "conversion-lift-card": {
+    overview:
+      "An architectural MRR growth vignette combining a glossy gradient delta badge, interactive cubic Bezier area sparkline with hover crosshair points, 30d/90d switcher, and official Stripe sync footer.",
+    whenToUse: [
+      "SaaS landing page growth, revenue, and analytics capability cards.",
+      "Hero visual slots showcasing live business traction cleanly without heavy chart libraries.",
+    ],
+    whenNotToUse: [
+      "Full multi-series financial dashboards — use Live Analytics Overview block instead.",
+    ],
+  },
+  "role-access-card": {
+    overview:
+      "A quiet, restrained workspace permissions vignette pairing real member avatars with an interactive Admin / Editor / Viewer role pill and live scope description.",
+    whenToUse: [
+      "Enterprise RBAC, team management, and workspace security feature cards.",
+      "Minimal SaaS sections wanting realistic, non-flashy access control previews.",
+    ],
+    whenNotToUse: [
+      "Full member management tables requiring search, invites, and bulk actions.",
+    ],
+  },
+  "deploy-region-strip": {
+    overview:
+      "A low-profile horizontal 3-region double-bezel status strip (IAD1, FRA1, BOM1) with gliding active sheet elevation, live latency readouts, and operational uptime ticks.",
+    whenToUse: [
+      "Global infrastructure, multi-region deployment, and uptime SLA feature sections.",
+      "Compact horizontal bento slots breaking up taller vertical cards.",
+    ],
+    whenNotToUse: [
+      "Global status pages listing 30+ POP regions simultaneously.",
+    ],
+  },
+  "ai-translate-card": {
+    overview:
+      "An editorial localization vignette pairing muted source prose with a brushed-chromatic metallic rim card, whisper under-glow, gliding ES/JP/FR switcher, and blur-fade translation morphing.",
+    whenToUse: [
+      "AI localization, multilingual support, and global product landing sections.",
+      "Minimal bento cards wanting a refined chromatic sheen without loud neon gradients.",
+    ],
+    whenNotToUse: [
+      "Full translation management dashboards requiring glossaries and side-by-side string tables.",
+    ],
+  },
+  "brand-integrations-card": {
+    overview:
+      "A double-bezel app connector vignette with a delicate multi-hue chromatic bottom whisper glow, official Gemini, Supabase, and Stripe SVGs in grayish micro-boxes, and interactive connect toggles.",
+    whenToUse: [
+      "Ecosystem, integrations, and plugin marketplace feature cards.",
+      "SaaS landing pages illustrating one-click third-party connections cleanly.",
+    ],
+    whenNotToUse: [
+      "Full OAuth credential configuration drawers needing API key inputs and webhook URLs.",
+    ],
+  },
+  "commit-branch-tree": {
+    overview:
+      "A colorful multi-branch SVG git commit tree (cobalt main, violet feature, emerald hotfix) with a tapered bottom-only branch glow and interactive gliding commit focus.",
+    whenToUse: [
+      "Developer tools, version control, CI/CD, and release workflow landing sections.",
+      "Bento grids bringing Fade UI's signature commit-tree craft in crisp chromatic color.",
+    ],
+    whenNotToUse: [
+      "Full repository history browsers with hundreds of commits and merge diffs.",
+    ],
+  },
 };
 
 function getEditorialCopy(item: RegistryItem): EditorialDetailCopy {
@@ -325,6 +599,7 @@ export function ComponentDetailClient({
   const [stageSurface, setStageSurface] = useState<"auto" | "light" | "dark">("auto");
   const [viewport, setViewport] = useState<ViewportSize>("full");
   const [previewScale, setPreviewScale] = useState<number>(1);
+  const [fadeEnabled, setFadeEnabled] = useState<boolean>(true);
   const [accentHex, setAccentHex] = useState<string>(defaultAccent);
   const [controlsOpen, setControlsOpen] = useState<boolean>(false);
   const [fullscreen, setFullscreen] = useState<boolean>(false);
@@ -514,6 +789,7 @@ export function ComponentDetailClient({
     setAccentHex(defaultAccent);
     setViewport(isPhone || item.slug === "dynamic-island" ? "mobile" : "full");
     setPreviewScale(1);
+    setFadeEnabled(true);
     setStageSurface("auto");
     setReplayKey((k) => k + 1);
     playSound("morph");
@@ -661,7 +937,46 @@ export function ComponentDetailClient({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-current/10 pt-2.5">
+                {FADE_FX_SLUGS.has(item.slug) && (
+                  <div className="flex items-center justify-between gap-2 border-t border-current/10 pt-2.5">
+                    <span className="opacity-65">Fade FX</span>
+                    <div className="inline-flex items-center gap-0.5 rounded-[7px] bg-black/[0.05] p-0.5 dark:bg-white/[0.07]">
+                      {(
+                        [
+                          { id: true, label: "Fade" },
+                          { id: false, label: "Smooth" },
+                        ] as const
+                      ).map((opt) => {
+                        const active = fadeEnabled === opt.id;
+                        return (
+                          <button
+                            key={opt.label}
+                            type="button"
+                            onClick={() => {
+                              setFadeEnabled(opt.id);
+                              playSound("tick");
+                            }}
+                            className={`cursor-pointer rounded-[5px] px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                              active
+                                ? resolvedStageDark
+                                  ? "bg-white/15 text-white"
+                                  : "bg-white text-black shadow-xs"
+                                : "opacity-55 hover:opacity-100"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <div
+                  className={`flex items-center justify-between gap-2 ${
+                    FADE_FX_SLUGS.has(item.slug) ? "" : "border-t border-current/10 pt-2.5"
+                  }`}
+                >
                   <span className="opacity-65">Audio SFX</span>
                   <button
                     type="button"
@@ -850,6 +1165,7 @@ export function ComponentDetailClient({
                   {renderRegistryPreview(item.slug, {
                     accentHex,
                     soundEnabled,
+                    fadeEnabled,
                     compact: viewport === "mobile" && SCALE_ON_PHONE.has(item.slug),
                     onDevice: isIslandOnPhone,
                   })}
