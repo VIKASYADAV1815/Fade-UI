@@ -29,3 +29,8 @@ export { default as EditorialStudioCard } from "./editorial-studio-card/editoria
 export { default as AgentTraceInspector } from "./agent-trace-inspector/agent-trace-inspector";
 export { default as AgentActivityStack } from "./agent-activity-stack/agent-activity-stack";
 export { default as SecretEnvVault } from "./secret-env-vault/secret-env-vault";
+export { default as EcosystemFlowerGrid } from "./ecosystem-flower-grid/ecosystem-flower-grid";
+export { default as MacbookDeployPeek } from "./macbook-deploy-peek/macbook-deploy-peek";
+export { default as CliTerminalPeek } from "./cli-terminal-peek/cli-terminal-peek";
+export { default as MobileCheckoutPeek } from "./mobile-checkout-peek/mobile-checkout-peek";
+export { default as PerspectiveAnalyticsDeck } from "./perspective-analytics-deck/perspective-analytics-deck";

@@ -1402,6 +1402,106 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/illustrations/secret-env-vault/secret-env-vault.tsx",
     ],
   },
+  {
+    slug: "ecosystem-flower-grid",
+    name: "Ecosystem Stagger Matrix",
+    summary:
+      "Tight 4-5-4 interlocking staggered brand matrix with larger double-bezel tiles, side-feathered edge fade, official stack SVGs, and subtle hover micro-lift.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ecosystem-flower-grid",
+    mcpPrompt:
+      "Install Fade UI's Ecosystem Stagger Matrix illustration with interlocking 4-5-4 brick-offset brand tiles, side-feathered fade, and hover micro-lift.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/ecosystem-flower-grid/ecosystem-flower-grid.tsx",
+    ],
+  },
+  {
+    slug: "macbook-deploy-peek",
+    name: "Desktop Frame Peek",
+    summary:
+      "Minimal cropped desktop window illustration with machined bezel, 2-axis bottom and right feather fade, interactive Overview/Deploys/Edge sidebar tabs, and animated metric bars.",
+    pillar: "illustrations",
+    domains: ["charts", "marketing"],
+    illustrationCategory: "growth",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/macbook-deploy-peek",
+    mcpPrompt:
+      "Install Fade UI's Desktop Frame Peek illustration with cropped minimal device frame, 2-axis feather fade, and interactive Overview/Deploys/Edge metrics.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/illustrations/macbook-deploy-peek/macbook-deploy-peek.tsx",
+    ],
+  },
+  {
+    slug: "cli-terminal-peek",
+    name: "Terminal Release Peek",
+    summary:
+      "Cropped minimal CLI window corner peek with 2-axis bottom and right feather fade, npx/pnpm/bun switcher with real Fade FX dispersion, and shimmer install completion readout.",
+    pillar: "illustrations",
+    domains: ["workflows", "marketing"],
+    illustrationCategory: "flows",
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/cli-terminal-peek",
+    mcpPrompt:
+      "Install Fade UI's Terminal Release Peek illustration with 2-axis feathered window frame, npx/pnpm/bun switcher with Fade FX dispersion, and shimmer install feedback.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/cli-terminal-peek/cli-terminal-peek.tsx",
+    ],
+  },
+  {
+    slug: "mobile-checkout-peek",
+    name: "Mobile Checkout Peek",
+    summary:
+      "Simplified portrait iPhone top-half device peek with bottom-only feather fade, dead-center Dynamic Island, official Stripe badge, and one-tap Pay to Confirmed morph.",
+    pillar: "illustrations",
+    domains: ["marketing", "charts"],
+    illustrationCategory: "billing",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/mobile-checkout-peek",
+    mcpPrompt:
+      "Install Fade UI's Mobile Checkout Peek illustration with simplified portrait iPhone frame, bottom feather fade, official Stripe mark, and interactive payment confirmation.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/mobile-checkout-peek/mobile-checkout-peek.tsx",
+    ],
+  },
+  {
+    slug: "perspective-analytics-deck",
+    name: "Perspective Copilot Sheet",
+    summary:
+      "Into-the-screen perspective-tilted AI Copilot thread with complete bottom feather dissolve, official Claude badge, interactive Refactor/Audit/Explain prompts, and shimmer status.",
+    pillar: "illustrations",
+    domains: ["agents", "marketing"],
+    illustrationCategory: "ai",
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/perspective-analytics-deck",
+    mcpPrompt:
+      "Install Fade UI's Perspective Copilot Sheet illustration with into-the-screen perspective tilt, bottom feather dissolve, and interactive Refactor/Audit/Explain AI chat prompts.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/illustrations/perspective-analytics-deck/perspective-analytics-deck.tsx",
+    ],
+  },
 ];
 
 export function filterRegistry(

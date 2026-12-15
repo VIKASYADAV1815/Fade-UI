@@ -191,7 +191,7 @@ export function Hero() {
             className="grid grid-cols-1 sm:grid-cols-[24px_1fr]"
           >
             <div className="hidden sm:block" />
-            <div className="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6">
+            <div className="relative overflow-hidden px-4 pt-7 pb-5 sm:px-6 sm:pt-9 sm:pb-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-2 right-0 h-[180px] w-[220px] sm:h-[210px] sm:w-[300px]"

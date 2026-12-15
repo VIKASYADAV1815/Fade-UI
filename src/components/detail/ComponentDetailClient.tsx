@@ -69,6 +69,7 @@ const FADE_FX_SLUGS = new Set([
   "ai-model-selector",
   "agent-trace-inspector",
   "secret-env-vault",
+  "cli-terminal-peek",
 ]);
 
 const PROP_COLUMNS =

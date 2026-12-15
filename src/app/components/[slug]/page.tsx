@@ -19,8 +19,8 @@ function readComponentSource(files: string[]): string | undefined {
   }
 }
 
-// every slug is known at build time; nothing is rendered on demand
-export const dynamicParams = false;
+// every slug is known at build time in production; allow new slugs live in dev without restarting
+export const dynamicParams = process.env.NODE_ENV !== "production";
 
 export function generateStaticParams() {
   return REGISTRY_MANIFEST.map((item) => ({ slug: item.slug }));

@@ -115,6 +115,11 @@ const SINGLE_TILE_HEIGHT: Record<string, string> = {
   "agent-trace-inspector": "min-h-[268px]",
   "agent-activity-stack": "min-h-[262px]",
   "secret-env-vault": "min-h-[268px]",
+  "ecosystem-flower-grid": "min-h-[246px]",
+  "macbook-deploy-peek": "min-h-[240px]",
+  "cli-terminal-peek": "min-h-[236px]",
+  "mobile-checkout-peek": "min-h-[268px]",
+  "perspective-analytics-deck": "min-h-[262px]",
 };
 
 function distributeIntoColumns<T>(items: T[], columnCount: number): T[][] {

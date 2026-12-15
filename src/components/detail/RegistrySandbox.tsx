@@ -26,6 +26,7 @@ import {
   BrandIntegrationsCard,
   CalendarInviteCard,
   CalendarScheduleBlock,
+  CliTerminalPeek,
   CommentThread,
   CommitBranchTree,
   ConfettiButton,
@@ -34,6 +35,7 @@ import {
   DeployRegionStrip,
   DynamicCheckout,
   DynamicIsland,
+  EcosystemFlowerGrid,
   EdgeObservatoryMap,
   EditorialBentoBlock,
   EditorialStudioCard,
@@ -46,13 +48,16 @@ import {
   InvoiceSheetStack,
   KanbanBoard,
   KanbanDropVignette,
+  MacbookDeployPeek,
   MechanicalKeyboard,
   MemoryContextTilt,
   MilestoneTaskCard,
+  MobileCheckoutPeek,
   MobileComposeSheet,
   NotificationDismissCard,
   OnboardingFlowBlock,
   PasskeyVaultCard,
+  PerspectiveAnalyticsDeck,
   PocketWallet,
   RoleAccessCard,
   SearchIndexTilt,
@@ -160,6 +165,11 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "agent-trace-inspector": "#2563eb",
   "agent-activity-stack": "#2563eb",
   "secret-env-vault": "#2563eb",
+  "ecosystem-flower-grid": "#2563eb",
+  "macbook-deploy-peek": "#2563eb",
+  "cli-terminal-peek": "#2563eb",
+  "mobile-checkout-peek": "#2563eb",
+  "perspective-analytics-deck": "#2563eb",
 };
 
 export const REGISTRY_PREVIEW_MAP: Record<
@@ -1368,6 +1378,108 @@ export const REGISTRY_PREVIEW_MAP: Record<
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "ecosystem-flower-grid": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={360} naturalHeight={224} maxScale={0.86}>
+        <div className="w-[348px]">
+          <EcosystemFlowerGrid
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[348px]">
+        <EcosystemFlowerGrid
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "macbook-deploy-peek": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={376} naturalHeight={216} maxScale={0.86}>
+        <div className="w-[364px]">
+          <MacbookDeployPeek
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[364px]">
+        <MacbookDeployPeek
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "cli-terminal-peek": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={376} naturalHeight={208} maxScale={0.86}>
+        <div className="w-[364px]">
+          <CliTerminalPeek
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[364px]">
+        <CliTerminalPeek
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "mobile-checkout-peek": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={268} naturalHeight={240} maxScale={0.86}>
+        <div className="w-[248px]">
+          <MobileCheckoutPeek
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[248px]">
+        <MobileCheckoutPeek
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "perspective-analytics-deck": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={384} naturalHeight={242} maxScale={0.85}>
+        <div className="w-[372px]">
+          <PerspectiveAnalyticsDeck
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[372px]">
+        <PerspectiveAnalyticsDeck
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
         />
       </div>
@@ -3035,6 +3147,102 @@ export function FeatureCard() {
       { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Enables HiDPI pixel dispersion when masking or revealing a secret token." },
       { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile morph, copy, and tick audio cues." },
       { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows toggling Production/Preview, revealing keys, and copying tokens." },
+    ],
+  },
+  "ecosystem-flower-grid": {
+    code: `"use client";
+
+import EcosystemFlowerGrid from "@/components/fade-ui/ecosystem-flower-grid/ecosystem-flower-grid";
+
+export function StackFlowerVisual() {
+  return <EcosystemFlowerGrid accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import EcosystemFlowerGrid from "@/components/fade-ui/ecosystem-flower-grid/ecosystem-flower-grid";
+
+export function FeatureCard() {
+  return <EcosystemFlowerGrid accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the center hub highlight." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when hovering petal tiles." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables spring micro-lift and caption updates on hover." },
+    ],
+  },
+  "macbook-deploy-peek": {
+    code: `"use client";
+
+import MacbookDeployPeek from "@/components/fade-ui/macbook-deploy-peek/macbook-deploy-peek";
+
+export function DeviceFeatureVisual() {
+  return <MacbookDeployPeek accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import MacbookDeployPeek from "@/components/fade-ui/macbook-deploy-peek/macbook-deploy-peek";
+
+export function FeatureCard() {
+  return <MacbookDeployPeek accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active metric delta and peak bar." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a tactile tick when switching sidebar tabs." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking Overview, Deploys, and Edge tabs." },
+    ],
+  },
+  "cli-terminal-peek": {
+    code: `"use client";
+
+import CliTerminalPeek from "@/components/fade-ui/cli-terminal-peek/cli-terminal-peek";
+
+export function CliFeatureVisual() {
+  return <CliTerminalPeek accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import CliTerminalPeek from "@/components/fade-ui/cli-terminal-peek/cli-terminal-peek";
+
+export function FeatureCard() {
+  return <CliTerminalPeek accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the terminal prompt symbol." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Enables HiDPI pixel dispersion when switching npx, pnpm, and bun." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile morph/tick audio on switcher click." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking npx, pnpm, and bun tabs." },
+    ],
+  },
+  "mobile-checkout-peek": {
+    code: `"use client";
+
+import MobileCheckoutPeek from "@/components/fade-ui/mobile-checkout-peek/mobile-checkout-peek";
+
+export function MobilePayVisual() {
+  return <MobileCheckoutPeek accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import MobileCheckoutPeek from "@/components/fade-ui/mobile-checkout-peek/mobile-checkout-peek";
+
+export function FeatureCard() {
+  return <MobileCheckoutPeek accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the Pay button." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays confirmation audio when toggling paid state." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking the Pay button to toggle confirmation." },
+    ],
+  },
+  "perspective-analytics-deck": {
+    code: `"use client";
+
+import PerspectiveAnalyticsDeck from "@/components/fade-ui/perspective-analytics-deck/perspective-analytics-deck";
+
+export function MetricsFeatureVisual() {
+  return <PerspectiveAnalyticsDeck accent="#2563eb" soundEnabled />;
+}`,
+    usageCode: `import PerspectiveAnalyticsDeck from "@/components/fade-ui/perspective-analytics-deck/perspective-analytics-deck";
+
+export function FeatureCard() {
+  return <PerspectiveAnalyticsDeck accent="#2563eb" soundEnabled />;
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the sparkline curve, peak dot, and delta badge." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a soft tick when switching 7d, 30d, and 90d ranges." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking 7d, 30d, and 90d tabs to morph the chart." },
     ],
   },
 };
