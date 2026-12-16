@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Blocks, Cpu, GitBranch, Layers, LayoutTemplate } from "lucide-react";
 import {
   AgentActivityStack,
@@ -15,6 +15,7 @@ import {
   AgentTraceInspector,
   AgentWaterfallTrace,
   AiArtifactWorkbench,
+  AiAutomationFlow,
   AiChatbotBlock,
   AiChatUi,
   AiCitation,
@@ -23,6 +24,7 @@ import {
   AiInlineRewrite,
   AiModelSelector,
   AiPromptComposer,
+  AiPromptEnhancer,
   AiPromptLens,
   AiThinkingStream,
   AiToolCall,
@@ -60,6 +62,9 @@ import {
   KanbanBoard,
   KanbanDropVignette,
   MacbookDeployPeek,
+  MacosDock,
+  NotchIsland,
+  type NotchIslandActivity,
   MechanicalKeyboard,
   MemoryContextTilt,
   MilestoneTaskCard,
@@ -88,6 +93,7 @@ import {
   VoiceWaveformCard,
   WebhookRetryCard,
 } from "@/registry";
+import dynamic from "next/dynamic";
 import { FitPreview } from "@/components/preview/FitPreview";
 
 export interface PropDocRow {
@@ -127,6 +133,8 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "apple-notifications": "#2563eb",
   "kanban-board": "#2563eb",
   "dynamic-island": "#141416",
+  "notch-island": "#141416",
+  "macos-dock": "#2563eb",
   "gravity-toast-stack": "#10b981",
   "file-tree": "#2563eb",
   "comment-thread": "#2563eb",
@@ -200,7 +208,40 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "ai-voice-orb": "#2563eb",
   "ai-context-window": "#2563eb",
   "ai-artifact-workbench": "#2563eb",
+  "ai-prompt-enhancer": "#2563eb",
+  "ai-automation-flow": "#2563eb",
 };
+
+function NotchIslandDemo({ soundEnabled, className }: { soundEnabled?: boolean; className: string }) {
+  return (
+    <div className={`relative w-full ${className}`}>
+      <NotchIsland avatar="/images/fade-logo.svg" soundEnabled={soundEnabled} />
+    </div>
+  );
+}
+
+const DOCK_DEMO_ITEMS = [
+  { id: "settings", label: "System Settings", icon: "/images/dock/system.png" },
+  { id: "linkedin", label: "LinkedIn", icon: "/images/dock/linkedin.png" },
+  { id: "instagram", label: "Instagram", icon: "/images/dock/insta.png" },
+  { id: "github", label: "GitHub", icon: "/images/dock/github.png" },
+  { id: "x", label: "X", icon: "/images/dock/x.svg" },
+  { id: "support", label: "Support", icon: "/images/dock/tea.png", dividerBefore: true },
+];
+
+function MacosDockDemo({ soundEnabled }: { soundEnabled?: boolean }) {
+  return (
+    <div className="flex w-full justify-center px-2 pb-3 pt-16">
+      <MacosDock items={DOCK_DEMO_ITEMS} soundEnabled={soundEnabled} />
+    </div>
+  );
+}
+
+// three.js stays out of every other page's bundle
+const IosSiri = dynamic(() => import("@/registry/components/ios-siri/ios-siri"), {
+  ssr: false,
+  loading: () => <div className="h-[600px] w-[280px]" />,
+});
 
 export const REGISTRY_PREVIEW_MAP: Record<
   string,
@@ -233,6 +274,43 @@ export const REGISTRY_PREVIEW_MAP: Record<
       </FitPreview>
     ) : (
       <StackCarousel accent={opts?.accentHex} soundEnabled={opts?.soundEnabled} />
+    ),
+  "notch-island": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={460} naturalHeight={310} maxScale={0.9}>
+        <div className="w-[450px]">
+          <NotchIslandDemo className="h-[280px]" soundEnabled={opts?.soundEnabled} />
+        </div>
+      </FitPreview>
+    ) : (
+      <NotchIslandDemo className="min-h-[340px] flex-1" soundEnabled={opts?.soundEnabled} />
+    ),
+  "macos-dock": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={460} naturalHeight={250} maxScale={0.9}>
+        <div className="w-[450px]">
+          <MacosDockDemo soundEnabled={opts?.soundEnabled} />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[640px]">
+        <MacosDockDemo soundEnabled={opts?.soundEnabled} />
+      </div>
+    ),
+  "ios-siri": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={360} naturalHeight={650} maxScale={0.5}>
+        <IosSiri wallpaper="/images/siri-wallpaper.webp" showQuestion={false} soundEnabled={false} />
+      </FitPreview>
+    ) : (
+      <div className="w-full">
+        <IosSiri
+          controls
+          wallpaper="/images/siri-wallpaper.webp"
+          width={264}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
     ),
   "tag-input": (opts) =>
     opts?.compact ? (
@@ -1795,8 +1873,8 @@ export const REGISTRY_PREVIEW_MAP: Record<
     ),
   "ai-artifact-workbench": (opts) =>
     opts?.compact ? (
-      <FitPreview naturalWidth={400} naturalHeight={224} maxScale={0.82}>
-        <div className="w-[388px]">
+      <FitPreview naturalWidth={410} naturalHeight={236} maxScale={0.82}>
+        <div className="w-[396px]">
           <AiArtifactWorkbench
             accent={opts?.accentHex}
             soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
@@ -1806,11 +1884,54 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full max-w-[520px]">
+      <div className="w-full max-w-[548px]">
         <AiArtifactWorkbench
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-prompt-enhancer": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={396} naturalHeight={180} maxScale={0.84}>
+        <div className="w-[380px]">
+          <AiPromptEnhancer
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[528px]">
+        <AiPromptEnhancer
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-automation-flow": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={730} naturalHeight={396} maxScale={0.58}>
+        <div className="w-[720px]">
+          <AiAutomationFlow
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            interactive={opts?.interactive ?? false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[720px]">
+        <AiAutomationFlow
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+          interactive={opts?.interactive ?? true}
         />
       </div>
     ),
@@ -1959,6 +2080,102 @@ export function ShowcaseDeck() {
       { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle morph audio when swiping or cycling cards." },
       { name: "compact", type: "boolean", defaultValue: "false", description: "Renders deck-only compact preview for tight bento tiles." },
       { name: "className", type: "string", defaultValue: '""', description: "Optional wrapper classes." },
+    ],
+  },
+  "notch-island": {
+    code: `"use client";
+
+import { NotchIsland } from "@/components/fade-ui/notch-island/notch-island";
+
+// MacBook-style notch: elastic hover expand, live clock, morphing live activities.
+export { NotchIsland };`,
+    usageCode: `import { NotchIsland } from "@/components/fade-ui/notch-island/notch-island";
+
+export function Hero() {
+  return (
+    <div className="relative h-screen">
+      <NotchIsland
+        name="Ada Lovelace"
+        role="Engineer · London"
+        avatar="/me.jpg"
+        marquee="Portfolio · Ada Lovelace"
+        timeZone="Europe/London"
+        timeZoneLabel="GMT"
+        actions={[{ label: "GitHub", href: "https://github.com/ada" }]}
+      />
+    </div>
+  );
+}`,
+    props: [
+      { name: "name / role / bio", type: "string", defaultValue: "sample profile", description: "Profile content shown in the expanded notch." },
+      { name: "avatar", type: "string", defaultValue: "sample portrait", description: "Image URL for the avatar." },
+      { name: "status", type: "string", defaultValue: '"Live"', description: "Shimmering status label." },
+      { name: "marquee", type: "string", defaultValue: '"Fade UI · Components, workflows & blocks"', description: "Text scrolling in the closed notch." },
+      { name: "timeZone / timeZoneLabel", type: "string", defaultValue: '"Asia/Kolkata" / "IST"', description: "IANA time zone for the live clock and its label." },
+      { name: "actions", type: "NotchIslandAction[]", defaultValue: "Workflows, Library, Blocks", description: "Buttons in the expanded notch: label, icon, href, onClick, primary." },
+      { name: "activity", type: "NotchIslandActivity | null", defaultValue: "null", description: "Morphs the notch into a live activity; set to null to dismiss." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle Web Audio feedback." },
+      { name: "className", type: "string", defaultValue: "undefined", description: "Classes for the positioning layer, e.g. \"fixed z-50\"." },
+    ],
+  },
+  "macos-dock": {
+    code: `"use client";
+
+import { MacosDock } from "@/components/fade-ui/macos-dock/macos-dock";
+
+// Frosted glass dock with spring cursor magnification and hover tooltips.
+export { MacosDock };`,
+    usageCode: `import { MacosDock } from "@/components/fade-ui/macos-dock/macos-dock";
+
+export function AppDock() {
+  return (
+    <div className="fixed inset-x-0 bottom-3 flex justify-center">
+      <MacosDock
+        items={[
+          { id: "github", label: "GitHub", icon: "/icons/github.png", href: "https://github.com", active: true },
+          { id: "mail", label: "Mail", icon: "/icons/mail.png", onClick: () => console.log("mail") },
+        ]}
+      />
+    </div>
+  );
+}`,
+    props: [
+      { name: "items", type: "MacosDockItem[]", defaultValue: "sample apps", description: "Dock entries: id, label, icon (URL or node), href, onClick, active, dividerBefore." },
+      { name: "size", type: "number", defaultValue: "52", description: "Resting icon size in pixels." },
+      { name: "magnification", type: "boolean", defaultValue: "true", description: "Icons grow and lift as the cursor approaches." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays a subtle tick on hover and a soft tap on click." },
+      { name: "className", type: "string", defaultValue: "undefined", description: "Optional classes for the dock shell." },
+    ],
+  },
+  "ios-siri": {
+    code: `"use client";
+
+import { IosSiri } from "@/components/fade-ui/ios-siri/ios-siri";
+
+// iPhone frame with an Apple Intelligence Siri animation on a canvas.
+export { IosSiri };`,
+    usageCode: `import { IosSiri } from "@/components/fade-ui/ios-siri/ios-siri";
+
+export function Demo() {
+  return (
+    <IosSiri
+      mode="answer"
+      question="what can you build with Fade UI?"
+      answer={"# Fade UI\\n\\nComponents, workflows and blocks you own."}
+    />
+  );
+}`,
+    props: [
+      { name: "controls", type: "boolean", defaultValue: "false", description: "Shows a settings panel with the card type, text and a Hey Siri microphone switch." },
+      { name: "onAsk", type: "(question, mode) => string | void | Promise<string | void>", defaultValue: "undefined", description: "Called when a question is asked. Return text to show it as the answer, e.g. from your own AI API." },
+      { name: "mode", type: '"answer" | "messages" | "weather"', defaultValue: '"answer"', description: "Which card the Dynamic Island morphs into." },
+      { name: "question", type: "string", defaultValue: "per mode", description: "Text typed after Hey Siri." },
+      { name: "answer", type: "string", defaultValue: "Fade UI intro", description: "Answer card text. Supports # headings and **bold**." },
+      { name: "wallpaper", type: "string", defaultValue: "sample wallpaper", description: "Image URL for the phone wallpaper." },
+      { name: "speed", type: "number", defaultValue: "1", description: "Playback speed of the 10 second loop." },
+      { name: "width", type: "number", defaultValue: "280", description: "Device width in pixels." },
+      { name: "showQuestion", type: "boolean", defaultValue: "true", description: "Shows the typed question above the phone." },
+      { name: "className", type: "string", defaultValue: "undefined", description: "Optional classes for the root." },
     ],
   },
   "tag-input": {
@@ -3948,6 +4165,58 @@ export function GeneratedArtifactDemo() {
       { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves discarded iterations into HiDPI Fade pixels when resetting to v1." },
       { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile detent clicks and harmonic version-ready chimes." },
       { name: "onVersionChange", type: '(version: "v1" | "v2" | "v3") => void', defaultValue: "undefined", description: "Callback fired whenever the user switches or refines to a new artifact version." },
+    ],
+  },
+  "ai-prompt-enhancer": {
+    code: `"use client";
+
+import AiPromptEnhancer from "@/components/fade-ui/ai-prompt-enhancer/ai-prompt-enhancer";
+
+export function PromptOptimizer() {
+  return <AiPromptEnhancer accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiPromptEnhancer from "@/components/fade-ui/ai-prompt-enhancer/ai-prompt-enhancer";
+
+export function OptimizerDemo() {
+  return (
+    <AiPromptEnhancer
+      accent="#2563eb"
+      onApply={(enhanced) => console.log("Enhanced prompt", enhanced)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Primary accent tint for the Bayer dither ripple and active constraint pills." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves enhanced prompt text into HiDPI Fade micro-particles on revert." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile detent clicks and dual-tone chime on prompt enhancement." },
+      { name: "onApply", type: "(enhancedPrompt: string) => void", defaultValue: "undefined", description: "Callback fired once the prompt finishes optimizing." },
+    ],
+  },
+  "ai-automation-flow": {
+    code: `"use client";
+
+import AiAutomationFlow from "@/components/fade-ui/ai-automation-flow/ai-automation-flow";
+
+export function AutomationBuilder() {
+  return <AiAutomationFlow accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiAutomationFlow from "@/components/fade-ui/ai-automation-flow/ai-automation-flow";
+
+export function LeadTriageDemo() {
+  return (
+    <AiAutomationFlow
+      accent="#2563eb"
+      onRunComplete={({ preset, passed }) =>
+        console.log("Automation completed", { preset, passed })
+      }
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Primary accent tint for active signal pulses and the Bayer dither ripple." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves removed custom action nodes into HiDPI Fade micro-particles." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays precision step ticks, pass tones, and completion chimes." },
+      { name: "onRunComplete", type: '(payload: { preset: "leads" | "pr"; passed: number }) => void', defaultValue: "undefined", description: "Callback fired after a live test run finishes executing all enabled steps." },
     ],
   },
 };

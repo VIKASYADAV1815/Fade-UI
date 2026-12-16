@@ -225,6 +225,74 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     ],
   },
   {
+    slug: "notch-island",
+    name: "Notch Island",
+    summary:
+      "MacBook-style notch with an elastic hover expand, typewriter bio, live clock with rolling seconds, and morphing live activities.",
+    pillar: "components",
+    domains: ["ios", "hardware"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/notch-island",
+    mcpPrompt:
+      "Install Fade UI's Notch Island: a MacBook-style notch with elastic hover expand, profile card, live clock, and live activities.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/components/notch-island/notch-island.tsx",
+      "src/registry/components/notch-island/parts.tsx",
+    ],
+  },
+  {
+    slug: "macos-dock",
+    name: "macOS Dock",
+    summary:
+      "Frosted glass dock with spring cursor magnification, hover tooltips, running indicators, and dividers.",
+    pillar: "components",
+    domains: ["ios", "hardware"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/macos-dock",
+    mcpPrompt:
+      "Install Fade UI's macOS Dock with spring cursor magnification, hover tooltips, and running indicators.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/components/macos-dock/macos-dock.tsx",
+    ],
+  },
+  {
+    slug: "ios-siri",
+    name: "iOS Siri",
+    summary:
+      "Apple Intelligence Siri on an iPhone: the Dynamic Island opens into a liquid glass wave, then morphs into an answer, message or weather card.",
+    pillar: "components",
+    domains: ["ios", "hardware"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ios-siri",
+    mcpPrompt:
+      "Install Fade UI's iOS Siri: an iPhone with a liquid glass Dynamic Island Siri wave that morphs into an answer card with subtle iOS SFX.",
+    dependencies: ["three", "framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/ios-siri/ios-siri.tsx",
+      "src/registry/components/ios-siri/siri-prompt.tsx",
+      "src/registry/components/ios-siri/siri-controls.tsx",
+      "src/registry/components/ios-siri/audio.ts",
+      "src/registry/components/ios-siri/use-hey-siri.ts",
+      "src/registry/components/ios-siri/siriScreenDrawer.ts",
+      "src/registry/components/ios-siri/siriIslandShader.ts",
+      "src/registry/components/ios-siri/liquidGlassRenderer.ts",
+      "src/registry/components/ios-siri/siriAnswerCard.ts",
+      "src/registry/components/ios-siri/siriMessageCard.ts",
+      "src/registry/components/ios-siri/siriWeatherCard.ts",
+    ],
+  },
+  {
     slug: "dynamic-island",
     name: "Dynamic Island",
     summary:
@@ -531,6 +599,26 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/workflows/agent-memory-graph/constants.ts",
       "src/registry/workflows/agent-memory-graph/parts.tsx",
       "src/registry/workflows/agent-memory-graph/types.ts",
+    ],
+  },
+  {
+    slug: "ai-automation-flow",
+    name: "AI Automation Flow",
+    summary:
+      "Spatial 3-stage branching AI automation workflow canvas connecting Trigger (Stripe / GitHub) -> AI Agent Router (Claude 3.7 / GPT-4o with Bayer dither aura & streamed verdict) -> 3 parallel toggleable brand actions (Slack, Gmail, Notion, Linear, Discord) via synchronized tapered CurvatureBeam filaments, live shimmer execution, Fade FX branch muting, and a live streaming payload inspector.",
+    pillar: "workflows",
+    domains: ["workflows", "agents"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-automation-flow",
+    mcpPrompt:
+      "Install Fade UI's AI Automation Flow workflow canvas with CurvatureBeam tapered signal filaments, authentic Stripe/Claude/GPT-4o/Slack/Gmail/Notion/GitHub/Linear/Discord marks, calibrated shimmer execution, toggleable branches with Fade FX, and a live streaming payload inspector.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/workflows/ai-automation-flow/ai-automation-flow.tsx",
+      "src/registry/workflows/ai-automation-flow/audio.ts",
     ],
   },
   {
@@ -1783,6 +1871,26 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     files: [
       "src/registry/ai/ai-artifact-workbench/ai-artifact-workbench.tsx",
       "src/registry/ai/ai-artifact-workbench/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-prompt-enhancer",
+    name: "AI Prompt Enhancer",
+    summary:
+      "Two-layer Soft-Dock double-box prompt optimizer that transforms rough prompts via 1.1px Bayer micro-pixel ripples and kinetic word-by-word streaming into structured role, surface & output chips with a live Clarity Score gauge, toggleable constraint modifiers, Original/Enhanced diff toggle, and Fade FX revert.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-prompt-enhancer",
+    mcpPrompt:
+      "Install Fade UI's AI Prompt Enhancer in a two-layer Soft-Dock double-box with kinetic word-stream prompt optimization, live Clarity Score gauge, toggleable constraint pills, Original/Enhanced diff switch, Bayer dither aura, and Fade FX revert.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-prompt-enhancer/ai-prompt-enhancer.tsx",
+      "src/registry/ai/ai-prompt-enhancer/audio.ts",
     ],
   },
 ];

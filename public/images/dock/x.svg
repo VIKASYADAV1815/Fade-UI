@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="xBg" x1="60" y1="13" x2="60" y2="107" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272B" />
+      <stop offset="45%" stop-color="#111114" />
+      <stop offset="100%" stop-color="#050507" />
+    </linearGradient>
+    <linearGradient id="xGloss" x1="60" y1="13" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="94" height="94" rx="21" fill="url(#xBg)" />
+  <rect x="13.75" y="13.75" width="92.5" height="92.5" rx="20.25" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.2" />
+  <path d="M34 14H86C97.046 14 106 22.954 106 34V44C91 50 75.5 53.5 60 53.5C44.5 53.5 29 50 14 44V34C14 22.954 22.954 14 34 14Z" fill="url(#xGloss)" />
+  <g transform="translate(21, 21) scale(0.65)">
+    <path
+      d="M66.22 54.68L91.9 25H85.81L63.52 50.76L45.72 25H25.18L52.11 63.96L25.18 95H31.27L54.8 67.79L73.61 95H94.15L66.22 54.68ZM57.88 64.31L55.15 60.43L33.46 29.56H42.81L60.31 54.47L63.04 58.35L85.81 90.74H76.46L57.88 64.31Z"
+      fill="#FFFFFF"
+    />
+  </g>
+</svg>

@@ -138,6 +138,8 @@ const SINGLE_TILE_HEIGHT: Record<string, string> = {
   "ai-voice-orb": "min-h-[268px]",
   "ai-context-window": "min-h-[246px]",
   "ai-artifact-workbench": "min-h-[280px]",
+  "ai-prompt-enhancer": "min-h-[252px]",
+  "ai-automation-flow": "min-h-[268px]",
 };
 
 function distributeIntoColumns<T>(items: T[], columnCount: number): T[][] {

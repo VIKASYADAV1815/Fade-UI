@@ -87,6 +87,8 @@ const FADE_FX_SLUGS = new Set([
   "ai-voice-orb",
   "ai-context-window",
   "ai-artifact-workbench",
+  "ai-prompt-enhancer",
+  "ai-automation-flow",
 ]);
 
 const PROP_COLUMNS =
@@ -157,6 +159,48 @@ const COMPONENT_EDITORIAL_COPY: Record<string, EditorialDetailCopy> = {
       "Comparison tables where users must inspect 4+ items side-by-side simultaneously.",
       "Long text documentation that requires linear vertical scrolling.",
       "Strict form wizards where forward progress requires field validation.",
+    ],
+  },
+  "notch-island": {
+    overview:
+      "A MacBook-style notch that hangs from the top of its container, expands into a profile card on hover or tap, shows a live clock, and morphs into short live activities.",
+    whenToUse: [
+      "Portfolios and personal sites that want an OS-style identity card.",
+      "Desktop-like web apps surfacing short status updates such as sending, charging, or syncing.",
+      "Landing heroes where one memorable interactive detail sets the tone.",
+    ],
+    whenNotToUse: [
+      "Critical errors or messages the user must read and acknowledge.",
+      "Pages that already have a fixed header occupying the top center.",
+      "Primary navigation that needs to be visible without hovering.",
+    ],
+  },
+  "macos-dock": {
+    overview:
+      "A frosted glass dock with spring-driven cursor magnification, hover tooltips, running indicators, and dividers. Magnification switches off on small screens and for reduced motion.",
+    whenToUse: [
+      "Portfolio OS layouts, desktop-like web apps, and launcher bars.",
+      "A small set of social or app links that should feel tactile.",
+      "Bottom-centered quick actions with recognizable icons.",
+    ],
+    whenNotToUse: [
+      "Navigation with more than about eight destinations.",
+      "Text-first menus where icons alone would be ambiguous.",
+      "Dense mobile interfaces that already have a bottom tab bar.",
+    ],
+  },
+  "ios-siri": {
+    overview:
+      "An iPhone running Apple Intelligence Siri: the Dynamic Island opens into a liquid glass wave, the question types out, and the island morphs into an answer, message or weather card. Pure canvas and shaders, no 3D model to download.",
+    whenToUse: [
+      "Landing pages for AI assistants, voice products and mobile apps.",
+      "Feature sections that need a product demo without shipping a video.",
+      "Launch pages where an animated device carries the hero.",
+    ],
+    whenNotToUse: [
+      "A real voice interface: this is a scripted animation and does not listen.",
+      "Pages with many animated WebGL elements already on screen.",
+      "Tight bundles that cannot take three.js as a dependency.",
     ],
   },
   "tag-input": {
@@ -1254,10 +1298,10 @@ export function ComponentDetailClient({
 
             {/* Persistent Live Component Stage (Never Remounts on Device Switch!) */}
             <div
-              className={`relative z-10 flex min-h-0 flex-1 justify-center transition-[padding] duration-300 ${
+              className={`relative ${item.slug === "notch-island" ? "z-30" : "z-10"} flex min-h-0 flex-1 justify-center transition-[padding] duration-300 ${
                 isEdgeToEdgeFullscreen && isFullBleed
                   ? "h-full items-stretch overflow-hidden p-0"
-                  : isIslandOnPhone
+                  : isIslandOnPhone || item.slug === "notch-island"
                     ? "items-stretch overflow-hidden p-0"
                     : isFullBleed
                       ? `overflow-y-auto [align-items:safe_center] ${viewport === "mobile" ? "pt-12" : viewport === "tablet" ? "pt-9" : "p-0"}`
@@ -1274,7 +1318,7 @@ export function ComponentDetailClient({
                 key={`${replayKey}-${stageSurface}`}
                 style={{ transform: `scale(${previewScale})` }}
                 className={`flex w-full min-w-0 origin-center justify-center transition-transform duration-200 ${
-                  isIslandOnPhone || (isEdgeToEdgeFullscreen && isFullBleed)
+                  isIslandOnPhone || item.slug === "notch-island" || (isEdgeToEdgeFullscreen && isFullBleed)
                     ? "h-full items-stretch"
                     : "items-center"
                 }`}

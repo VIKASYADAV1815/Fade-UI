@@ -352,24 +352,30 @@ class DispersionStage {
 
   private ensureCanvas(): CanvasRenderingContext2D | null {
     if (typeof window === "undefined") return null;
-    // Cap DPR at 2x (Retina sharp while cutting GPU pixel fillrate by 2.25x vs 3x)
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    // Cap DPR at 1.5x on mobile phones for locked 60fps, 2x on desktop
+    const maxDpr = vw < 768 ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
     if (!this.canvas) {
       const c = document.createElement("canvas");
       c.setAttribute("aria-hidden", "true");
       c.style.position = "fixed";
-      c.style.inset = "0";
-      c.style.width = "100vw";
-      c.style.height = "100vh";
+      c.style.left = "0px";
+      c.style.top = "0px";
       c.style.pointerEvents = "none";
       c.style.zIndex = "9999";
       document.body.appendChild(c);
       this.canvas = c;
       this.ctx = c.getContext("2d");
     }
+
+    // Match exact visual viewport px (avoids mobile 100vh stretch that shifts particles downward!)
+    const cssW = `${vw}px`;
+    const cssH = `${vh}px`;
+    if (this.canvas.style.width !== cssW) this.canvas.style.width = cssW;
+    if (this.canvas.style.height !== cssH) this.canvas.style.height = cssH;
 
     const targetW = Math.round(vw * dpr);
     const targetH = Math.round(vh * dpr);
