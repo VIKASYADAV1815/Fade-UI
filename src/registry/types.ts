@@ -1,9 +1,17 @@
 export type AssetPillar =
   | "components"
+  | "ai"
   | "workflows"
   | "blocks"
   | "illustrations"
   | "screens";
+
+export type AiSubCategory =
+  | "all"
+  | "components"
+  | "blocks"
+  | "workflows"
+  | "illustrations";
 
 export type DomainCollection =
   | "ios"
@@ -74,6 +82,14 @@ export const ASSET_PILLARS: PillarMeta[] = [
     heading: "Components",
     description:
       "Apple-grade interactive primitives, silky fade transitions, vapor dissolve, and micro-widgets built for React 19.",
+  },
+  {
+    id: "ai",
+    label: "AI",
+    href: "/ai",
+    heading: "AI",
+    description:
+      "Prompt composers, model switchers, streaming inputs, agent workflows, and AI chat surfaces unified in one category.",
   },
   {
     id: "workflows",
@@ -181,3 +197,32 @@ export const ILLUSTRATION_CATEGORIES: {
   { id: "security", label: "Security & Auth", shortLabel: "Security" },
   { id: "growth", label: "Growth & Metrics", shortLabel: "Growth" },
 ];
+
+export const AI_SUBCATEGORIES: {
+  id: AiSubCategory;
+  label: string;
+  shortLabel: string;
+}[] = [
+  { id: "all", label: "All AI", shortLabel: "All" },
+  { id: "components", label: "AI Components", shortLabel: "Components" },
+  { id: "blocks", label: "AI Blocks", shortLabel: "Blocks" },
+  { id: "workflows", label: "AI Workflows", shortLabel: "Workflows" },
+  { id: "illustrations", label: "AI Illustrations", shortLabel: "Illustrations" },
+];
+
+export function isAiRegistryItem(item: RegistryItem): boolean {
+  return (
+    item.pillar === "ai" ||
+    item.domains.includes("agents") ||
+    item.illustrationCategory === "ai"
+  );
+}
+
+export function getAiSubCategory(
+  item: RegistryItem
+): Exclude<AiSubCategory, "all"> {
+  if (item.pillar === "ai" || item.pillar === "components") return "components";
+  if (item.pillar === "blocks") return "blocks";
+  if (item.pillar === "workflows") return "workflows";
+  return "illustrations";
+}

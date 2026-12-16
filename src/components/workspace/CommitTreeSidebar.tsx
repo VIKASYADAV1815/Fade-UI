@@ -56,8 +56,19 @@ export function CommitTreeSidebar({
   const normalizedQuery = query.trim().toLowerCase();
 
   const branches = useMemo(() => {
+    const AI_EXTRA_SLUGS = new Set([
+      "voice-note-recorder",
+      "ai-chatbot-block",
+      "ai-chat-ui",
+    ]);
+
     return PILLAR_LIST.map((pillar) => {
-      const allItems = REGISTRY_MANIFEST.filter((item) => item.pillar === pillar.id);
+      const allItems =
+        pillar.id === "ai"
+          ? REGISTRY_MANIFEST.filter(
+              (item) => item.pillar === "ai" || AI_EXTRA_SLUGS.has(item.slug)
+            )
+          : REGISTRY_MANIFEST.filter((item) => item.pillar === pillar.id);
       const filteredItems = normalizedQuery
         ? allItems.filter((item) => {
             const hay = `${item.name} ${item.summary} ${item.domains.join(" ")} ${item.slug}`.toLowerCase();
@@ -490,11 +501,11 @@ export function CommitTreeSidebar({
                         {branch.items.map((entry, itemIdx) => {
                           const isSelected = activeSlug === entry.slug;
                           const isLastItem = itemIdx === branch.items.length - 1;
-                          const itemRowKey = `item-${entry.slug}`;
+                          const itemRowKey = `item-${branch.pillar.id}-${entry.slug}`;
 
                           return (
                             <Link
-                              key={entry.slug}
+                              key={`${branch.pillar.id}-${entry.slug}`}
                               href={`/components/${entry.slug}`}
                               onMouseEnter={() => setHoveredKey(itemRowKey)}
                               onClick={() => {

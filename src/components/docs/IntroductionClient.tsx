@@ -6,7 +6,7 @@ import { TactileButton } from "@/components/ui/TactileButton";
 import { WorkspaceShell } from "@/components/workspace/WorkspaceShell";
 import { playSound } from "@/lib/sound";
 import { REGISTRY_MANIFEST } from "@/registry/manifest";
-import { PILLAR_LIST } from "@/registry/types";
+import { isAiRegistryItem, PILLAR_LIST } from "@/registry/types";
 
 const PRINCIPLES = [
   {
@@ -118,7 +118,7 @@ export function IntroductionClient() {
               Library structure
             </h2>
             <p className="mt-1 text-[12.5px] text-muted-foreground">
-              Assets are organized into five clean pillars — browse all together in{" "}
+              Assets are organized into six clean pillars — browse all together in{" "}
               <Link href="/library" className="font-medium text-foreground underline underline-offset-4">
                 /library
               </Link>{" "}
@@ -127,7 +127,10 @@ export function IntroductionClient() {
 
             <div className="mt-5 divide-y divide-black/[0.05] overflow-hidden rounded-[14px] bg-tile/75 dark:divide-white/[0.06]">
               {PILLAR_LIST.map((p) => {
-                const count = REGISTRY_MANIFEST.filter((i) => i.pillar === p.id).length;
+                const count =
+                  p.id === "ai"
+                    ? REGISTRY_MANIFEST.filter(isAiRegistryItem).length
+                    : REGISTRY_MANIFEST.filter((i) => i.pillar === p.id).length;
                 return (
                   <Link
                     key={p.id}

@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Docs", href: "/docs/introduction" },
   { label: "Library", href: "/library" },
   { label: "Components", href: "/components" },
+  { label: "AI", href: "/ai" },
   { label: "Blocks", href: "/blocks" },
   { label: "Templates", href: "/templates" },
   { label: "Pricing", href: "/#pricing" },

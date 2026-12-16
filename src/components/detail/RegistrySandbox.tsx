@@ -14,11 +14,20 @@ import {
   AgentStateLoop,
   AgentTraceInspector,
   AgentWaterfallTrace,
+  AiArtifactWorkbench,
   AiChatbotBlock,
   AiChatUi,
+  AiCitation,
+  AiCommandSearch,
+  AiContextWindow,
+  AiInlineRewrite,
   AiModelSelector,
+  AiPromptComposer,
   AiPromptLens,
+  AiThinkingStream,
+  AiToolCall,
   AiTranslateCard,
+  AiVoiceOrb,
   AnalyticsOverviewBlock,
   ApiRateShield,
   AppleNotificationStack,
@@ -40,8 +49,10 @@ import {
   EditorialBentoBlock,
   EditorialStudioCard,
   EventScheduler,
+  FileUploadDropzone,
   FileUploadPill,
   GravityToastStack,
+  HoldConfirmButton,
   InboxWorkspaceBlock,
   InlineMentionCard,
   InteractiveFileTree,
@@ -68,9 +79,12 @@ import {
   StackCarousel,
   TagInput,
   TaskManagerBlock,
+  TearConfirmTicket,
   TimelinePollStrip,
   TokenDiffTooltip,
   UsageFlowBridge,
+  UsageTierSlider,
+  VoiceNoteRecorder,
   VoiceWaveformCard,
   WebhookRetryCard,
 } from "@/registry";
@@ -97,6 +111,8 @@ export interface RegistryPreviewOptions {
   fadeEnabled?: boolean;
   /** Rendered as the whole screen of a phone frame */
   onDevice?: boolean;
+  /** Rendered edge-to-edge inside 100vw x 100dvh fullscreen preview */
+  fullscreen?: boolean;
 }
 
 export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
@@ -170,6 +186,20 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "cli-terminal-peek": "#2563eb",
   "mobile-checkout-peek": "#2563eb",
   "perspective-analytics-deck": "#2563eb",
+  "hold-confirm-button": "#e11d48",
+  "usage-tier-slider": "#2563eb",
+  "tear-confirm-ticket": "#2563eb",
+  "voice-note-recorder": "#2563eb",
+  "file-upload-dropzone": "#2563eb",
+  "ai-prompt-composer": "#2563eb",
+  "ai-citation": "#2563eb",
+  "ai-thinking-stream": "#2563eb",
+  "ai-command-search": "#2563eb",
+  "ai-inline-rewrite": "#2563eb",
+  "ai-tool-call": "#2563eb",
+  "ai-voice-orb": "#2563eb",
+  "ai-context-window": "#2563eb",
+  "ai-artifact-workbench": "#2563eb",
 };
 
 export const REGISTRY_PREVIEW_MAP: Record<
@@ -379,6 +409,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
           <MechanicalKeyboard
             accent={opts?.accentHex}
             soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
             interactive={opts?.interactive ?? false}
           />
         </div>
@@ -388,6 +419,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
         <MechanicalKeyboard
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
           interactive={opts?.interactive ?? true}
         />
       </div>
@@ -582,7 +614,7 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full max-w-[920px]">
+      <div className={opts?.fullscreen ? "w-full max-w-[1200px]" : "w-full max-w-[920px]"}>
         <EditorialBentoBlock
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
@@ -602,8 +634,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <AiChatbotBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -622,8 +655,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <AiChatUi
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -642,8 +676,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <TaskManagerBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -662,8 +697,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <AnalyticsOverviewBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -682,8 +718,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <OnboardingFlowBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -702,8 +739,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <BillingConsoleBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -722,8 +760,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <InboxWorkspaceBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -742,8 +781,9 @@ export const REGISTRY_PREVIEW_MAP: Record<
         </div>
       </FitPreview>
     ) : (
-      <div className="w-full">
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
         <CalendarScheduleBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : undefined}
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
@@ -1481,6 +1521,296 @@ export const REGISTRY_PREVIEW_MAP: Record<
           accent={opts?.accentHex}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "hold-confirm-button": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={360} naturalHeight={172} maxScale={0.84}>
+        <div className="w-[344px]">
+          <HoldConfirmButton
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[344px]">
+        <HoldConfirmButton
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "usage-tier-slider": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={424} naturalHeight={238} maxScale={0.78}>
+        <div className="w-[412px]">
+          <UsageTierSlider
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[412px]">
+        <UsageTierSlider
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "tear-confirm-ticket": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={540} naturalHeight={268} maxScale={0.7}>
+        <div className="w-[540px]">
+          <TearConfirmTicket
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[540px]">
+        <TearConfirmTicket
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "voice-note-recorder": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={412} naturalHeight={104} maxScale={0.82}>
+        <div className="w-[404px]">
+          <VoiceNoteRecorder
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[404px]">
+        <VoiceNoteRecorder
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "file-upload-dropzone": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={290} naturalHeight={230} maxScale={0.84}>
+        <div className="w-[280px]">
+          <FileUploadDropzone
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[460px]">
+        <FileUploadDropzone
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-prompt-composer": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={540} naturalHeight={202} maxScale={0.68}>
+        <div className="w-[520px]">
+          <AiPromptComposer
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[560px]">
+        <AiPromptComposer
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-citation": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={500} naturalHeight={184} maxScale={0.72}>
+        <div className="w-[488px]">
+          <AiCitation
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[560px]">
+        <AiCitation
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-thinking-stream": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={480} naturalHeight={178} maxScale={0.74}>
+        <div className="w-[464px]">
+          <AiThinkingStream
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[540px]">
+        <AiThinkingStream
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-command-search": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={500} naturalHeight={196} maxScale={0.7}>
+        <div className="w-[488px]">
+          <AiCommandSearch
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[540px]">
+        <AiCommandSearch
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-inline-rewrite": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={490} naturalHeight={170} maxScale={0.74}>
+        <div className="w-[476px]">
+          <AiInlineRewrite
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[560px]">
+        <AiInlineRewrite
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-tool-call": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={510} naturalHeight={208} maxScale={0.7}>
+        <div className="w-[496px]">
+          <AiToolCall
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[560px]">
+        <AiToolCall
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-voice-orb": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={260} naturalHeight={184} maxScale={0.86}>
+        <div className="w-[248px]">
+          <AiVoiceOrb
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[520px]">
+        <AiVoiceOrb
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-context-window": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={360} naturalHeight={132} maxScale={0.86}>
+        <div className="w-[340px]">
+          <AiContextWindow
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[492px]">
+        <AiContextWindow
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-artifact-workbench": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={400} naturalHeight={224} maxScale={0.82}>
+        <div className="w-[388px]">
+          <AiArtifactWorkbench
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[520px]">
+        <AiArtifactWorkbench
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
         />
       </div>
     ),
@@ -3245,6 +3575,381 @@ export function FeatureCard() {
       { name: "interactive", type: "boolean", defaultValue: "true", description: "Allows clicking 7d, 30d, and 90d tabs to morph the chart." },
     ],
   },
+  "hold-confirm-button": {
+    code: `"use client";
+
+import HoldConfirmButton from "@/components/fade-ui/hold-confirm-button/hold-confirm-button";
+
+export function DestructiveActionDemo() {
+  return <HoldConfirmButton holdDurationMs={1250} fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import HoldConfirmButton from "@/components/fade-ui/hold-confirm-button/hold-confirm-button";
+
+export function DangerZone() {
+  return (
+    <HoldConfirmButton
+      onConfirm={(id) => console.log("Deleted", id)}
+      onRestore={() => console.log("Restored")}
+    />
+  );
+}`,
+    props: [
+      { name: "holdDurationMs", type: "number", defaultValue: "1250", description: "Milliseconds to hold before disintegrating the active asset." },
+      { name: "label", type: "string", defaultValue: '"Hold to Delete"', description: "Idle button label prefix." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Enables HiDPI Fade pixel dispersion on delete and pixel coalescence on Restore." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays pitch-ramped ratchet clicks, spring recoil, and vapor shatter audio." },
+      { name: "onConfirm", type: "(assetId: string) => void", defaultValue: "undefined", description: "Callback fired once hold completes to 100%." },
+    ],
+  },
+  "usage-tier-slider": {
+    code: `"use client";
+
+import UsageTierSlider from "@/components/fade-ui/usage-tier-slider/usage-tier-slider";
+
+export function PricingFaderDemo() {
+  return <UsageTierSlider accent="#2563eb" defaultTierIndex={2} soundEnabled />;
+}`,
+    usageCode: `import UsageTierSlider from "@/components/fade-ui/usage-tier-slider/usage-tier-slider";
+
+export function PricingCard() {
+  return (
+    <UsageTierSlider
+      accent="#2563eb"
+      onTierChange={(tier, annual) => console.log(tier.name, annual)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to illuminated optical ticks, center fader ridge, and unit cost." },
+      { name: "defaultTierIndex", type: "number", defaultValue: "2", description: "Initial selected volume tier index (0 to 5)." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays rotary micrometer clicks and magnetic detent snaps." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Hides capability unlock chips for compact previews." },
+      { name: "onTierChange", type: "(tier: UsageTier, annual: boolean) => void", defaultValue: "undefined", description: "Callback fired whenever tier or billing cadence changes." },
+    ],
+  },
+  "tear-confirm-ticket": {
+    code: `"use client";
+
+import TearConfirmTicket from "@/components/fade-ui/tear-confirm-ticket/tear-confirm-ticket";
+
+export function ClaimPassDemo() {
+  return <TearConfirmTicket accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import TearConfirmTicket from "@/components/fade-ui/tear-confirm-ticket/tear-confirm-ticket";
+
+export function ReleaseTicket() {
+  return (
+    <TearConfirmTicket
+      title="Pro Access Pass"
+      subtitle="Early release · Full registry"
+      passId="#0482"
+      onTear={() => console.log("Pass claimed")}
+    />
+  );
+}`,
+    props: [
+      { name: "title", type: "string", defaultValue: '"Pro Access Pass"', description: "Primary pass title shown on the main ticket body." },
+      { name: "subtitle", type: "string", defaultValue: '"Early release · Full registry"', description: "Secondary metadata line below the title." },
+      { name: "passId", type: "string", defaultValue: '"#0482"', description: "Serial pass identifier shown in the top badge and footer." },
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color applied to the active rip point and progress hairline." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Disperses the detached stub into HiDPI Fade pixels upon tear completion." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Synthesizes velocity-reactive cardstock fiber rip ticks and confirmation chime." },
+      { name: "onTear", type: "() => void", defaultValue: "undefined", description: "Callback fired when the stub cleanly detaches." },
+    ],
+  },
+  "voice-note-recorder": {
+    code: `"use client";
+
+import VoiceNoteRecorder from "@/components/fade-ui/voice-note-recorder/voice-note-recorder";
+
+export function VoiceComposerDemo() {
+  return <VoiceNoteRecorder accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import VoiceNoteRecorder from "@/components/fade-ui/voice-note-recorder/voice-note-recorder";
+
+export function ComposerVoiceBar() {
+  return (
+    <VoiceNoteRecorder
+      accent="#2563eb"
+      onSave={({ durationSec, transcript }) =>
+        console.log("Saved", durationSec, transcript)
+      }
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the finish button, played waveform bars, and live word highlight." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves discarded or deleted notes into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile shutter-start, save chime, and micrometer scrub ticks." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Renders the sleek playback waveform pill for compact cards." },
+      { name: "onSave", type: "(payload: { durationSec: number; transcript: string }) => void", defaultValue: "undefined", description: "Callback fired once the user saves a recorded voice note." },
+    ],
+  },
+  "file-upload-dropzone": {
+    code: `"use client";
+
+import FileUploadDropzone from "@/components/fade-ui/file-upload-dropzone/file-upload-dropzone";
+
+export function AssetUploader() {
+  return <FileUploadDropzone accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import FileUploadDropzone from "@/components/fade-ui/file-upload-dropzone/file-upload-dropzone";
+
+export function UploadForm() {
+  return (
+    <FileUploadDropzone
+      accent="#2563eb"
+      onFilesAdded={(files) => console.log("Added", files)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for active progress rings, transfer bars, and drop highlight." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves removed files into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile drop, pause/resume, completion chime, and remove acoustics." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Renders a tighter preview with up to 2 queued files." },
+      { name: "onFilesAdded", type: "(files: File[]) => void", defaultValue: "undefined", description: "Callback receiving native File objects dropped or selected by the user." },
+    ],
+  },
+  "ai-prompt-composer": {
+    code: `"use client";
+
+import AiPromptComposer from "@/components/fade-ui/ai-prompt-composer/ai-prompt-composer";
+
+export function AssistantBar() {
+  return <AiPromptComposer accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiPromptComposer from "@/components/fade-ui/ai-prompt-composer/ai-prompt-composer";
+
+export function PromptInputDemo() {
+  return (
+    <AiPromptComposer
+      accent="#2563eb"
+      onSubmit={({ prompt, modelId, mode, attachments }) =>
+        console.log({ prompt, modelId, mode, attachments })
+      }
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for drop highlights and dictation waveform emphasis." },
+      { name: "placeholder", type: "string", defaultValue: '"Ask anything, type / for commands..."', description: "Placeholder text inside the elevated prompt sheet." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves removed stacked asset cards and cleared answers into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle Web Audio micro-clicks on model switch, mode glide, and send." },
+      { name: "onSubmit", type: "(payload) => void", defaultValue: "undefined", description: "Callback fired with prompt, modelId, active mode (search | think | fast), and attachment names." },
+    ],
+  },
+  "ai-citation": {
+    code: `"use client";
+
+import AiCitation from "@/components/fade-ui/ai-citation/ai-citation";
+
+export function VerifiedSummary() {
+  return <AiCitation defaultStyle="named" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiCitation from "@/components/fade-ui/ai-citation/ai-citation";
+
+export function CitationDemo() {
+  return (
+    <AiCitation
+      defaultStyle="named"
+      fadeEnabled
+      soundEnabled
+    />
+  );
+}`,
+    props: [
+      { name: "defaultStyle", type: '"named" | "numbered"', defaultValue: '"named"', description: "Sets initial inline citation format between named brand pills and compact [1] markers." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves dismissed source cards into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile micro-clicks on citation hover, pin, and quote copy." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Renders a condensed inline excerpt with stacked source badges for tight cards." },
+    ],
+  },
+  "ai-thinking-stream": {
+    code: `"use client";
+
+import AiThinkingStream from "@/components/fade-ui/ai-thinking-stream/ai-thinking-stream";
+
+export function ReasoningTrace() {
+  return <AiThinkingStream defaultDepth="balanced" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiThinkingStream from "@/components/fade-ui/ai-thinking-stream/ai-thinking-stream";
+
+export function ThinkingDemo() {
+  return (
+    <AiThinkingStream
+      defaultDepth="balanced"
+      fadeEnabled
+      soundEnabled
+    />
+  );
+}`,
+    props: [
+      { name: "defaultDepth", type: '"quick" | "balanced" | "deep"', defaultValue: '"balanced"', description: "Sets initial reasoning depth and step sequence." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves dismissed reasoning steps into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile clicks on depth switch, replay, and completion chime." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Renders a settled compact summary of 3 reasoning steps for catalog tiles." },
+    ],
+  },
+  "ai-command-search": {
+    code: `"use client";
+
+import AiCommandSearch from "@/components/fade-ui/ai-command-search/ai-command-search";
+
+export function WorkspaceSearch() {
+  return <AiCommandSearch accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiCommandSearch from "@/components/fade-ui/ai-command-search/ai-command-search";
+
+export function SearchBarDemo() {
+  return (
+    <AiCommandSearch
+      accent="#2563eb"
+      onSelectDoc={(doc) => console.log("Opened", doc.title)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for matched query highlights, Ask AI dither pulse, and verified source badges." },
+      { name: "defaultMode", type: '"search" | "ask"', defaultValue: '"search"', description: "Initial active tab between instant doc search and Ask AI." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves cleared AI answers into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile ticks on mode switch, confirm, and clear." },
+      { name: "onSelectDoc", type: "(doc: SearchDocItem) => void", defaultValue: "undefined", description: "Callback fired when a user selects a search result." },
+    ],
+  },
+  "ai-inline-rewrite": {
+    code: `"use client";
+
+import AiInlineRewrite from "@/components/fade-ui/ai-inline-rewrite/ai-inline-rewrite";
+
+export function EditorialAssistant() {
+  return <AiInlineRewrite accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiInlineRewrite from "@/components/fade-ui/ai-inline-rewrite/ai-inline-rewrite";
+
+export function InlineRewriteDemo() {
+  return (
+    <AiInlineRewrite
+      accent="#2563eb"
+      onAccept={({ before, after, tone }) =>
+        console.log("Accepted", tone, { before, after })
+      }
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Highlight wash color for the currently selected editorial sentence." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves replaced or discarded diff spans into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile ticks on sentence select, tone switch, accept, and discard." },
+      { name: "onAccept", type: "(payload) => void", defaultValue: "undefined", description: "Callback fired when the user accepts an inline rewrite diff." },
+    ],
+  },
+  "ai-tool-call": {
+    code: `"use client";
+
+import AiToolCall from "@/components/fade-ui/ai-tool-call/ai-tool-call";
+
+export function AgentTranscript() {
+  return <AiToolCall accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiToolCall from "@/components/fade-ui/ai-tool-call/ai-tool-call";
+
+export function ToolApprovalDemo() {
+  return (
+    <AiToolCall
+      accent="#2563eb"
+      onApprove={(tool) => console.log("Approved", tool)}
+      onDecline={(tool) => console.log("Skipped", tool)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the Bayer DitherTopAura wave and live pixel pulse." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves skipped code-diff blocks into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile ticks on tool expand, approve, skip, and completion chime." },
+      { name: "onApprove", type: "(toolName: string) => void", defaultValue: "undefined", description: "Callback fired when the user approves the write-gate tool call." },
+      { name: "onDecline", type: "(toolName: string) => void", defaultValue: "undefined", description: "Callback fired when the user skips the write-gate tool call." },
+    ],
+  },
+  "ai-voice-orb": {
+    code: `"use client";
+
+import AiVoiceOrb from "@/components/fade-ui/ai-voice-orb/ai-voice-orb";
+
+export function VoiceAssistant() {
+  return <AiVoiceOrb accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiVoiceOrb from "@/components/fade-ui/ai-voice-orb/ai-voice-orb";
+
+export function VoiceSessionDemo() {
+  return (
+    <AiVoiceOrb
+      accent="#2563eb"
+      onTranscript={({ user, reply }) =>
+        console.log("Voice turn", { user, reply })
+      }
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Primary cerulean/fluid pigment tint blended inside the WebGL GLSL sphere shader." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves cleared voice transcripts into HiDPI Fade pixels." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle harmonic lift and stop chimes on voice turn start/end." },
+      { name: "onTranscript", type: "(payload: { user: string; reply: string }) => void", defaultValue: "undefined", description: "Callback fired once a spoken turn is transcribed and answered." },
+    ],
+  },
+  "ai-context-window": {
+    code: `"use client";
+
+import AiContextWindow from "@/components/fade-ui/ai-context-window/ai-context-window";
+
+export function ContextInspector() {
+  return <AiContextWindow accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiContextWindow from "@/components/fade-ui/ai-context-window/ai-context-window";
+
+export function WorkspaceContextMeter() {
+  return (
+    <AiContextWindow
+      accent="#2563eb"
+      onTokensChange={({ used, limit }) =>
+        console.log("Context budget", { used, limit })
+      }
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Primary accent hue for the Files arc segment and Bayer compaction ripple." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves pruned context rows into HiDPI Fade micro-particles." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle detent, dissolve, and compaction confirmation audio cues." },
+      { name: "onTokensChange", type: "(payload: { used: number; limit: number }) => void", defaultValue: "undefined", description: "Callback fired whenever token budget or active model window changes." },
+    ],
+  },
+  "ai-artifact-workbench": {
+    code: `"use client";
+
+import AiArtifactWorkbench from "@/components/fade-ui/ai-artifact-workbench/ai-artifact-workbench";
+
+export function ArtifactStudio() {
+  return <AiArtifactWorkbench accent="#2563eb" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import AiArtifactWorkbench from "@/components/fade-ui/ai-artifact-workbench/ai-artifact-workbench";
+
+export function GeneratedArtifactDemo() {
+  return (
+    <AiArtifactWorkbench
+      accent="#2563eb"
+      onVersionChange={(v) => console.log("Active version", v)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Primary accent tint for the Bayer dither refinement wave and preview badge." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves discarded iterations into HiDPI Fade pixels when resetting to v1." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile detent clicks and harmonic version-ready chimes." },
+      { name: "onVersionChange", type: '(version: "v1" | "v2" | "v3") => void', defaultValue: "undefined", description: "Callback fired whenever the user switches or refines to a new artifact version." },
+    ],
+  },
 };
 
 const PILLAR_EMPTY_META: Record<
@@ -3252,6 +3957,7 @@ const PILLAR_EMPTY_META: Record<
   { label: string; hint: string; icon: typeof Layers }
 > = {
   "pillar:components": { label: "Components", hint: "src/registry/components", icon: Layers },
+  "pillar:ai": { label: "AI", hint: "src/registry/ai", icon: Cpu },
   "pillar:workflows": { label: "Workflows", hint: "src/registry/workflows", icon: GitBranch },
   "pillar:blocks": { label: "Blocks", hint: "src/registry/blocks", icon: Blocks },
   "pillar:illustrations": { label: "Illustrations", hint: "src/registry/illustrations", icon: Cpu },

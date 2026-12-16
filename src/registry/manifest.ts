@@ -1,4 +1,4 @@
-import type { RegistryFilterState, RegistryItem } from "./types";
+import { isAiRegistryItem, type RegistryFilterState, type RegistryItem } from "./types";
 
 /**
  * Single source of truth for Fade UI's filterable registry catalog
@@ -1502,6 +1502,289 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/illustrations/perspective-analytics-deck/perspective-analytics-deck.tsx",
     ],
   },
+  {
+    slug: "hold-confirm-button",
+    name: "Kinetic Hold-to-Delete",
+    summary:
+      "Destructive hold-to-confirm workbench powered by a real-time WebGL GLSL thermal ionization shader, accelerating Swiss-watch Web Audio ratchet clicks, spring-damper recoil, tension vibration, and HiDPI Fade pixel disintegration with coalescing Restore.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/hold-confirm-button",
+    mcpPrompt:
+      "Install Fade UI's Kinetic Hold-to-Delete component with real-time WebGL GLSL vapor frontier shader, accelerating ratchet Web Audio, spring recoil, and HiDPI Fade pixel dispersion with Restore.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/hold-confirm-button/hold-confirm-button.tsx",
+      "src/registry/components/hold-confirm-button/vapor-shader.ts",
+      "src/registry/components/hold-confirm-button/audio.ts",
+    ],
+  },
+  {
+    slug: "usage-tier-slider",
+    name: "Magnetic Detent Pricing Slider",
+    summary:
+      "Machined hardware pricing fader with 36 Gaussian-wave optical micrometer ticks, magnetic gravity-well snap detents, pitch-ramped rotary Web Audio clicks, mechanical rolling odometer price digits, and live capability unlocks.",
+    pillar: "components",
+    domains: ["charts", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/usage-tier-slider",
+    mcpPrompt:
+      "Install Fade UI's Magnetic Detent Pricing Slider with 36-tick optical Gaussian wave track, magnetic snap physics, rolling odometer digits, rotary Web Audio ticks, and Annual/Monthly toggle.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/components/usage-tier-slider/usage-tier-slider.tsx",
+      "src/registry/components/usage-tier-slider/audio.ts",
+    ],
+  },
+  {
+    slug: "tear-confirm-ticket",
+    name: "Perforated Tear Pass",
+    summary:
+      "WebGL GLSL 3D curving cardstock boarding pass with real-time cylindrical paper bending, dynamic crease lighting & cast shadows, view-angle holographic security foil, fibrous deckle tear seam, Web Audio paper-rip synth, and HiDPI Fade pixel dispersion.",
+    pillar: "components",
+    domains: ["hardware", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/tear-confirm-ticket",
+    mcpPrompt:
+      "Install Fade UI's WebGL GLSL 3D Perforated Tear Pass with real cylindrical paper bending, studio crease lighting, holographic security foil, Web Audio cardstock fiber rip synthesis, and Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/tear-confirm-ticket/tear-confirm-ticket.tsx",
+      "src/registry/components/tear-confirm-ticket/tear-shader.ts",
+      "src/registry/components/tear-confirm-ticket/audio.ts",
+    ],
+  },
+  {
+    slug: "voice-note-recorder",
+    name: "Studio Voice Note Recorder",
+    summary:
+      "Double-bezel 3-state morphing voice recorder and AI transcript dock featuring a scrolling 48-bar acoustic waveform (live browser Mic FFT + instant Studio demo), live dB peak meter, word-by-word blur-fade transcription, drag-to-scrub playback with synced word highlighting, speed toggle, one-click copy, and Fade FX pixel-dispersion delete.",
+    pillar: "components",
+    domains: ["agents", "hardware"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/voice-note-recorder",
+    mcpPrompt:
+      "Install Fade UI's Studio Voice Note Recorder with 3-state spring morphing, live 48-bar waveform (real Mic FFT + Studio demo), blur-fade word streaming transcript, scrubbable playback with synced word highlighting, and Fade pixel-dispersion delete.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/voice-note-recorder/voice-note-recorder.tsx",
+      "src/registry/components/voice-note-recorder/audio.ts",
+    ],
+  },
+  {
+    slug: "file-upload-dropzone",
+    name: "Kinetic Folder Dropzone",
+    summary:
+      "Unboxed 3D hinged frosted folder pocket and liquid-sweep upload queue — hovering or dragging opens the acrylic front flap in perspective, fans tucked sheets inside, catches dropped files with spring compression, fills transfer cards with a live liquid frontier & rolling odometer digits, draws completion checks, and dissolves removed files with Fade FX pixel dispersion.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/file-upload-dropzone",
+    mcpPrompt:
+      "Install Fade UI's Kinetic Folder Dropzone with a 3D hinged frosted folder pocket, fanning internal file sheets, catch bounce animation, full-card liquid transfer fill with rolling odometer digits, and Fade pixel-dispersion delete.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/file-upload-dropzone/file-upload-dropzone.tsx",
+      "src/registry/components/file-upload-dropzone/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-prompt-composer",
+    name: "AI Prompt Composer",
+    summary:
+      "Minimal 2-layer Soft-Dock AI composer with squarish tilted uploaded assets peeking out of the top bezel, official Claude 3.7 / ChatGPT 4o / Gemini 2.5 / Grok 3 switcher, gliding Web Search / Think / Fast rail with pixel-dither pulse wave, and an unboxed frameless answer surface with calibrated shimmer and animated Wikipedia, YouTube & GitHub source logos.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-prompt-composer",
+    mcpPrompt:
+      "Install Fade UI's 2-layer AI Prompt Composer with top-peeking tilted squarish attachment cards, official Claude/ChatGPT/Gemini/Grok switcher, gliding Web Search/Think/Fast dither bar, and unboxed frameless answer streaming with animated Wikipedia/YouTube/GitHub source logos.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-prompt-composer/ai-prompt-composer.tsx",
+      "src/registry/ai/ai-prompt-composer/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-citation",
+    name: "AI Citation",
+    summary:
+      "Frameless editorial AI citation surface with bidirectional sentence-to-source highlighting, floating double-bezel Wikipedia / YouTube / GitHub / MIT Press quote inspection cards, live Named vs Compact [1] switcher, expandable source rail, and Fade FX pixel dispersion on source dismiss.",
+    pillar: "ai",
+    domains: ["agents", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-citation",
+    mcpPrompt:
+      "Install Fade UI's AI Citation component with frameless editorial prose, bidirectional claim highlighting, floating Wikipedia/YouTube/GitHub/MIT Press quote verification cards, Named vs Compact [1] toggle, and Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-citation/ai-citation.tsx",
+      "src/registry/ai/ai-citation/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-thinking-stream",
+    name: "AI Thinking Stream",
+    summary:
+      "Collapsible 2-layer chain-of-thought reasoning stream with a live 60fps stopwatch, 3x3 Pixel Dither pulse and calibrated Light/Dark shimmer, 1.1px Bayer DitherTopAura wave on Quick / Balanced / Deep switches, expandable step notes, Fade FX pixel-dispersion dismiss, and a frameless settled conclusion.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-thinking-stream",
+    mcpPrompt:
+      "Install Fade UI's AI Thinking Stream with live reasoning steps, 60fps stopwatch, 3x3 pixel dither shimmer, Bayer 4x4 DitherTopAura on Quick/Balanced/Deep depth switches, expandable step details, and Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-thinking-stream/ai-thinking-stream.tsx",
+      "src/registry/ai/ai-thinking-stream/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-command-search",
+    name: "AI Command Search",
+    summary:
+      "Hybrid 2-layer instant documentation search and Ask AI command bar featuring Tab mode switching with 1.1px Bayer DitherTopAura, live substring match highlighting, keyboard navigation, blur-fade grounded AI answers with copyable snippets, and Fade FX pixel-dispersion clear.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-command-search",
+    mcpPrompt:
+      "Install Fade UI's AI Command Search bar combining instant keyboard-navigable doc search with seamless Tab-switched Ask AI answers, Bayer 4x4 DitherTopAura, and Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-command-search/ai-command-search.tsx",
+      "src/registry/ai/ai-command-search/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-inline-rewrite",
+    name: "AI Inline Rewrite",
+    summary:
+      "Frameless editorial selection-to-rewrite surface with a floating 2-layer Shorter / Clearer / Warmer / Formal & Custom toolbar, 1.1px Bayer DitherTopAura, live inline strikethrough-to-stream word diff preview, Enter/Esc Accept or Discard controls, Undo history, and Fade FX pixel dispersion.",
+    pillar: "ai",
+    domains: ["agents", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-inline-rewrite",
+    mcpPrompt:
+      "Install Fade UI's AI Inline Rewrite with click-to-select editorial prose, floating 2-layer tone & custom prompt toolbar, Bayer 4x4 DitherTopAura, live inline word diff preview, keyboard Accept/Discard, and Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-inline-rewrite/ai-inline-rewrite.tsx",
+      "src/registry/ai/ai-inline-rewrite/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-tool-call",
+    name: "AI Tool Call",
+    summary:
+      "Frameless inline AI agent tool-execution transcript with official Claude intent header, collapsible read-tool inspection rows (fetch_registry & check_tokens), a live write-gate diff strip with 1.1px Bayer DitherTopAura, Approve / Skip controls with Fade FX pixel dispersion, and a streamed assistant wrap-up reply.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-tool-call",
+    mcpPrompt:
+      "Install Fade UI's frameless AI Tool Call transcript with collapsible agent read tools, inline code-diff write approval gate, Bayer 4x4 DitherTopAura, Fade pixel dispersion on skip, and streamed completion reply.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-tool-call/ai-tool-call.tsx",
+      "src/registry/ai/ai-tool-call/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-voice-orb",
+    name: "AI Voice Orb",
+    summary:
+      "Frameless sculptural obsidian-prism WebGL GLSL voice sphere with smooth analytic optical crescents, analog film grain, feathered gradient edges, live Microphone FFT + Studio Demo reactivity across Idle / Listening / Thinking / Speaking states, rich highlighted command captions, and Fade FX pixel-dispersion clear.",
+    pillar: "ai",
+    domains: ["agents", "hardware"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-voice-orb",
+    mcpPrompt:
+      "Install Fade UI's AI Voice Orb featuring a zero-dependency obsidian-prism WebGL GLSL sphere shader with analog film grain, real Mic FFT + Studio Demo reactivity, Idle/Listening/Thinking/Speaking transitions, rich highlighted command captions, and Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-voice-orb/ai-voice-orb.tsx",
+      "src/registry/ai/ai-voice-orb/orb-shader.ts",
+      "src/registry/ai/ai-voice-orb/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-context-window",
+    name: "AI Context Window",
+    summary:
+      "Frameless live LLM context-window inspector with a multi-segment animated SVG optical ring, interactive category spectrum bar, model limit switcher (128k / 200k / 1M), one-click Auto-Compact with 1.1px Bayer micro-pixel ripple, quick file attachment, and Fade FX pixel-dispersion pruning.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-context-window",
+    mcpPrompt:
+      "Install Fade UI's AI Context Window inspector with an animated multi-segment SVG token ring, bidirectional category spectrum bar, 128k/200k/1M switcher, Bayer dither Auto-Compact, and Fade FX row pruning.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-context-window/ai-context-window.tsx",
+      "src/registry/ai/ai-context-window/audio.ts",
+    ],
+  },
+  {
+    slug: "ai-artifact-workbench",
+    name: "AI Artifact Workbench",
+    summary:
+      "Two-layer Soft-Dock double-bezel AI artifact studio pairing live version iteration (v1 / v2 / v3), interactive Preview & syntax-highlighted diff Code switching, 1.1px Bayer micro-pixel refinement ripples, an inline follow-up prompt tray, and Fade FX reset dispersion.",
+    pillar: "ai",
+    domains: ["agents", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ai-artifact-workbench",
+    mcpPrompt:
+      "Install Fade UI's double-box AI Artifact Workbench with live v1/v2/v3 version evolution, interactive Preview and diff Code tabs, Bayer dither refinement wave, inline follow-up prompt tray, and Fade FX dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/ai/ai-artifact-workbench/ai-artifact-workbench.tsx",
+      "src/registry/ai/ai-artifact-workbench/audio.ts",
+    ],
+  },
 ];
 
 export function filterRegistry(
@@ -1511,7 +1794,11 @@ export function filterRegistry(
   const q = (filters.query ?? "").trim().toLowerCase();
 
   return items.filter((item) => {
-    if (filters.pillar !== "all" && item.pillar !== filters.pillar) return false;
+    if (filters.pillar === "ai") {
+      if (!isAiRegistryItem(item)) return false;
+    } else if (filters.pillar !== "all" && item.pillar !== filters.pillar) {
+      return false;
+    }
     if (filters.domain !== "all" && !item.domains.includes(filters.domain)) return false;
     if (filters.tier !== "all" && item.tier !== filters.tier) return false;
     if (filters.onlySound && !item.hasSound) return false;

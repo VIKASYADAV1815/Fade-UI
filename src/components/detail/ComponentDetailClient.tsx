@@ -9,6 +9,8 @@ import {
   ArrowUpRight,
   Bookmark,
   Check,
+  ChevronDown,
+  ChevronUp,
   Code2,
   Copy,
   Cpu,
@@ -16,6 +18,7 @@ import {
   FileCode2,
   Laptop,
   Maximize2,
+  Minimize2,
   Minus,
   Moon,
   RotateCcw,
@@ -70,6 +73,20 @@ const FADE_FX_SLUGS = new Set([
   "agent-trace-inspector",
   "secret-env-vault",
   "cli-terminal-peek",
+  "hold-confirm-button",
+  "mechanical-keyboard",
+  "tear-confirm-ticket",
+  "voice-note-recorder",
+  "file-upload-dropzone",
+  "ai-prompt-composer",
+  "ai-citation",
+  "ai-thinking-stream",
+  "ai-command-search",
+  "ai-inline-rewrite",
+  "ai-tool-call",
+  "ai-voice-orb",
+  "ai-context-window",
+  "ai-artifact-workbench",
 ]);
 
 const PROP_COLUMNS =
@@ -604,6 +621,7 @@ export function ComponentDetailClient({
   const [accentHex, setAccentHex] = useState<string>(defaultAccent);
   const [controlsOpen, setControlsOpen] = useState<boolean>(false);
   const [fullscreen, setFullscreen] = useState<boolean>(false);
+  const [hudCollapsed, setHudCollapsed] = useState<boolean>(false);
   const [replayKey, setReplayKey] = useState<number>(0);
 
   // Docs & Install State
@@ -691,12 +709,20 @@ export function ComponentDetailClient({
   }, [item.slug]);
 
   useEffect(() => {
-    if (!fullscreen) return;
+    if (!fullscreen) {
+      setHudCollapsed(false);
+      return;
+    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setFullscreen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [fullscreen]);
 
   // Accurate scroll-spy bound to #workspace-scroll-container
@@ -808,46 +834,77 @@ export function ComponentDetailClient({
 
   /** Persistent Spring-Morphing Device Preview Canvas: Seamless Desktop ↔ iPad Pro ↔ iPhone Hardware Morph */
   const renderPreviewCanvas = (isFullscreenView = false) => {
-    const isDeviceFrame = viewport !== "full";
+    const isDeviceFrame = !isFullscreenView && viewport !== "full";
     // Workspace blocks fill the whole screen, like a real app
     const isFullBleed = item.pillar === "blocks" && item.slug !== "editorial-bento-block";
     // The island demo lives in the phone's own Dynamic Island
-    const isIslandOnPhone = viewport === "mobile" && item.slug === "dynamic-island";
+    const isIslandOnPhone = !isFullscreenView && viewport === "mobile" && item.slug === "dynamic-island";
     const screenThemeClass = resolvedStageDark
       ? "dark bg-[#0b0b0d] text-white"
       : "bg-tile text-[#09090b]";
 
-    const targetMaxWidth =
-      viewport === "mobile" ? 342 : viewport === "tablet" ? 740 : 2000;
+    const isEdgeToEdgeFullscreen = isFullscreenView;
+    const targetMaxWidth: number | string =
+      isEdgeToEdgeFullscreen
+        ? "100%"
+        : viewport === "mobile"
+          ? 342
+          : viewport === "tablet"
+            ? 740
+            : 2000;
     const targetOuterRadius =
-      viewport === "mobile" ? 50 : viewport === "tablet" ? 34 : 16;
+      isEdgeToEdgeFullscreen
+        ? 0
+        : viewport === "mobile"
+          ? 50
+          : viewport === "tablet"
+            ? 34
+            : 16;
     const targetOuterPadding =
-      viewport === "mobile" ? 7 : viewport === "tablet" ? 8 : 0;
+      isEdgeToEdgeFullscreen
+        ? 0
+        : viewport === "mobile"
+          ? 7
+          : viewport === "tablet"
+            ? 8
+            : 0;
     const targetInnerRadius =
-      viewport === "mobile" ? 43 : viewport === "tablet" ? 26 : 16;
-    const targetScreenHeight: number | "auto" =
-      viewport === "mobile"
-        ? 658
-        : viewport === "tablet"
-          ? 642
-          : isFullscreenView
-            ? 680
+      isEdgeToEdgeFullscreen
+        ? 0
+        : viewport === "mobile"
+          ? 43
+          : viewport === "tablet"
+            ? 26
+            : 16;
+    const targetScreenHeight: number | string =
+      isEdgeToEdgeFullscreen
+        ? "100dvh"
+        : viewport === "mobile"
+          ? 658
+          : viewport === "tablet"
+            ? 642
             : "auto";
 
     return (
       <motion.div
         animate={{
           paddingTop: isDeviceFrame ? 28 : 0,
-          paddingBottom: isDeviceFrame ? 28 : 0,
+          paddingBottom: isDeviceFrame ? (isFullscreenView ? 72 : 28) : 0,
           paddingLeft: isDeviceFrame && !isPhone ? 12 : 0,
           paddingRight: isDeviceFrame && !isPhone ? 12 : 0,
         }}
         transition={DEVICE_MORPH_SPRING}
-        className={`relative flex w-full items-center justify-center rounded-[16px] transition-colors duration-300 ${
-          isDeviceFrame ? "bg-black/[0.018] dark:bg-white/[0.015]" : "bg-transparent"
+        className={`relative flex w-full items-center justify-center transition-colors duration-300 ${
+          isEdgeToEdgeFullscreen ? "h-full rounded-none" : "rounded-[16px]"
+        } ${
+          isDeviceFrame
+            ? isFullscreenView
+              ? "min-h-full bg-transparent"
+              : "bg-black/[0.018] dark:bg-white/[0.015]"
+            : "bg-transparent"
         }`}
       >
-        {/* Stage Controls Popover */}
+        {/* Stage Controls Popover — Double-Bezel Matte Fade UI Inspector */}
         <AnimatePresence>
           {controlsOpen && (
             <motion.div
@@ -855,147 +912,199 @@ export function ComponentDetailClient({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.97 }}
               transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-              className={`absolute right-3.5 top-3.5 z-30 w-[236px] rounded-[13px] border p-3.5 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.28)] backdrop-blur-xl ${
+              className={`absolute right-3.5 top-3.5 z-30 w-[252px] rounded-[15px] p-[4px] ${
                 resolvedStageDark
-                  ? "border-white/[0.1] bg-[#16161a]/95 text-white"
-                  : "border-black/[0.08] bg-white/95 text-[#09090b]"
+                  ? "bg-[#0e0e11]/95 shadow-[0_20px_44px_-14px_rgba(0,0,0,0.85)]"
+                  : "bg-[#f4f4f6]/95 shadow-[0_16px_38px_-14px_rgba(15,23,42,0.18)] ring-1 ring-black/[0.06]"
               }`}
             >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-[11.5px] font-medium">Stage settings</span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    title="Reset controls"
-                    onClick={resetControls}
-                    className="grid size-5 cursor-pointer place-items-center rounded-[5px] opacity-60 transition-opacity hover:opacity-100"
-                  >
-                    <RotateCcw className="size-3" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Close controls"
-                    onClick={() => setControlsOpen(false)}
-                    className="grid size-5 cursor-pointer place-items-center rounded-[5px] opacity-60 transition-opacity hover:opacity-100"
-                  >
-                    <X className="size-3" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-3 text-[11px]">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="opacity-65">Accent</span>
-                  <div className="flex items-center gap-1.5">
-                    {ACCENT_SWATCHES.map((s) => {
-                      const active = accentHex === s.hex;
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          title={s.label}
-                          onClick={() => {
-                            setAccentHex(s.hex);
-                            playSound("tick");
-                          }}
-                          style={{ backgroundColor: s.hex }}
-                          className={`size-3.5 cursor-pointer rounded-full transition-transform ${
-                            active
-                              ? "scale-115 ring-2 ring-current/40 ring-offset-1 ring-offset-transparent"
-                              : "opacity-65 hover:opacity-100"
-                          }`}
-                        />
-                      );
-                    })}
+              <div
+                className={`rounded-[11.5px] p-3.5 ${
+                  resolvedStageDark
+                    ? "bg-[#141416] text-white"
+                    : "bg-white text-[#09090b] ring-1 ring-black/[0.045]"
+                }`}
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-[11.5px] font-medium tracking-[-0.012em]">
+                    Stage settings
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      title="Reset controls"
+                      onClick={resetControls}
+                      className={`grid size-5.5 cursor-pointer place-items-center rounded-[6px] opacity-60 transition-all hover:opacity-100 ${
+                        resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                      }`}
+                    >
+                      <RotateCcw className="size-3" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Close controls"
+                      onClick={() => setControlsOpen(false)}
+                      className={`grid size-5.5 cursor-pointer place-items-center rounded-[6px] opacity-60 transition-all hover:opacity-100 ${
+                        resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                      }`}
+                    >
+                      <X className="size-3" />
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2">
-                  <span className="opacity-65">Scale</span>
-                  <div className="inline-flex items-center gap-0.5 rounded-[7px] bg-black/[0.05] p-0.5 dark:bg-white/[0.07]">
-                    {[0.9, 1, 1.1].map((sc) => {
-                      const active = previewScale === sc;
-                      return (
-                        <button
-                          key={sc}
-                          type="button"
-                          onClick={() => {
-                            setPreviewScale(sc);
-                            playSound("tick");
-                          }}
-                          className={`cursor-pointer rounded-[5px] px-1.5 py-0.5 text-[10px] font-medium tabular-nums transition-colors ${
-                            active
-                              ? resolvedStageDark
-                                ? "bg-white/15 text-white"
-                                : "bg-white text-black shadow-xs"
-                              : "opacity-55 hover:opacity-100"
-                          }`}
-                        >
-                          {Math.round(sc * 100)}%
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {FADE_FX_SLUGS.has(item.slug) && (
-                  <div className="flex items-center justify-between gap-2 border-t border-current/10 pt-2.5">
-                    <span className="opacity-65">Fade FX</span>
-                    <div className="inline-flex items-center gap-0.5 rounded-[7px] bg-black/[0.05] p-0.5 dark:bg-white/[0.07]">
-                      {(
-                        [
-                          { id: true, label: "Fade" },
-                          { id: false, label: "Smooth" },
-                        ] as const
-                      ).map((opt) => {
-                        const active = fadeEnabled === opt.id;
+                <div className="space-y-3 text-[11px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="opacity-60">Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      {ACCENT_SWATCHES.map((s) => {
+                        const active = accentHex === s.hex;
                         return (
                           <button
-                            key={opt.label}
+                            key={s.id}
                             type="button"
+                            title={s.label}
                             onClick={() => {
-                              setFadeEnabled(opt.id);
+                              setAccentHex(s.hex);
                               playSound("tick");
                             }}
-                            className={`cursor-pointer rounded-[5px] px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                            style={{ backgroundColor: s.hex }}
+                            className={`size-3.5 cursor-pointer rounded-full transition-all ${
+                              active
+                                ? "scale-110 ring-2 ring-current/45 ring-offset-1 ring-offset-transparent"
+                                : "opacity-65 hover:opacity-100"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="opacity-60">Scale</span>
+                    <div
+                      className={`inline-flex items-center gap-0.5 rounded-[7px] p-0.5 ${
+                        resolvedStageDark ? "bg-[#0f0f12]" : "bg-[#f4f4f6]"
+                      }`}
+                    >
+                      {[0.9, 1, 1.1].map((sc) => {
+                        const active = previewScale === sc;
+                        return (
+                          <button
+                            key={sc}
+                            type="button"
+                            onClick={() => {
+                              setPreviewScale(sc);
+                              playSound("tick");
+                            }}
+                            className={`cursor-pointer rounded-[5px] px-2 py-0.5 text-[10px] font-medium tabular-nums transition-colors ${
                               active
                                 ? resolvedStageDark
-                                  ? "bg-white/15 text-white"
-                                  : "bg-white text-black shadow-xs"
+                                  ? "bg-[#23232c] text-white"
+                                  : "bg-white text-black shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
                                 : "opacity-55 hover:opacity-100"
                             }`}
                           >
-                            {opt.label}
+                            {Math.round(sc * 100)}%
                           </button>
                         );
                       })}
                     </div>
                   </div>
-                )}
 
-                <div
-                  className={`flex items-center justify-between gap-2 ${
-                    FADE_FX_SLUGS.has(item.slug) ? "" : "border-t border-current/10 pt-2.5"
-                  }`}
-                >
-                  <span className="opacity-65">Audio SFX</span>
-                  <button
-                    type="button"
-                    onClick={toggleSound}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-black/[0.05] px-2 py-0.5 text-[10.5px] font-medium dark:bg-white/[0.08]"
+                  {FADE_FX_SLUGS.has(item.slug) && (
+                    <div
+                      className={`flex items-center justify-between gap-2 border-t pt-2.5 ${
+                        resolvedStageDark ? "border-white/[0.06]" : "border-black/[0.06]"
+                      }`}
+                    >
+                      <span className="opacity-60">Fade FX</span>
+                      <div
+                        className={`inline-flex items-center gap-0.5 rounded-[7px] p-0.5 ${
+                          resolvedStageDark ? "bg-[#0f0f12]" : "bg-[#f4f4f6]"
+                        }`}
+                      >
+                        {(
+                          [
+                            { id: true, label: "On" },
+                            { id: false, label: "Off" },
+                          ] as const
+                        ).map((opt) => {
+                          const active = fadeEnabled === opt.id;
+                          return (
+                            <button
+                              key={opt.label}
+                              type="button"
+                              onClick={() => {
+                                setFadeEnabled(opt.id);
+                                playSound("tick");
+                              }}
+                              className={`cursor-pointer rounded-[5px] px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
+                                active
+                                  ? resolvedStageDark
+                                    ? "bg-[#23232c] text-white"
+                                    : "bg-white text-black shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
+                                  : "opacity-55 hover:opacity-100"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div
+                    className={`flex items-center justify-between gap-2 ${
+                      FADE_FX_SLUGS.has(item.slug)
+                        ? ""
+                        : `border-t pt-2.5 ${
+                            resolvedStageDark ? "border-white/[0.06]" : "border-black/[0.06]"
+                          }`
+                    }`}
                   >
-                    {soundEnabled ? (
-                      <>
-                        <Volume2 className="size-3 text-[#2563eb]" />
-                        <span>On</span>
-                      </>
-                    ) : (
-                      <>
-                        <VolumeX className="size-3 opacity-60" />
-                        <span>Off</span>
-                      </>
-                    )}
-                  </button>
+                    <span className="opacity-60">Audio SFX</span>
+                    <div
+                      className={`inline-flex items-center gap-0.5 rounded-[7px] p-0.5 ${
+                        resolvedStageDark ? "bg-[#0f0f12]" : "bg-[#f4f4f6]"
+                      }`}
+                    >
+                      {(
+                        [
+                          { id: true, label: "On" },
+                          { id: false, label: "Off" },
+                        ] as const
+                      ).map((opt) => {
+                        const active = soundEnabled === opt.id;
+                        return (
+                          <button
+                            key={opt.label}
+                            type="button"
+                            onClick={() => {
+                              if (active) return;
+                              toggleSound();
+                            }}
+                            className={`inline-flex cursor-pointer items-center gap-1 rounded-[5px] px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
+                              active
+                                ? resolvedStageDark
+                                  ? "bg-[#23232c] text-white"
+                                  : "bg-white text-black shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
+                                : "opacity-55 hover:opacity-100"
+                            }`}
+                          >
+                            {opt.id && active && (
+                              <Volume2 className="size-2.5 text-[#2563eb]" />
+                            )}
+                            {!opt.id && active && (
+                              <VolumeX className="size-2.5 opacity-70" />
+                            )}
+                            <span>{opt.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -1011,6 +1120,8 @@ export function ComponentDetailClient({
           }}
           transition={DEVICE_MORPH_SPRING}
           className={`relative w-full transition-colors duration-300 ${
+            isEdgeToEdgeFullscreen ? "h-full" : ""
+          } ${
             isDeviceFrame
               ? "border border-black/[0.13] bg-background dark:border-white/[0.15]"
               : "border border-transparent bg-transparent"
@@ -1143,23 +1254,29 @@ export function ComponentDetailClient({
 
             {/* Persistent Live Component Stage (Never Remounts on Device Switch!) */}
             <div
-              className={`relative z-10 flex min-h-0 flex-1 justify-center transition-[padding] duration-300 [align-items:safe_center] ${
-                isIslandOnPhone
-                  ? "items-stretch overflow-hidden p-0"
-                  : isFullBleed
-                  ? `overflow-y-auto ${viewport === "mobile" ? "pt-12" : viewport === "tablet" ? "pt-9" : "p-0"}`
-                  : viewport === "mobile"
-                    ? "overflow-auto px-3 pb-5 pt-14"
-                    : viewport === "tablet"
-                      ? "overflow-auto px-6 pb-6 pt-11"
-                      : "overflow-x-auto p-3 sm:p-10"
+              className={`relative z-10 flex min-h-0 flex-1 justify-center transition-[padding] duration-300 ${
+                isEdgeToEdgeFullscreen && isFullBleed
+                  ? "h-full items-stretch overflow-hidden p-0"
+                  : isIslandOnPhone
+                    ? "items-stretch overflow-hidden p-0"
+                    : isFullBleed
+                      ? `overflow-y-auto [align-items:safe_center] ${viewport === "mobile" ? "pt-12" : viewport === "tablet" ? "pt-9" : "p-0"}`
+                      : viewport === "mobile"
+                        ? "overflow-auto px-3 pb-5 pt-14 [align-items:safe_center]"
+                        : viewport === "tablet"
+                          ? "overflow-auto px-6 pb-6 pt-11 [align-items:safe_center]"
+                          : isFullscreenView
+                            ? "overflow-auto p-6 pb-20 [align-items:safe_center] sm:p-10 sm:pb-20"
+                            : "overflow-x-auto p-3 [align-items:safe_center] sm:p-10"
               }`}
             >
               <div
                 key={`${replayKey}-${stageSurface}`}
                 style={{ transform: `scale(${previewScale})` }}
                 className={`flex w-full min-w-0 origin-center justify-center transition-transform duration-200 ${
-                  isIslandOnPhone ? "items-stretch" : "items-center"
+                  isIslandOnPhone || (isEdgeToEdgeFullscreen && isFullBleed)
+                    ? "h-full items-stretch"
+                    : "items-center"
                 }`}
               >
                 <FitInteractiveContext.Provider value>
@@ -1169,6 +1286,7 @@ export function ComponentDetailClient({
                     fadeEnabled,
                     compact: viewport === "mobile" && SCALE_ON_PHONE.has(item.slug),
                     onDevice: isIslandOnPhone,
+                    fullscreen: isEdgeToEdgeFullscreen,
                   })}
                 </FitInteractiveContext.Provider>
               </div>
@@ -2171,36 +2289,199 @@ export function ComponentDetailClient({
         </div>
       </WorkspaceShell>
 
-      {/* FULLSCREEN STAGE OVERLAY */}
+      {/* TRUE 100vw × 100dvh EDGE-TO-EDGE FULLSCREEN STAGE OVERLAY */}
       <AnimatePresence>
         {fullscreen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
-            className="fixed inset-0 z-50 flex flex-col bg-background dark:bg-[#141416]"
+            initial={{ opacity: 0, scale: 0.975, filter: "blur(5px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className={`fixed inset-0 z-50 flex h-[100dvh] w-[100vw] flex-col overflow-hidden transition-colors duration-300 ease-out ${
+              resolvedStageDark
+                ? "dark bg-[#0b0b0d] text-white"
+                : "bg-tile text-[#09090b]"
+            }`}
           >
-            <div className="flex h-12 shrink-0 items-center justify-between border-b border-black/[0.06] px-4 sm:px-6 dark:border-white/[0.08]">
-              <div className="flex items-center gap-2 text-[12.5px]">
-                <BrandMark size="sm" />
-                <span className="font-medium text-foreground">{item.name}</span>
-                <span className="text-muted-foreground">· {viewportLabel}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setFullscreen(false);
-                  playSound("tick");
-                }}
-                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[7px] border border-black/[0.08] px-2.5 text-[11px] font-medium text-muted-foreground hover:text-foreground dark:border-white/[0.1]"
-              >
-                <X className="size-3.5" />
-                <span>Esc</span>
-              </button>
-            </div>
-            <div className="flex flex-1 items-center justify-center overflow-auto p-3">
+            {/* Full 100vw x 100dvh Edge-to-Edge Live Preview Canvas */}
+            <div className="relative flex h-full w-full flex-1 items-center justify-center overflow-auto">
               {renderPreviewCanvas(true)}
+            </div>
+
+            {/* Collapsible Floating Studio HUD Dock (Liquid Spring Morph, Never Eats Top Space!) */}
+            <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+              <motion.div
+                layout
+                transition={{ type: "spring", stiffness: 390, damping: 33, mass: 0.78 }}
+                className={`pointer-events-auto flex items-center overflow-hidden backdrop-blur-2xl transition-colors duration-300 ${
+                  hudCollapsed
+                    ? "ml-auto gap-1 rounded-[11px] p-1"
+                    : "flex-wrap gap-1.5 rounded-[14px] p-1.5"
+                } ${
+                  resolvedStageDark
+                    ? "bg-[#141416]/90 text-white shadow-[0_18px_44px_-14px_rgba(0,0,0,0.88)]"
+                    : "bg-white/90 text-[#09090b] shadow-[0_14px_38px_-14px_rgba(15,23,42,0.18)] ring-1 ring-black/[0.08]"
+                }`}
+              >
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {hudCollapsed ? (
+                    <motion.div
+                      key="hud-collapsed"
+                      layout
+                      initial={{ opacity: 0, filter: "blur(3px)" }}
+                      animate={{ opacity: 1, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, filter: "blur(3px)" }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex items-center gap-1"
+                    >
+                      <button
+                        type="button"
+                        title="Show studio controls"
+                        onClick={() => {
+                          setHudCollapsed(false);
+                          playSound("tick");
+                        }}
+                        className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] px-2 text-[11px] font-medium transition-colors ${
+                          resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                        }`}
+                      >
+                        <ChevronUp className="size-3.5" />
+                        <span>Controls</span>
+                      </button>
+                      <button
+                        type="button"
+                        title="Exit fullscreen (Esc)"
+                        onClick={() => {
+                          setFullscreen(false);
+                          playSound("tick");
+                        }}
+                        className={`grid size-7 cursor-pointer place-items-center rounded-[8px] transition-colors ${
+                          resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                        }`}
+                      >
+                        <Minimize2 className="size-3.5" />
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="hud-expanded"
+                      layout
+                      initial={{ opacity: 0, filter: "blur(3px)" }}
+                      animate={{ opacity: 1, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, filter: "blur(3px)" }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex flex-wrap items-center gap-1.5"
+                    >
+                      {/* Component Identity */}
+                      <div className="hidden items-center gap-2 pl-2 pr-1.5 text-[11.5px] sm:flex">
+                        <BrandMark size="sm" className="size-[15px]" />
+                        <span className="max-w-[160px] truncate font-medium">
+                          {item.name}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`hidden h-4 w-px sm:block ${
+                          resolvedStageDark ? "bg-white/[0.1]" : "bg-black/[0.08]"
+                        }`}
+                      />
+
+                      {/* Stage Theme, Replay, Controls */}
+                      <button
+                        type="button"
+                        title={resolvedStageDark ? "Switch stage to Light" : "Switch stage to Dark"}
+                        onClick={() => {
+                          setStageSurface(resolvedStageDark ? "light" : "dark");
+                          playSound("tick");
+                        }}
+                        className={`grid size-7 cursor-pointer place-items-center rounded-[8px] opacity-75 transition-all hover:opacity-100 ${
+                          resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                        }`}
+                      >
+                        {resolvedStageDark ? (
+                          <Sun className="size-3.5" strokeWidth={1.75} />
+                        ) : (
+                          <Moon className="size-3.5" strokeWidth={1.75} />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        title="Replay animation"
+                        onClick={() => {
+                          setReplayKey((k) => k + 1);
+                          playSound("tick");
+                        }}
+                        className={`grid size-7 cursor-pointer place-items-center rounded-[8px] opacity-75 transition-all hover:opacity-100 ${
+                          resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                        }`}
+                      >
+                        <RotateCcw className="size-3.5" strokeWidth={1.75} />
+                      </button>
+
+                      <button
+                        type="button"
+                        title="Stage settings"
+                        onClick={() => {
+                          setControlsOpen((o) => !o);
+                          playSound("tick");
+                        }}
+                        className={`grid size-7 cursor-pointer place-items-center rounded-[8px] transition-all ${
+                          controlsOpen
+                            ? resolvedStageDark
+                              ? "bg-[#23232c] text-white opacity-100"
+                              : "bg-black/[0.08] text-black opacity-100"
+                            : resolvedStageDark
+                              ? "opacity-75 hover:bg-[#23232c] hover:opacity-100"
+                              : "opacity-75 hover:bg-black/[0.05] hover:opacity-100"
+                        }`}
+                      >
+                        <SlidersHorizontal className="size-3.5" strokeWidth={1.75} />
+                      </button>
+
+                      <span
+                        className={`h-4 w-px ${
+                          resolvedStageDark ? "bg-white/[0.1]" : "bg-black/[0.08]"
+                        }`}
+                      />
+
+                      {/* Minimize HUD Bar */}
+                      <button
+                        type="button"
+                        title="Hide toolbar"
+                        onClick={() => {
+                          setHudCollapsed(true);
+                          setControlsOpen(false);
+                          playSound("tick");
+                        }}
+                        className={`grid size-7 cursor-pointer place-items-center rounded-[8px] opacity-70 transition-all hover:opacity-100 ${
+                          resolvedStageDark ? "hover:bg-[#23232c]" : "hover:bg-black/[0.05]"
+                        }`}
+                      >
+                        <ChevronDown className="size-3.5" strokeWidth={1.8} />
+                      </button>
+
+                      {/* Exit Fullscreen Button */}
+                      <button
+                        type="button"
+                        title="Exit fullscreen (Esc)"
+                        onClick={() => {
+                          setFullscreen(false);
+                          playSound("tick");
+                        }}
+                        className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[11px] font-medium transition-colors ${
+                          resolvedStageDark
+                            ? "bg-[#23232c] text-white hover:bg-[#2d2d38]"
+                            : "bg-[#f0f0f3] text-[#09090b] hover:bg-[#e5e5ea]"
+                        }`}
+                      >
+                        <Minimize2 className="size-3" strokeWidth={1.85} />
+                        <span>Exit</span>
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             </div>
           </motion.div>
         )}

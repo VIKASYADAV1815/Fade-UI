@@ -1,18 +1,21 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  Sun,
   Volume2,
   VolumeX,
 } from "lucide-react";
 import { triggerPixelDispersion } from "@/lib/fade-dispersion";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { cn } from "@/lib/utils";
 import {
+  playEncoderClick,
   playMechanicalRelease,
   playMechanicalSound,
   type SwitchFeel,
@@ -37,16 +40,13 @@ interface RippleWave {
   col: number;
 }
 
-interface GhostEcho {
-  id: number;
-  keyId: string;
-  label: string;
-}
+type LedMode = "ripple" | "ambient" | "off";
 
 export interface MechanicalKeyboardProps {
   className?: string;
   accent?: string;
   soundEnabled?: boolean;
+  fadeEnabled?: boolean;
   interactive?: boolean;
 }
 
@@ -173,37 +173,34 @@ ROWS.forEach((row) =>
 const SWITCH_MODES: {
   id: SwitchFeel;
   label: string;
+  deepGlow: string;
   coreGlow: string;
   sideGlow: string;
 }[] = [
-  { id: "thock", label: "Thock", coreGlow: "#2563eb", sideGlow: "#93c5fd" },
-  { id: "tactile", label: "Tactile", coreGlow: "#ea580c", sideGlow: "#fdba74" },
-  { id: "linear", label: "Linear", coreGlow: "#059669", sideGlow: "#6ee7b7" },
+  { id: "thock", label: "Thock", deepGlow: "#1d4ed8", coreGlow: "#2563eb", sideGlow: "#60a5fa" },
+  { id: "tactile", label: "Tactile", deepGlow: "#c2410c", coreGlow: "#ea580c", sideGlow: "#fb923c" },
+  { id: "linear", label: "Linear", deepGlow: "#047857", coreGlow: "#059669", sideGlow: "#34d399" },
 ];
 
-const GHOST_DUST = [
-  { dx: -9, dy: -16, delay: 0.04, size: 1.8 },
-  { dx: 8, dy: -20, delay: 0.07, size: 1.6 },
-  { dx: -4, dy: -26, delay: 0.1, size: 1.4 },
-  { dx: 10, dy: -15, delay: 0.06, size: 1.5 },
-];
+const MAX_KNOB_STEPS = 10;
 
 export default function MechanicalKeyboard({
   className,
   accent = "#2563eb",
   soundEnabled = true,
+  fadeEnabled = true,
   interactive = true,
 }: MechanicalKeyboardProps) {
   const waveIdRef = useRef(0);
-  const echoIdRef = useRef(0);
   const keyNodesRef = useRef<Map<string, HTMLElement>>(new Map());
+  const knobDragRef = useRef<{ startY: number; startStep: number; moved: boolean } | null>(null);
 
   const [pressedIds, setPressedIds] = useState<Set<string>>(() => new Set());
   const [muted, setMuted] = useState(!soundEnabled);
   const [feel, setFeel] = useState<SwitchFeel>("thock");
-  const [knobStep, setKnobStep] = useState(4);
+  const [ledMode, setLedMode] = useState<LedMode>("ripple");
+  const [knobStep, setKnobStep] = useState(8); // 0..10 (80% default)
   const [ripple, setRipple] = useState<RippleWave | null>(null);
-  const [echoes, setEchoes] = useState<GhostEcho[]>([]);
 
   useEffect(() => {
     setMuted(!soundEnabled);
@@ -211,14 +208,25 @@ export default function MechanicalKeyboard({
 
   const activeSwitch =
     SWITCH_MODES.find((s) => s.id === feel) ?? SWITCH_MODES[0];
-  const coreColor =
-    accent && accent !== "#141416" && accent !== "#2563eb"
-      ? accent
-      : activeSwitch.coreGlow;
-  const sideColor =
-    accent && accent !== "#141416" && accent !== "#2563eb"
-      ? accent
-      : activeSwitch.sideGlow;
+  const hasCustomAccent =
+    Boolean(accent) && accent !== "#141416" && accent !== "#2563eb";
+  const deepColor = hasCustomAccent ? accent : activeSwitch.deepGlow;
+  const coreColor = hasCustomAccent ? accent : activeSwitch.coreGlow;
+  const sideColor = hasCustomAccent ? accent : activeSwitch.sideGlow;
+
+  const volumeRatio = knobStep / MAX_KNOB_STEPS;
+
+  const setKnobSafely = useCallback(
+    (nextStep: number) => {
+      const clamped = Math.max(0, Math.min(MAX_KNOB_STEPS, nextStep));
+      setKnobStep((prev) => {
+        if (prev === clamped) return prev;
+        if (!muted) playEncoderClick(clamped / MAX_KNOB_STEPS, Math.max(0.25, clamped / MAX_KNOB_STEPS));
+        return clamped;
+      });
+    },
+    [muted]
+  );
 
   const triggerKeyDown = useCallback(
     (spec: KeySpec) => {
@@ -230,26 +238,24 @@ export default function MechanicalKeyboard({
         return next;
       });
 
-      if (!muted) {
+      if (!muted && volumeRatio > 0) {
         const profile: SwitchProfile =
           spec.id === "space"
             ? "space"
             : spec.isMod
               ? "mod"
               : "alpha";
-        const jitter = (Math.random() - 0.5) * 0.14;
-        playMechanicalSound(jitter, profile, feel, knobStep / 5);
+        const jitter = (Math.random() - 0.5) * 0.12;
+        playMechanicalSound(jitter, profile, feel, volumeRatio);
       }
 
-      const wid = ++waveIdRef.current;
-      setRipple({ id: wid, row: spec.row, col: spec.col });
+      if (ledMode !== "off") {
+        const wid = ++waveIdRef.current;
+        setRipple({ id: wid, row: spec.row, col: spec.col });
+      }
 
-      if (spec.echo) {
-        const eid = ++echoIdRef.current;
-        setEchoes((prev) => [
-          ...prev.slice(-6),
-          { id: eid, keyId: spec.id, label: spec.echo! },
-        ]);
+      // Fade FX pixel dispersion controlled cleanly by Stage Settings `fadeEnabled`
+      if (fadeEnabled && spec.echo) {
         const keyNode = keyNodesRef.current.get(spec.id);
         if (keyNode) {
           triggerPixelDispersion({
@@ -261,12 +267,9 @@ export default function MechanicalKeyboard({
             durationScale: 0.56,
           });
         }
-        window.setTimeout(() => {
-          setEchoes((prev) => prev.filter((e) => e.id !== eid));
-        }, 680);
       }
     },
-    [interactive, muted, feel, knobStep]
+    [interactive, muted, feel, volumeRatio, ledMode, fadeEnabled]
   );
 
   const triggerKeyUp = useCallback(
@@ -276,11 +279,11 @@ export default function MechanicalKeyboard({
         if (!prev.has(id)) return prev;
         const next = new Set(prev);
         next.delete(id);
-        if (!muted) playMechanicalRelease(knobStep / 5);
+        if (!muted && volumeRatio > 0) playMechanicalRelease(volumeRatio, feel);
         return next;
       });
     },
-    [interactive, muted, knobStep]
+    [interactive, muted, volumeRatio, feel]
   );
 
   useEffect(() => {
@@ -315,6 +318,13 @@ export default function MechanicalKeyboard({
     };
   }, [interactive, triggerKeyDown, triggerKeyUp]);
 
+  const cycleLedMode = () => {
+    const order: LedMode[] = ["ripple", "ambient", "off"];
+    const next = order[(order.indexOf(ledMode) + 1) % order.length];
+    setLedMode(next);
+    if (!muted) playEncoderClick(0.65, Math.max(0.35, volumeRatio));
+  };
+
   return (
     <div
       className={cn(
@@ -322,13 +332,17 @@ export default function MechanicalKeyboard({
         className
       )}
     >
-      {/* Minimal Architectural Illustrative 65% Frame (Airy Wireframe Style) */}
-      <div className="relative rounded-[18px] border border-black/[0.11] bg-background p-2 dark:border-white/[0.1] dark:bg-transparent">
-        {/* Minimal Engraved Top Bezel Strip */}
-        <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+      {/* Machined 65% CNC Aluminum Case */}
+      <div className="relative rounded-[19px] bg-[#f1f2f5] p-2.5 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.16),0_1px_3px_rgba(15,23,42,0.06)] ring-1 ring-black/[0.08] dark:bg-[#111115] dark:shadow-[0_20px_42px_-16px_rgba(0,0,0,0.85)] dark:ring-0">
+        {/* Engraved Top Control Strip + Interactive CNC Rotary Encoder */}
+        <div className="mb-2 flex items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2">
-            <span className="text-[9.5px] font-medium tracking-[0.14em] uppercase text-muted-foreground/75">
-              TC-65
+            <span
+              title="Fade UI"
+              aria-label="Fade UI"
+              className="group/brand inline-flex items-center text-foreground/85"
+            >
+              <BrandMark size="sm" className="size-[16px]" />
             </span>
             <span className="h-2.5 w-px bg-black/[0.1] dark:bg-white/[0.1]" />
             <div className="flex items-center gap-0.5">
@@ -340,13 +354,15 @@ export default function MechanicalKeyboard({
                     type="button"
                     onClick={() => {
                       setFeel(m.id);
-                      if (!muted) playMechanicalSound(0, "mod", m.id, knobStep / 5);
+                      if (!muted && volumeRatio > 0) {
+                        playMechanicalSound(0, "mod", m.id, volumeRatio);
+                      }
                     }}
                     className={cn(
                       "inline-flex h-5 cursor-pointer items-center gap-1 rounded-[5px] px-1.5 text-[9.5px] font-medium transition-colors",
                       active
-                        ? "bg-black/[0.06] text-foreground dark:bg-white/[0.09]"
-                        : "text-muted-foreground/70 hover:text-foreground"
+                        ? "bg-white text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.07)] dark:bg-[#23232c] dark:shadow-none"
+                        : "text-muted-foreground/75 hover:text-foreground"
                     )}
                   >
                     <span
@@ -363,31 +379,26 @@ export default function MechanicalKeyboard({
             </div>
           </div>
 
+          {/* RIGHT HARDWARE CLUSTER: LED MODE + MUTE + DRAG/SCROLL/CLICK CNC ROTARY ENCODER */}
           <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-0.5 sm:flex">
-              {[1, 2, 3, 4, 5].map((lvl) => (
-                <span
-                  key={lvl}
-                  style={
-                    !muted && lvl <= knobStep
-                      ? { backgroundColor: coreColor }
-                      : undefined
-                  }
-                  className={cn(
-                    "h-1.5 w-1 rounded-full transition-colors",
-                    !muted && lvl <= knobStep
-                      ? "opacity-90"
-                      : "bg-black/[0.1] dark:bg-white/[0.12]"
-                  )}
-                />
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={cycleLedMode}
+              title={`Backlight: ${ledMode} (click to cycle)`}
+              className="inline-flex h-5.5 cursor-pointer items-center gap-1 rounded-[5px] bg-white/80 px-1.5 text-[9px] font-medium capitalize text-muted-foreground ring-1 ring-black/[0.07] transition-colors hover:text-foreground dark:bg-[#1c1c22] dark:ring-0"
+            >
+              <Sun
+                className="size-2.5"
+                style={ledMode !== "off" ? { color: coreColor } : undefined}
+              />
+              <span className="hidden sm:inline">{ledMode}</span>
+            </button>
 
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
               title={muted ? "Unmute switches" : "Mute switches"}
-              className="grid size-5.5 cursor-pointer place-items-center rounded-[5px] border border-black/[0.09] text-muted-foreground transition-colors hover:text-foreground dark:border-white/[0.1]"
+              className="grid size-5.5 cursor-pointer place-items-center rounded-[5px] bg-white/80 text-muted-foreground ring-1 ring-black/[0.07] transition-colors hover:text-foreground dark:bg-[#1c1c22] dark:ring-0"
             >
               {muted ? (
                 <VolumeX className="size-3" />
@@ -396,31 +407,86 @@ export default function MechanicalKeyboard({
               )}
             </button>
 
+            {/* Live LED Level Pips + Percentage */}
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <div className="flex items-center gap-0.5">
+                {[2, 4, 6, 8, 10].map((lvl) => (
+                  <span
+                    key={lvl}
+                    style={
+                      !muted && knobStep >= lvl
+                        ? { backgroundColor: coreColor }
+                        : undefined
+                    }
+                    className={cn(
+                      "h-1.5 w-1 rounded-full transition-colors",
+                      !muted && knobStep >= lvl
+                        ? "opacity-90"
+                        : "bg-black/[0.1] dark:bg-white/[0.12]"
+                    )}
+                  />
+                ))}
+              </div>
+              <span className="w-[24px] text-right text-[9px] font-medium text-muted-foreground tabular-nums">
+                {knobStep * 10}%
+              </span>
+            </div>
+
+            {/* Interactive CNC Aluminum Rotary Encoder (Drag, Wheel, or Click) */}
             <button
               type="button"
-              title="Rotate volume & LED intensity"
-              onClick={() => {
-                const next = knobStep >= 5 ? 1 : knobStep + 1;
-                setKnobStep(next);
-                if (!muted) playMechanicalSound(0.2, "mod", feel, next / 5);
+              title="Drag, scroll, or click rotary encoder (Volume & LED intensity)"
+              onWheel={(e) => {
+                e.preventDefault();
+                setKnobSafely(knobStep + (e.deltaY < 0 ? 1 : -1));
               }}
-              style={{ transform: `rotate(${knobStep * 42}deg)` }}
-              className="relative grid size-6 cursor-pointer place-items-center rounded-full border border-dashed border-black/[0.24] bg-background transition-transform duration-150 ease-out active:scale-95 dark:border-white/[0.26] dark:bg-transparent"
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId);
+                knobDragRef.current = {
+                  startY: e.clientY,
+                  startStep: knobStep,
+                  moved: false,
+                };
+              }}
+              onPointerMove={(e) => {
+                const drag = knobDragRef.current;
+                if (!drag) return;
+                const dy = drag.startY - e.clientY;
+                const deltaSteps = Math.round(dy / 10);
+                if (deltaSteps !== 0) {
+                  drag.moved = true;
+                  setKnobSafely(drag.startStep + deltaSteps);
+                }
+              }}
+              onPointerUp={() => {
+                const drag = knobDragRef.current;
+                knobDragRef.current = null;
+                if (drag && !drag.moved) {
+                  setKnobSafely(knobStep >= MAX_KNOB_STEPS ? 2 : knobStep + 2);
+                }
+              }}
+              onPointerCancel={() => {
+                knobDragRef.current = null;
+              }}
+              style={{ transform: `rotate(${-135 + (knobStep / MAX_KNOB_STEPS) * 270}deg)` }}
+              className="relative grid size-6.5 cursor-ns-resize touch-none place-items-center rounded-full border border-dashed border-black/[0.24] bg-white shadow-[0_2px_6px_-2px_rgba(15,23,42,0.18)] transition-transform duration-100 ease-out active:scale-95 dark:border-white/[0.22] dark:bg-[#23232c] dark:shadow-none"
             >
-              <span className="size-3.5 rounded-full border border-black/[0.12] dark:border-white/[0.14]" />
-              <span className="absolute top-0.5 h-1.5 w-[1.5px] rounded-full bg-foreground" />
+              <span className="size-4 rounded-full bg-[#f4f4f6] ring-1 ring-black/[0.08] dark:bg-[#17171d] dark:ring-white/[0.08]" />
+              <span
+                className="absolute top-[3px] h-1.5 w-[1.75px] rounded-full"
+                style={{ backgroundColor: coreColor }}
+              />
             </button>
           </div>
         </div>
 
-        {/* Light Airy Illustrative Keybed */}
-        <div className="rounded-[12px] border border-black/[0.075] bg-black/[0.018] p-1.5 dark:border-white/[0.07] dark:bg-white/[0.02]">
+        {/* Recessed Switch Plate */}
+        <div className="rounded-[12px] bg-[#e9ebf0] p-1.5 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] dark:bg-[#09090b] dark:shadow-none">
           <div className="flex flex-col gap-[5px]">
             {ROWS.map((row, rIdx) => (
               <div key={rIdx} className="flex w-full gap-[5px]">
                 {row.map((spec) => {
                   const isActive = pressedIds.has(spec.id);
-                  const keyEchoes = echoes.filter((e) => e.keyId === spec.id);
 
                   const dist = ripple
                     ? Math.hypot(
@@ -428,12 +494,18 @@ export default function MechanicalKeyboard({
                         spec.col - ripple.col
                       )
                     : 99;
-                  const isEpicenter = ripple !== null && dist < 0.2;
-                  const inRipple = ripple !== null && dist <= 4.4;
-                  const peakAlpha = isEpicenter
-                    ? 0.92
-                    : Math.max(0.14, 0.56 - dist * 0.1);
-                  const glowHex = isEpicenter ? coreColor : sideColor;
+                  const isEpicenter = ripple !== null && dist < 0.25;
+                  const inRipple = ledMode !== "off" && ripple !== null && dist <= 4.6;
+                  const intensityScale = Math.max(0.28, volumeRatio);
+                  // Soft, natural gradient spill balanced for Light and Dark modes
+                  const peakAlpha =
+                    (isEpicenter
+                      ? 0.72
+                      : Math.max(0.16, 0.48 - dist * 0.082)) * intensityScale;
+                  const washAlpha =
+                    (isEpicenter
+                      ? 0.56
+                      : Math.max(0.1, 0.32 - dist * 0.056)) * intensityScale;
 
                   return (
                     <div
@@ -441,92 +513,49 @@ export default function MechanicalKeyboard({
                       style={{ flexGrow: spec.span ?? 1, flexBasis: 0 }}
                       className="relative"
                     >
-                      {/* UNDER-KEYCAP PCB GLOW (z-0 BEHIND Keycap Lid — Richer Core, Lighter Outer Spread) */}
-                      {inRipple && ripple && (
-                        <motion.span
-                          key={`pcb-${ripple.id}-${spec.id}`}
+                      {/* AMBIENT UNDER-KEYCAP PCB GLOW (WHEN LED MODE === AMBIENT) */}
+                      {ledMode === "ambient" && (
+                        <span
                           aria-hidden="true"
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{
-                            opacity: [0, peakAlpha, 0],
-                            scale: isEpicenter
-                              ? [0.94, 1.08, 0.98]
-                              : [0.96, 1.04, 0.98],
-                          }}
-                          transition={{
-                            duration: isEpicenter ? 0.58 : 0.48,
-                            delay: dist * 0.036,
-                            ease: "easeOut",
-                          }}
                           style={{
-                            backgroundColor: glowHex,
-                            boxShadow: isEpicenter
-                              ? `0 0 14px 2px ${coreColor}`
-                              : `0 0 9px 1px ${sideColor}`,
+                            opacity: 0.26 * intensityScale,
+                            background: `linear-gradient(180deg, ${deepColor}88 0%, ${coreColor}cc 58%, ${sideColor}dd 100%)`,
+                            boxShadow: `0 1px 6px 0px ${coreColor}40`,
                           }}
                           className="pointer-events-none absolute -inset-[1.5px] z-0 rounded-[7.5px] blur-[2.5px]"
                         />
                       )}
 
-                      {/* Minimal Evaporating Ghost Keystroke + Fine Dust */}
-                      <AnimatePresence>
-                        {keyEchoes.map((e) => (
-                          <span
-                            key={e.id}
-                            aria-hidden="true"
-                            className="pointer-events-none absolute -top-2.5 left-1/2 z-30 -translate-x-1/2"
-                          >
-                            <motion.span
-                              initial={{
-                                opacity: 0.92,
-                                y: 0,
-                                scale: 0.88,
-                                filter: "blur(0px)",
-                              }}
-                              animate={{
-                                opacity: 0,
-                                y: -26,
-                                scale: 1.18,
-                                filter: "blur(3.5px)",
-                              }}
-                              exit={{ opacity: 0 }}
-                              transition={{
-                                duration: 0.58,
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
-                              style={{ color: coreColor }}
-                              className="block text-[10.5px] font-semibold tracking-tight"
-                            >
-                              {e.label}
-                            </motion.span>
-                            {GHOST_DUST.map((d, idx) => (
-                              <motion.span
-                                key={idx}
-                                initial={{ opacity: 0.72, x: 0, y: 0, scale: 1 }}
-                                animate={{
-                                  opacity: 0,
-                                  x: d.dx,
-                                  y: d.dy,
-                                  scale: 0.15,
-                                }}
-                                transition={{
-                                  duration: 0.52,
-                                  delay: d.delay,
-                                  ease: "easeOut",
-                                }}
-                                style={{
-                                  width: d.size,
-                                  height: d.size,
-                                  backgroundColor: sideColor,
-                                }}
-                                className="absolute left-1/2 top-1 rounded-full"
-                              />
-                            ))}
-                          </span>
-                        ))}
-                      </AnimatePresence>
+                      {/* SMOOTH AREA-COVERING DEEP-GRADIENT PCB UNDER-LID BACKLIGHT */}
+                      {inRipple && ripple && (
+                        <motion.span
+                          key={`pcb-${ripple.id}-${spec.id}`}
+                          aria-hidden="true"
+                          initial={{ opacity: 0, scale: 0.92 }}
+                          animate={{
+                            opacity: [0, peakAlpha, 0],
+                            scale: isEpicenter
+                              ? [0.95, 1.09, 0.99]
+                              : [0.96, 1.05, 0.99],
+                          }}
+                          transition={{
+                            duration: isEpicenter ? 0.64 : 0.54,
+                            delay: dist * 0.036,
+                            ease: "easeOut",
+                          }}
+                          style={{
+                            background: isEpicenter
+                              ? `linear-gradient(180deg, ${deepColor}cc 0%, ${coreColor}ee 55%, ${sideColor} 100%)`
+                              : `linear-gradient(180deg, ${deepColor}99 0%, ${coreColor}cc 55%, ${sideColor}cc 100%)`,
+                            boxShadow: isEpicenter
+                              ? `0 2px 13px 1px ${coreColor}88`
+                              : `0 1px 8px 0px ${coreColor}55`,
+                          }}
+                          className="pointer-events-none absolute -inset-[2px] z-0 rounded-[7.5px] blur-[3px]"
+                        />
+                      )}
 
-                      {/* Minimal Unified Illustrative Flat-3D Keycap Lid (z-10) */}
+                      {/* Sculpted PBT Keycap Lid (z-10) */}
                       <button
                         ref={(el) => {
                           if (el) keyNodesRef.current.set(spec.id, el);
@@ -540,21 +569,58 @@ export default function MechanicalKeyboard({
                         onPointerUp={() => triggerKeyUp(spec.id)}
                         onPointerCancel={() => triggerKeyUp(spec.id)}
                         className={cn(
-                          "relative z-10 flex h-[31px] w-full cursor-pointer flex-col items-center justify-center rounded-[6.5px] border text-[9.5px] font-medium tracking-[0.02em] outline-none",
-                          "border-black/[0.11] bg-white text-foreground dark:border-white/[0.11] dark:bg-[#19191d] dark:text-neutral-200",
+                          "relative z-10 flex h-[31px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[6.5px] text-[9.5px] font-medium tracking-[0.02em] outline-none",
+                          "bg-white text-foreground ring-1 ring-black/[0.07] dark:bg-[#19191f] dark:text-neutral-200 dark:ring-0",
                           isActive
-                            ? "translate-y-[2px] bg-[#f6f6f8] shadow-none duration-0 dark:bg-[#222228]"
-                            : "shadow-[0_2px_0_rgba(15,23,42,0.1)] transition-transform duration-100 ease-out dark:shadow-[0_2px_0_rgba(0,0,0,0.55)]"
+                            ? "translate-y-[2px] bg-[#f7f8fa] shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] duration-0 dark:bg-[#22222a] dark:shadow-none"
+                            : "shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_0_rgba(15,23,42,0.09)] transition-transform duration-100 ease-out dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_2px_0_#050507]"
                         )}
                       >
+                        {/* Ambient translucent south-diode light bounce on keycap skirt */}
+                        {ledMode === "ambient" && (
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              opacity: 0.2 * intensityScale,
+                              background: `linear-gradient(0deg, ${coreColor}38 0%, ${coreColor}12 46%, transparent 84%)`,
+                              boxShadow: `inset 0 -1px 3px ${coreColor}44`,
+                            }}
+                            className="pointer-events-none absolute inset-0 rounded-[6.5px]"
+                          />
+                        )}
+
+                        {/* Reactive south-facing LED gradient wash through PBT keycap (soft & natural in Light & Dark) */}
+                        {inRipple && ripple && (
+                          <motion.span
+                            key={`wash-${ripple.id}-${spec.id}`}
+                            aria-hidden="true"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: [0, washAlpha, 0] }}
+                            transition={{
+                              duration: isEpicenter ? 0.64 : 0.54,
+                              delay: dist * 0.036,
+                              ease: "easeOut",
+                            }}
+                            style={{
+                              background: isEpicenter
+                                ? `linear-gradient(0deg, ${coreColor}42 0%, ${coreColor}1a 50%, transparent 90%)`
+                                : `linear-gradient(0deg, ${coreColor}2e 0%, ${coreColor}10 46%, transparent 86%)`,
+                              boxShadow: isEpicenter
+                                ? `inset 0 -1.5px 4px ${coreColor}66`
+                                : `inset 0 -1px 3px ${coreColor}44`,
+                            }}
+                            className="pointer-events-none absolute inset-0 rounded-[6.5px]"
+                          />
+                        )}
+
                         {spec.sub && (
-                          <span className="text-[6.5px] leading-none opacity-45">
+                          <span className="relative z-10 text-[6.5px] leading-none opacity-45">
                             {spec.sub}
                           </span>
                         )}
                         <span
                           className={cn(
-                            "leading-none",
+                            "relative z-10 leading-none",
                             spec.isMod && "text-[8.5px] opacity-75"
                           )}
                         >

@@ -27,11 +27,15 @@ import {
 } from "@/registry/collections";
 import { filterRegistry, REGISTRY_MANIFEST } from "@/registry/manifest";
 import {
+  AI_SUBCATEGORIES,
   ASSET_PILLARS,
   DOMAIN_COLLECTIONS,
+  getAiSubCategory,
   getPillarMeta,
   ILLUSTRATION_CATEGORIES,
+  isAiRegistryItem,
   type AccessTier,
+  type AiSubCategory,
   type AssetPillar,
   type DomainCollection,
   type IllustrationCategory,
@@ -120,6 +124,20 @@ const SINGLE_TILE_HEIGHT: Record<string, string> = {
   "cli-terminal-peek": "min-h-[236px]",
   "mobile-checkout-peek": "min-h-[268px]",
   "perspective-analytics-deck": "min-h-[262px]",
+  "hold-confirm-button": "min-h-[270px]",
+  "usage-tier-slider": "min-h-[268px]",
+  "tear-confirm-ticket": "min-h-[278px]",
+  "voice-note-recorder": "min-h-[225px]",
+  "file-upload-dropzone": "min-h-[265px]",
+  "ai-prompt-composer": "min-h-[280px]",
+  "ai-citation": "min-h-[268px]",
+  "ai-thinking-stream": "min-h-[268px]",
+  "ai-command-search": "min-h-[272px]",
+  "ai-inline-rewrite": "min-h-[260px]",
+  "ai-tool-call": "min-h-[268px]",
+  "ai-voice-orb": "min-h-[268px]",
+  "ai-context-window": "min-h-[246px]",
+  "ai-artifact-workbench": "min-h-[280px]",
 };
 
 function distributeIntoColumns<T>(items: T[], columnCount: number): T[][] {
@@ -168,6 +186,9 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
   const [domain, setDomain] = useState<DomainCollection | "all">(initialDomain);
   const [illustrationCat, setIllustrationCat] = useState<IllustrationCategory | "all">(
     (searchParams.get("cat") as IllustrationCategory | "all") || "all"
+  );
+  const [aiSubCat, setAiSubCat] = useState<AiSubCategory>(
+    (searchParams.get("ai") as AiSubCategory) || "all"
   );
   const [tier, setTier] = useState<AccessTier | "all">(initialTier);
   const [onlySound, setOnlySound] = useState<boolean>(initialSound);
@@ -220,6 +241,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     (!lockedPillar && pillar !== "all") ||
     domain !== "all" ||
     illustrationCat !== "all" ||
+    aiSubCat !== "all" ||
     tier !== "all" ||
     onlySound ||
     onlyPhysics ||
@@ -232,6 +254,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     if (!lockedPillar && pillar !== "all") params.set("pillar", pillar);
     if (domain !== "all") params.set("domain", domain);
     if (illustrationCat !== "all") params.set("cat", illustrationCat);
+    if (aiSubCat !== "all") params.set("ai", aiSubCat);
     if (tier !== "all") params.set("tier", tier);
     if (onlySound) params.set("sound", "1");
     if (onlyPhysics) params.set("physics", "1");
@@ -246,6 +269,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     pillar,
     domain,
     illustrationCat,
+    aiSubCat,
     tier,
     onlySound,
     onlyPhysics,
@@ -258,6 +282,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
 
   const pillarScopedItems = useMemo(() => {
     if (effectivePillar === "all") return REGISTRY_MANIFEST;
+    if (effectivePillar === "ai") return REGISTRY_MANIFEST.filter(isAiRegistryItem);
     return REGISTRY_MANIFEST.filter((i) => i.pillar === effectivePillar);
   }, [effectivePillar]);
 
@@ -273,8 +298,21 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     if (effectivePillar === "illustrations" && illustrationCat !== "all") {
       return base.filter((i) => i.illustrationCategory === illustrationCat);
     }
+    if (effectivePillar === "ai" && aiSubCat !== "all") {
+      return base.filter((i) => getAiSubCategory(i) === aiSubCat);
+    }
     return base;
-  }, [effectivePillar, domain, illustrationCat, tier, onlySound, onlyPhysics, query]);
+  }, [effectivePillar, domain, illustrationCat, aiSubCat, tier, onlySound, onlyPhysics, query]);
+
+  const aiSubCategoryCounts = useMemo(() => {
+    const aiItems = REGISTRY_MANIFEST.filter(isAiRegistryItem);
+    const counts: Record<string, number> = { all: aiItems.length };
+    for (const sub of AI_SUBCATEGORIES) {
+      if (sub.id === "all") continue;
+      counts[sub.id] = aiItems.filter((i) => getAiSubCategory(i) === sub.id).length;
+    }
+    return counts;
+  }, []);
 
   const illustrationCategoryCounts = useMemo(() => {
     const illItems = REGISTRY_MANIFEST.filter((i) => i.pillar === "illustrations");
@@ -292,7 +330,10 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     const map: Record<string, number> = { all: REGISTRY_MANIFEST.length };
     for (const p of ASSET_PILLARS) {
       if (p.id === "all") continue;
-      map[p.id] = REGISTRY_MANIFEST.filter((i) => i.pillar === p.id).length;
+      map[p.id] =
+        p.id === "ai"
+          ? REGISTRY_MANIFEST.filter(isAiRegistryItem).length
+          : REGISTRY_MANIFEST.filter((i) => i.pillar === p.id).length;
     }
     return map;
   }, []);
@@ -310,6 +351,7 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
     if (!lockedPillar) setPillar("all");
     setDomain("all");
     setIllustrationCat("all");
+    setAiSubCat("all");
     setTier("all");
     setOnlySound(false);
     setOnlyPhysics(false);
@@ -651,6 +693,45 @@ export function LibraryCatalogClient({ lockedPillar }: LibraryCatalogClientProps
                           <span>{p.label}</span>
                           <span className="font-mono text-[10px] opacity-55 tabular-nums">
                             {pillarCounts[p.id] ?? 0}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
+            ) : lockedPillar === "ai" ? (
+              <LayoutGroup id={`${layoutId}-ai-subcats`}>
+                <div className="no-scrollbar inline-flex items-center gap-0.5 overflow-x-auto rounded-[9px] bg-black/[0.04] p-0.5 dark:bg-white/[0.05]">
+                  {AI_SUBCATEGORIES.filter(
+                    (sub) => sub.id === "all" || (aiSubCategoryCounts[sub.id] ?? 0) > 0
+                  ).map((sub) => {
+                    const active = aiSubCat === sub.id;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => {
+                          setAiSubCat(sub.id);
+                          playSound("tick");
+                        }}
+                        className={`relative shrink-0 cursor-pointer rounded-[7px] px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                          active
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId={`${layoutId}-aisub-thumb`}
+                            transition={SPRING_SNAPPY}
+                            className="pointer-events-none absolute inset-0 rounded-[7px] bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#222229]"
+                          />
+                        )}
+                        <span className="relative z-10 inline-flex items-center gap-1.5">
+                          <span>{sub.shortLabel}</span>
+                          <span className="text-[10px] opacity-55 tabular-nums">
+                            {aiSubCategoryCounts[sub.id] ?? 0}
                           </span>
                         </span>
                       </button>

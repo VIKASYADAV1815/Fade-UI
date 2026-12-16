@@ -1,6 +1,7 @@
 import { REGISTRY_MANIFEST } from "@/registry/manifest";
 import {
   DOMAIN_COLLECTIONS,
+  isAiRegistryItem,
   PILLAR_LIST,
   type AssetPillar,
   type DomainCollection,
@@ -26,6 +27,10 @@ const PILLAR_UI_META: Record<
   components: {
     subtitle: "Interactive React & Motion primitives",
     heightClass: "min-h-[188px]",
+  },
+  ai: {
+    subtitle: "Composers, chat inputs & agent surfaces",
+    heightClass: "min-h-[208px]",
   },
   workflows: {
     subtitle: "Branching graphs, circuits & traces",
@@ -83,6 +88,7 @@ const DOMAIN_UI_META: Partial<
 /** Hand-picked so no two cards show the same thing */
 const CARD_PREVIEWS: Record<string, string> = {
   "pillar-components": "smart-code-diff",
+  "pillar-ai": "ai-prompt-composer",
   "pillar-workflows": "agent-run-pipeline",
   "pillar-blocks": "ai-chatbot-block",
   "pillar-illustrations": "ai-prompt-lens",
@@ -100,9 +106,18 @@ const CARD_PREVIEWS: Record<string, string> = {
  */
 export function getAutoCollectionCards(): CollectionDirectoryCard[] {
   const pillarCards: CollectionDirectoryCard[] = PILLAR_LIST.map((p) => {
-    const matching = REGISTRY_MANIFEST.filter((item) => item.pillar === p.id);
+    const matching =
+      p.id === "ai"
+        ? REGISTRY_MANIFEST.filter(isAiRegistryItem)
+        : REGISTRY_MANIFEST.filter((item) => item.pillar === p.id);
     const count = matching.length;
-    const singular = p.id === "screens" ? "Template" : p.label.replace(/s$/, "");
+    const singular =
+      p.id === "screens"
+        ? "Template"
+        : p.id === "ai"
+          ? "AI Item"
+          : p.label.replace(/s$/, "");
+    const plural = p.id === "ai" ? "AI Items" : p.label;
     const meta = PILLAR_UI_META[p.id];
 
     return {
@@ -113,8 +128,8 @@ export function getAutoCollectionCards(): CollectionDirectoryCard[] {
       count,
       countLabel:
         count === 0
-          ? `0 ${p.label} · Ready`
-          : `${count} ${count === 1 ? singular : p.label}`,
+          ? `0 ${plural} · Ready`
+          : `${count} ${count === 1 ? singular : plural}`,
       previewSlug: CARD_PREVIEWS[`pillar-${p.id}`] ?? matching[0]?.slug ?? `pillar:${p.id}`,
       heightClass: meta?.heightClass ?? "min-h-[200px]",
       href: p.href,
