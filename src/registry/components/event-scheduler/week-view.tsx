@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { addDays, format, isSameDay, isToday, startOfWeek } from "date-fns";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Clock, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EVENT_COLORS, EVENT_DOTS } from "./constants";
 import type { Event } from "./types";
+import { useDragReschedule } from "./use-drag-reschedule";
 
 type WeekViewProps = {
   currentDate: Date;
@@ -27,37 +27,25 @@ export function WeekView({
   onEventClick,
   onMoveEvent,
 }: WeekViewProps) {
-  const [dragOverKey, setDragOverKey] = useState<string | null>(null);
+  const { draggingId, overKey, startDrag } = useDragReschedule(onMoveEvent);
   const start = startOfWeek(currentDate);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
 
   return (
     <div className="overflow-x-auto bg-white dark:bg-[#141416]">
-      <div className="grid min-h-[320px] min-w-[540px] grid-cols-7 divide-x divide-black/[0.045] dark:divide-white/[0.05]">
+      <div data-drop-root className="grid min-h-[320px] min-w-[540px] grid-cols-7 divide-x divide-black/[0.045] dark:divide-white/[0.05]">
         {days.map((d) => {
           const dayKey = d.toISOString();
           const isSelected = isSameDay(d, selectedDate);
           const today = isToday(d);
           const dayEvents = getEventsForDay(d);
-          const isDropTarget = dragOverKey === dayKey;
+          const isDropTarget = overKey === dayKey;
 
           return (
             <div
               key={dayKey}
               onClick={() => onDateClick(d)}
-              onDragOver={(e) => {
-                e.preventDefault();
-                if (dragOverKey !== dayKey) setDragOverKey(dayKey);
-              }}
-              onDragLeave={() => {
-                if (dragOverKey === dayKey) setDragOverKey(null);
-              }}
-              onDrop={(e) => {
-                e.preventDefault();
-                const eventId = e.dataTransfer.getData("text/plain");
-                setDragOverKey(null);
-                if (eventId) onMoveEvent(eventId, d);
-              }}
+              data-drop-day={dayKey}
               className={cn(
                 "group flex cursor-pointer flex-col gap-2 p-2 transition-colors duration-150 hover:bg-[#fafafa] dark:hover:bg-white/[0.025]",
                 isSelected && "bg-[#f8f9fc] dark:bg-[#191c25]",
@@ -99,16 +87,12 @@ export function WeekView({
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div
-                        draggable
-                        onDragStart={(e) => {
-                          e.stopPropagation();
-                          e.dataTransfer.setData("text/plain", event.id);
-                          e.dataTransfer.effectAllowed = "move";
-                        }}
+                        onPointerDown={(e) => startDrag(e, event.id, event.title)}
                         onClick={(e) => onEventClick(event, e)}
                         className={cn(
-                          "relative cursor-grab overflow-hidden rounded-[6px] border py-1.5 pl-2.5 pr-1.5 text-[10px] transition-colors active:cursor-grabbing",
+                          "relative cursor-grab touch-none select-none overflow-hidden rounded-[6px] border py-1.5 pl-2.5 pr-1.5 text-[10px] transition-colors active:cursor-grabbing",
                           EVENT_COLORS[event.type] || EVENT_COLORS.meeting,
+                          draggingId === event.id && "opacity-35",
                           event.completed && "line-through opacity-55"
                         )}
                       >

@@ -1,11 +1,19 @@
 import { addDays, setHours, setMinutes, startOfMonth } from "date-fns";
 import type { Event } from "./types";
 
-export const USER_IMAGE =
-  "https://i.postimg.cc/3xgQH76g/Whats-App-Image-2026-02-19-at-8-23-43-PM.jpg";
+export const USER_IMAGE = "/images/vikas-portrait.webp";
 
-export const COVER_IMAGE =
-  "https://images.unsplash.com/photo-1469474968028-56623f02e4e?w=800&auto=format&fit=crop";
+export const COVER_IMAGE = "/images/dehradun-hills.jpg";
+
+export const COVER_PRESETS: { id: string; label: string; src: string }[] = [
+  { id: "none", label: "None", src: "" },
+  { id: "dehradun", label: "Dehradun", src: "/images/dehradun-hills.jpg" },
+];
+
+export const PROFILE_PRESETS: { id: string; name: string; src: string }[] = [
+  { id: "none", name: "No host", src: "" },
+  { id: "vikas", name: "Vikas Yadav", src: "/images/vikas-portrait.webp" },
+];
 
 export const PROFILE_DAY = 15;
 

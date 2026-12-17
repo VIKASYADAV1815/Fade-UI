@@ -10,6 +10,9 @@ export type Event = {
   completed?: boolean;
   description?: string;
   location?: string;
+  coverImage?: string;
+  avatar?: string;
+  hostName?: string;
 };
 
 export type EventFormData = {
@@ -19,6 +22,9 @@ export type EventFormData = {
   duration: string;
   description: string;
   location: string;
+  coverImage: string;
+  avatar: string;
+  hostName: string;
 };
 
 export type ProSchedulerProps = {

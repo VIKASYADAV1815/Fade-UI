@@ -17,9 +17,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { triggerPixelDispersion } from "@/lib/fade-dispersion";
 import { cn } from "@/lib/utils";
 import {
+  COVER_PRESETS,
   DURATION_OPTIONS,
   EVENT_CATEGORIES,
   EVENT_DOTS,
+  PROFILE_PRESETS,
 } from "./constants";
 import type { Event, EventFormData, ModalMode } from "./types";
 
@@ -158,6 +160,28 @@ export function EventModal({
               {/* Event Details Mode */}
               {modalMode === "details" && selectedEvent && (
                 <div ref={detailsRef} className="space-y-2.5">
+                  {selectedEvent.coverImage && (
+                    <div className="relative h-20 overflow-hidden rounded-[8px]">
+                      <img
+                        src={selectedEvent.coverImage}
+                        alt=""
+                        className="size-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+                    </div>
+                  )}
+                  {selectedEvent.avatar && (
+                    <div className="flex items-center gap-2">
+                      <img
+                        src={selectedEvent.avatar}
+                        alt=""
+                        className="size-6 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.14]"
+                      />
+                      <span className="text-[11px] font-medium text-foreground">
+                        {selectedEvent.hostName || "Host"}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-black/[0.07] bg-[#f7f7f9] px-2 py-0.5 text-[10.5px] font-medium capitalize text-foreground/85 dark:border-white/[0.08] dark:bg-white/[0.05]">
                       <span
@@ -379,6 +403,75 @@ export function EventModal({
                         className="h-8 w-full rounded-[7px] border border-black/[0.08] bg-[#fafafa] px-2.5 text-[11.5px] text-foreground outline-none transition-colors focus:border-black/[0.22] focus:bg-white dark:border-white/[0.1] dark:bg-[#111116]"
                         placeholder="Optional agenda"
                       />
+                    </div>
+                  </div>
+
+                  {/* Cover + Host pickers */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="mb-1 block text-[10.5px] font-medium text-muted-foreground">
+                        Cover
+                      </label>
+                      <div className="flex gap-1">
+                        {COVER_PRESETS.map((c) => {
+                          const active = formData.coverImage === c.src;
+                          return (
+                            <button
+                              key={c.id}
+                              type="button"
+                              title={c.label}
+                              onClick={() => onFormChange("coverImage", c.src)}
+                              className={cn(
+                                "relative h-8 flex-1 cursor-pointer overflow-hidden rounded-[6px] border transition-all",
+                                active
+                                  ? "border-[#2563eb] ring-1 ring-[#2563eb]/40"
+                                  : "border-black/[0.08] dark:border-white/[0.1]"
+                              )}
+                            >
+                              {c.src ? (
+                                <img src={c.src} alt="" className="size-full object-cover" />
+                              ) : (
+                                <span className="grid size-full place-items-center bg-[#f5f5f7] text-[9px] text-muted-foreground dark:bg-[#111116]">
+                                  None
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[10.5px] font-medium text-muted-foreground">
+                        Host
+                      </label>
+                      <div className="flex gap-1">
+                        {PROFILE_PRESETS.map((p) => {
+                          const active = formData.avatar === p.src;
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              title={p.name}
+                              onClick={() => {
+                                onFormChange("avatar", p.src);
+                                onFormChange("hostName", p.src ? p.name : "");
+                              }}
+                              className={cn(
+                                "flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border px-1.5 text-[10px] font-medium transition-all",
+                                active
+                                  ? "border-[#2563eb] bg-white text-foreground ring-1 ring-[#2563eb]/40 dark:bg-[#22222b]"
+                                  : "border-black/[0.08] bg-[#f8f8fa] text-muted-foreground dark:border-white/[0.1] dark:bg-[#111116]"
+                              )}
+                            >
+                              {p.src ? (
+                                <img src={p.src} alt="" className="size-5 rounded-full object-cover" />
+                              ) : (
+                                <span>None</span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
 

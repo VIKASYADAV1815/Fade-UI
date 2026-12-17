@@ -1,6 +1,7 @@
 export type AssetPillar =
   | "components"
   | "ai"
+  | "charts"
   | "workflows"
   | "blocks"
   | "illustrations"
@@ -90,6 +91,14 @@ export const ASSET_PILLARS: PillarMeta[] = [
     heading: "AI",
     description:
       "Prompt composers, model switchers, streaming inputs, agent workflows, and AI chat surfaces unified in one category.",
+  },
+  {
+    id: "charts",
+    label: "Charts & Graphs",
+    href: "/charts",
+    heading: "Charts & Graphs",
+    description:
+      "Minimal, physics-driven 2D and 3D interactive charts, spatial graphs, and telemetry visualizations with tactile micro-acoustics.",
   },
   {
     id: "workflows",

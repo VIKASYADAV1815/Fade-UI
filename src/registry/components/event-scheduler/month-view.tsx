@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   addDays,
   endOfMonth,
@@ -23,6 +22,7 @@ import {
   USER_IMAGE,
 } from "./constants";
 import type { Event } from "./types";
+import { useDragReschedule } from "./use-drag-reschedule";
 
 const SILK_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -38,14 +38,12 @@ const VAPOR_SEEDS = Array.from({ length: 14 }, (_, i) => ({
 function EvaporatingMonthPill({
   event,
   isDragging,
-  onDragStart,
-  onDragEnd,
+  onPointerDown,
   onClick,
 }: {
   event: Event;
   isDragging: boolean;
-  onDragStart: (e: React.DragEvent) => void;
-  onDragEnd: () => void;
+  onPointerDown: (e: React.PointerEvent<HTMLElement>) => void;
   onClick: (e: React.MouseEvent) => void;
 }) {
   const isPresent = useIsPresent();
@@ -86,13 +84,11 @@ function EvaporatingMonthPill({
 
       {/* Full monochrome-pip pill on >= @sm, clean minimal accent bar on mobile */}
       <div
-        draggable
-        onDragStart={onDragStart}
-        onDragEnd={onDragEnd}
+        onPointerDown={onPointerDown}
         onClick={onClick}
         title={`${event.title} · Drag to reschedule`}
         className={cn(
-          "relative flex cursor-grab items-center gap-1.5 overflow-hidden rounded-[5px] border py-[2px] pl-1.5 pr-1 text-[10px] font-medium leading-tight transition-colors active:cursor-grabbing",
+          "relative flex cursor-grab touch-none select-none items-center gap-1.5 overflow-hidden rounded-[5px] border py-[2px] pl-1.5 pr-1 text-[10px] font-medium leading-tight transition-colors active:cursor-grabbing",
           EVENT_COLORS[event.type] || EVENT_COLORS.meeting,
           isDragging && "opacity-35",
           event.completed && "line-through opacity-55"
@@ -136,8 +132,7 @@ export function MonthView({
   onEventClick,
   onMoveEvent,
 }: MonthViewProps) {
-  const [dragOverKey, setDragOverKey] = useState<string | null>(null);
-  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const { draggingId, overKey, startDrag } = useDragReschedule(onMoveEvent);
 
   const start = startOfWeek(startOfMonth(currentDate));
   const end = endOfWeek(endOfMonth(currentDate));
@@ -164,7 +159,7 @@ export function MonthView({
       </div>
 
       {/* Hairline Calendar Grid with Drag & Drop + Evaporating Event Pills */}
-      <div className="grid grid-cols-7 divide-x divide-y divide-black/[0.045] dark:divide-white/[0.05]">
+      <div data-drop-root className="grid grid-cols-7 divide-x divide-y divide-black/[0.045] dark:divide-white/[0.05]">
         {days.map((d) => {
           const dayKey = d.toISOString();
           const isSelected = isSameDay(d, selectedDate);
@@ -173,27 +168,13 @@ export function MonthView({
           const dayEvents = getEventsForDay(d);
           const isProfileDay =
             d.getDate() === PROFILE_DAY && isSameMonth(d, currentDate);
-          const isDropTarget = dragOverKey === dayKey;
+          const isDropTarget = overKey === dayKey;
 
           return (
             <div
               key={dayKey}
               onClick={() => onDateClick(d)}
-              onDragOver={(e) => {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = "move";
-                if (dragOverKey !== dayKey) setDragOverKey(dayKey);
-              }}
-              onDragLeave={() => {
-                if (dragOverKey === dayKey) setDragOverKey(null);
-              }}
-              onDrop={(e) => {
-                e.preventDefault();
-                const eventId = e.dataTransfer.getData("text/plain");
-                setDragOverKey(null);
-                setDraggingId(null);
-                if (eventId) onMoveEvent(eventId, d);
-              }}
+              data-drop-day={isProfileDay ? undefined : dayKey}
               className={cn(
                 "group relative flex min-h-[54px] cursor-pointer flex-col justify-between p-1.5 transition-colors duration-150 hover:bg-[#fafafa] @sm:min-h-[68px] @sm:p-2 dark:hover:bg-white/[0.025]",
                 !isCurrentMonth && "opacity-35",
@@ -250,16 +231,7 @@ export function MonthView({
                         key={event.id}
                         event={event}
                         isDragging={draggingId === event.id}
-                        onDragStart={(e) => {
-                          e.stopPropagation();
-                          e.dataTransfer.setData("text/plain", event.id);
-                          e.dataTransfer.effectAllowed = "move";
-                          setDraggingId(event.id);
-                        }}
-                        onDragEnd={() => {
-                          setDraggingId(null);
-                          setDragOverKey(null);
-                        }}
+                        onPointerDown={(e) => startDrag(e, event.id, event.title)}
                         onClick={(e) => onEventClick(event, e)}
                       />
                     ))}

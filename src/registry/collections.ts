@@ -32,6 +32,10 @@ const PILLAR_UI_META: Record<
     subtitle: "Composers, chat inputs & agent surfaces",
     heightClass: "min-h-[208px]",
   },
+  charts: {
+    subtitle: "Minimal 2D & 3D charts and spatial graphs",
+    heightClass: "min-h-[212px]",
+  },
   workflows: {
     subtitle: "Branching graphs, circuits & traces",
     heightClass: "min-h-[214px]",

@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import { playSound } from '@/lib/sound'
 import {
   SiNextdotjs,
-  SiTypescript,
   SiFramer,
   SiReact,
   SiTailwindcss,
@@ -17,19 +16,72 @@ interface Tech {
   key: TechKey
   name: string
   version: string
+  color: string
+  iconClass: string
+  hoverBgClass: string
 }
 
 const TECHS: Tech[] = [
-  { key: 'next', name: 'Next.js', version: 'v15' },
-  { key: 'typescript', name: 'TypeScript', version: 'v5.8' },
-  { key: 'framer', name: 'Motion', version: 'v12' },
-  { key: 'react', name: 'React', version: 'v19' },
-  { key: 'tailwind', name: 'Tailwind CSS', version: 'v4' },
+  {
+    key: 'next',
+    name: 'Next.js',
+    version: 'v15',
+    color: '#18181b',
+    iconClass: 'text-[#141416] dark:text-[#f4f4f7]',
+    hoverBgClass: 'bg-[#f8f8fa] dark:bg-[#1a1a22]',
+  },
+  {
+    key: 'typescript',
+    name: 'TypeScript',
+    version: 'v5.8',
+    color: '#3178C6',
+    iconClass: 'text-[#2563eb] dark:text-[#60a5fa]',
+    hoverBgClass: 'bg-[#eff6ff] dark:bg-[#152036]',
+  },
+  {
+    key: 'framer',
+    name: 'Motion',
+    version: 'v12',
+    color: '#7c3aed',
+    iconClass: 'text-[#7c3aed] dark:text-[#a78bfa]',
+    hoverBgClass: 'bg-[#f5f3ff] dark:bg-[#1f1735]',
+  },
+  {
+    key: 'react',
+    name: 'React',
+    version: 'v19',
+    color: '#06b6d4',
+    iconClass: 'text-[#0891b2] dark:text-[#22d3ee]',
+    hoverBgClass: 'bg-[#ecfeff] dark:bg-[#122730]',
+  },
+  {
+    key: 'tailwind',
+    name: 'Tailwind CSS',
+    version: 'v4',
+    color: '#0ea5e9',
+    iconClass: 'text-[#0284c7] dark:text-[#38bdf8]',
+    hoverBgClass: 'bg-[#f0f9ff] dark:bg-[#122436]',
+  },
 ]
 
 const LOGOS: Record<TechKey, ReactNode> = {
   next: <SiNextdotjs className="w-full h-full" />,
-  typescript: <SiTypescript className="w-full h-full" />,
+  typescript: (
+    <svg viewBox="0 0 24 24" fill="none" className="w-full h-full" aria-hidden="true">
+      <text
+        x="12"
+        y="17.5"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="14.5"
+        fontWeight="700"
+        letterSpacing="-0.05em"
+        fontFamily="Inter, system-ui, sans-serif"
+      >
+        TS
+      </text>
+    </svg>
+  ),
   framer: <SiFramer className="w-full h-full" />,
   react: <SiReact className="w-full h-full" />,
   tailwind: <SiTailwindcss className="w-full h-full" />,
@@ -116,24 +168,16 @@ function TechItem({
           }
           transition={{ type: 'spring', stiffness: 260, damping: 24 }}
         >
-          <div className="relative min-w-[118px] px-3.5 py-1.5 rounded-[7px] bg-white/95 dark:bg-[#1a1a1f]/95 border border-black/[0.08] dark:border-white/[0.11] shadow-[0_6px_16px_-6px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] whitespace-nowrap flex items-center justify-between gap-3">
+          <div className="relative px-2.5 py-1 rounded-[6px] bg-white/95 dark:bg-[#1a1a1f]/95 border border-black/[0.08] dark:border-white/[0.11] shadow-[0_6px_16px_-6px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] whitespace-nowrap flex items-center justify-center">
             <span className="text-[11px] font-medium tracking-[-0.015em] text-foreground leading-none">
               {tech.name}
             </span>
-            <span
-              style={accent && accent !== '#2563eb' ? { color: accent } : undefined}
-              className="text-[10px] font-normal text-muted-foreground/80 leading-none tabular-nums"
-            >
-              {tech.version}
-            </span>
           </div>
           <motion.div
-            className="w-[1px] bg-gradient-to-b from-foreground/30 via-foreground/12 to-transparent"
+            className="w-[1px]"
             style={{
               originY: 0,
-              ...(accent && accent !== '#2563eb'
-                ? { background: `linear-gradient(to bottom, ${accent}, transparent)` }
-                : {}),
+              background: `linear-gradient(to bottom, ${accent && accent !== '#2563eb' ? accent : tech.color}, transparent)`,
             }}
             initial={false}
             animate={{ height: isHovered ? 22 : 0 }}
@@ -178,12 +222,12 @@ function TechItem({
           }`}
         />
 
-        {/* Inner Tile: Smooth 3D Hover Lift -> Clean Land, Single Hop Up, Smooth Settle */}
+        {/* Inner Tile: Original Clean Double-Bezel Matte Frame + Official Colored Logos */}
         <motion.div
           className={`absolute inset-[3px] rounded-[7px] border overflow-hidden flex items-center justify-center z-10 transition-[border-color,background-color,box-shadow] duration-300 ${
             isHovered
-              ? 'border-foreground/[0.14] bg-background shadow-[0_14px_26px_-10px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_30px_-10px_rgba(0,0,0,0.72)]'
-              : 'border-black/[0.06] dark:border-white/[0.1] bg-white dark:bg-[#0e0e0e]'
+              ? `border-foreground/[0.14] ${tech.hoverBgClass} shadow-[0_14px_26px_-10px_rgba(15,23,42,0.16)] dark:shadow-[0_16px_30px_-10px_rgba(0,0,0,0.72)]`
+              : 'border-black/[0.07] dark:border-white/[0.1] bg-white dark:bg-[#0e0e12]'
           }`}
           style={{ willChange: 'transform' }}
           initial={false}
@@ -209,8 +253,8 @@ function TechItem({
           }
         >
           <div
-            className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors duration-300 ${
-              isHovered ? 'text-foreground' : 'text-foreground/65'
+            className={`w-6 h-6 sm:w-7 sm:h-7 transition-all duration-300 ${tech.iconClass} ${
+              isHovered ? 'opacity-100 scale-105' : 'opacity-85 scale-100'
             }`}
           >
             {LOGOS[tech.key]}

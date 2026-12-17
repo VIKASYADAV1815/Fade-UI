@@ -209,8 +209,8 @@ export function McpCliSection() {
     >
       <div className="mx-auto w-full max-w-[1220px] px-4 sm:px-6 lg:px-8">
         {/* Clean Centered Header */}
-        <div className="mx-auto mb-14 max-w-[600px] text-center">
-          <h2 className="text-balance text-[26px] font-medium leading-[1.15] tracking-[-0.028em] text-foreground sm:text-[32px]">
+        <div className="mx-auto mb-10 max-w-[600px] text-center sm:mb-14">
+          <h2 className="text-balance text-[24px] font-medium leading-[1.15] tracking-[-0.028em] text-foreground sm:text-[32px]">
             Owned in your repository.{" "}
             <span className="text-muted-foreground">Zero runtime lock-in.</span>
           </h2>
@@ -223,10 +223,10 @@ export function McpCliSection() {
         {/* ====================================================================
             LEFT EDITORIAL COPY + RIGHT 4D PERSPECTIVE DISSOLVING WORKSPACE MOCKUP
            ==================================================================== */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10">
-          {/* LEFT EDITORIAL COLUMN (No Toggle Buttons — Clean Architectural Text & Specs) */}
-          <div className="flex flex-col justify-between gap-7">
-            <div>
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10">
+          {/* LEFT EDITORIAL COLUMN — sits below the mockup on small screens, compact */}
+          <div className="order-2 flex flex-col justify-between gap-5 lg:order-1 lg:gap-7">
+            <div className="hidden lg:block">
               <div className="font-mono text-[10.5px] text-faint-foreground">
                 Source-first workflow
               </div>
@@ -239,7 +239,7 @@ export function McpCliSection() {
               </p>
             </div>
 
-            <div className="space-y-5 border-t border-black/[0.06] pt-6 dark:border-white/[0.07]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-1 lg:space-y-0 lg:border-t lg:border-black/[0.06] lg:pt-6 lg:dark:border-white/[0.07]">
               {EDITORIAL_SPECS.map((spec) => {
                 const Icon = spec.icon;
                 return (
@@ -258,7 +258,7 @@ export function McpCliSection() {
               })}
             </div>
 
-            <div className="flex items-center gap-2 border-t border-black/[0.06] pt-5 text-[12px] dark:border-white/[0.07]">
+            <div className="flex flex-wrap items-center justify-center gap-2 border-t border-black/[0.06] pt-5 text-[12px] lg:justify-start dark:border-white/[0.07]">
               <Link
                 href="/docs/installation"
                 onClick={() => playSound("tap")}
@@ -280,11 +280,69 @@ export function McpCliSection() {
           {/* RIGHT 4D PERSPECTIVE DISSOLVING WORKSPACE MOCKUP
               Outer bezels, rounded corners, and 2-axis dissolve mask preserved intact,
               now elevated with architectural 3D Z-axis perspective tilt */}
-          <div className="relative min-w-0 lg:[perspective:1800px]">
+          <div className="relative order-1 -mx-4 min-w-0 sm:-mx-6 lg:order-2 lg:mx-0 lg:[perspective:1800px]">
             <div className="lg:py-12 lg:pl-6 lg:[transform-origin:20%_50%] lg:[transform-style:preserve-3d] lg:[transform:rotateX(19deg)_rotateY(-17deg)_rotateZ(5deg)_scale(1.04)] lg:[mask-image:linear-gradient(to_right,black_0%,black_74%,rgba(0,0,0,0.6)_88%,transparent_100%)]">
               <div className="lg:[mask-image:linear-gradient(to_bottom,black_0%,black_76%,rgba(0,0,0,0.58)_90%,transparent_100%)]">
                 {/* OUTER MATTE APP SHELL — Untouched Bezels, Matched to Real Tactile Workspace Theme */}
-                <div className="grid w-full grid-cols-1 overflow-hidden rounded-[16px] border lg:min-w-[740px] lg:grid-cols-[218px_minmax(0,1fr)] lg:rounded-b-none lg:rounded-tl-[18px] lg:rounded-tr-[14px] border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
+                <div className="grid w-full grid-cols-1 overflow-hidden rounded-none border-y lg:min-w-[740px] lg:grid-cols-[218px_minmax(0,1fr)] lg:rounded-b-none lg:rounded-tl-[18px] lg:rounded-tr-[14px] lg:border border-black/[0.07] bg-[#f4f4f6] dark:border-white/[0.08] dark:bg-[#0b0b0d]">
+                  {/* MOBILE SIDEBAR STRIP — same registry graph & MCP clients, as a compact scroll row */}
+                  <div className="flex flex-col gap-2 px-3 pb-2 pt-3 lg:hidden">
+                    <div className="flex items-center justify-between">
+                      <BrandLogo size="sm" showVersion />
+                      <span className="font-mono text-[10px] text-faint-foreground">main</span>
+                    </div>
+                    <div className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                      {SAMPLES.map((item) => {
+                        const selected = item.id === sampleId && mode === "cli";
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setMode("cli");
+                              setSampleId(item.id);
+                              setInstallProgress(item.files.length);
+                              setIsSimulatingInstall(false);
+                              playSound("tick");
+                            }}
+                            className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] px-2.5 text-[11px] transition-colors ${
+                              selected
+                                ? "bg-black/[0.075] font-medium text-foreground dark:bg-white/[0.11]"
+                                : "text-muted-foreground hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                            }`}
+                          >
+                            <span
+                              className={`size-1.5 rounded-full ${selected ? "bg-foreground" : "bg-black/25 dark:bg-white/25"}`}
+                            />
+                            {item.label}
+                          </button>
+                        );
+                      })}
+                      <span className="mx-1 my-1.5 w-px shrink-0 bg-black/[0.08] dark:bg-white/[0.1]" />
+                      {AGENT_CLIENTS.map((client) => {
+                        const active = client.id === agentClient && mode === "mcp";
+                        return (
+                          <button
+                            key={client.id}
+                            type="button"
+                            onClick={() => {
+                              setMode("mcp");
+                              setAgentClient(client.id);
+                              playSound("tick");
+                            }}
+                            className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] px-2.5 text-[11px] transition-colors ${
+                              active
+                                ? "bg-black/[0.075] font-medium text-foreground dark:bg-white/[0.11]"
+                                : "text-muted-foreground hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                            }`}
+                          >
+                            <AgentLogo client={client.id} className="size-3.5 shrink-0" />
+                            {client.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                   {/* ========================================================
                       INNER LEFT SIDEBAR — Matched to Our Monochrome Commit-Tree Sidebar
                      ======================================================== */}
@@ -428,19 +486,19 @@ export function McpCliSection() {
                   {/* ========================================================
                       INNER RIGHT WORKSPACE SHEET — Matched to Real #f8f8f8 / #141416 Workspace
                      ======================================================== */}
-                  <div className="flex min-w-0 flex-col border-black/[0.06] bg-background px-3 pb-3 pt-4 lg:mt-2 lg:rounded-tl-[16px] lg:border-l lg:border-t lg:px-5 lg:pt-5 dark:border-white/[0.07] dark:bg-[#141416]">
+                  <div className="flex min-w-0 flex-col border-t border-black/[0.06] bg-background px-3 pb-3 pt-3.5 lg:mt-2 lg:rounded-tl-[16px] lg:border-l lg:border-t lg:px-5 lg:pt-5 dark:border-white/[0.07] dark:bg-[#141416]">
                     {/* Slim Top Breadcrumb Row Inside Mockup */}
-                    <div className="mb-3 flex items-center justify-between text-[11px] text-muted-foreground">
-                      <div className="flex items-center gap-1.5">
-                        <span>fade ui</span>
-                        <span className="opacity-35">/</span>
+                    <div className="mb-3 flex min-w-0 items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <span className="hidden sm:inline">fade ui</span>
+                        <span className="hidden opacity-35 sm:inline">/</span>
                         <span>{mode === "cli" ? "Library" : "MCP"}</span>
                         <span className="opacity-35">/</span>
-                        <span className="font-medium text-foreground">
+                        <span className="truncate font-medium text-foreground">
                           {mode === "cli" ? activeSample.label : activeAgent.label}
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] text-faint-foreground">
+                      <span className="shrink-0 font-mono text-[10px] text-faint-foreground">
                         {mode === "cli" ? activeSample.size : activeAgent.configPath}
                       </span>
                     </div>
@@ -459,7 +517,7 @@ export function McpCliSection() {
                           <div>
                             <div className="flex flex-wrap items-center justify-between gap-3">
                               <div className="flex items-center gap-2">
-                                <h3 className="text-[17px] font-medium tracking-[-0.024em] text-foreground">
+                                <h3 className="text-[15px] font-medium tracking-[-0.024em] text-foreground sm:text-[17px]">
                                   {activeSample.label}
                                 </h3>
                                 <span className="badge-free">CLI</span>
@@ -491,11 +549,11 @@ export function McpCliSection() {
                             </div>
 
                             {/* Elevated Command Capsule Matched to Workspace Theme */}
-                            <div className="mt-4 overflow-hidden rounded-[13px] border border-black/[0.07] bg-surface dark:border-white/[0.07] dark:bg-[#0b0b0d]">
-                              <div className="flex items-center justify-between gap-3 px-4 py-3">
-                                <div className="flex min-w-0 items-center gap-2 font-mono text-[11.5px]">
+                            <div className="mt-3 overflow-hidden rounded-[13px] border border-black/[0.07] bg-surface sm:mt-4 dark:border-white/[0.07] dark:bg-[#0b0b0d]">
+                              <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+                                <div className="flex min-w-0 items-center gap-2 font-mono text-[10.5px] sm:text-[11.5px]">
                                   <span className="text-[#2563eb]">$</span>
-                                  <span className="break-words text-foreground lg:truncate">{cliCommand}</span>
+                                  <span className="truncate text-foreground">{cliCommand}</span>
                                 </div>
 
                                 <div className="flex shrink-0 items-center gap-1.5">
@@ -527,10 +585,10 @@ export function McpCliSection() {
                                 </div>
                               </div>
 
-                              <div className="flex items-center justify-between border-t border-black/[0.05] bg-tile/45 px-4 py-2 text-[10.5px] text-muted-foreground dark:border-white/[0.055] dark:bg-[#111114]">
-                                <span className="inline-flex items-center gap-1.5">
-                                  <FolderOpen className="size-3 text-muted-foreground" />
-                                  <span>
+                              <div className="flex items-center justify-between gap-2 border-t border-black/[0.05] bg-tile/45 px-3 py-2 text-[10px] text-muted-foreground sm:px-4 sm:text-[10.5px] dark:border-white/[0.055] dark:bg-[#111114]">
+                                <span className="inline-flex min-w-0 items-center gap-1.5">
+                                  <FolderOpen className="size-3 shrink-0 text-muted-foreground" />
+                                  <span className="truncate">
                                     Writes to components/fade-ui · {installProgress} of{" "}
                                     {activeSample.files.length} files
                                   </span>
@@ -540,26 +598,11 @@ export function McpCliSection() {
                             </div>
                           </div>
 
-                          {/* Narrow screens: a card that stays readable */}
-                          <Link
-                            href="/components/milestone-task-card"
-                            aria-label="Open the Milestone Task Card"
-                            className="block overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline lg:hidden dark:border-white/[0.065] dark:bg-[#0b0b0d]"
-                          >
-                            <span className="pointer-events-none mx-auto block max-w-[360px]">
-                              {renderRegistryPreview("milestone-task-card", {
-                                compact: true,
-                                interactive: false,
-                                soundEnabled: false,
-                              })}
-                            </span>
-                          </Link>
-
-                          {/* A still of a real workflow, kept quiet */}
+                          {/* The same real workflow on every screen size, scaled to fit */}
                           <Link
                             href="/components/agent-context-router"
                             aria-label="Open the Context Router workflow"
-                            className="hidden overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-2 no-underline lg:block dark:border-white/[0.065] dark:bg-[#0b0b0d]"
+                            className="block overflow-hidden rounded-[14px] border border-black/[0.06] bg-surface p-1.5 no-underline sm:p-2 dark:border-white/[0.065] dark:bg-[#0b0b0d]"
                           >
                             <span className="pointer-events-none block">
                               {renderRegistryPreview("agent-context-router", {
@@ -580,7 +623,7 @@ export function McpCliSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -5 }}
                           transition={{ duration: 0.16 }}
-                          className="flex max-w-[540px] flex-col gap-4"
+                          className="flex min-w-0 max-w-[540px] flex-col gap-3 sm:gap-4"
                         >
                           <div className="relative rounded-[13px] border border-black/[0.07] bg-surface p-4 dark:border-white/[0.07] dark:bg-[#0b0b0d]">
                             <button
@@ -600,7 +643,7 @@ export function McpCliSection() {
                                 </>
                               )}
                             </button>
-                            <pre className="overflow-x-auto font-mono text-[11.5px] leading-[1.6] text-foreground">
+                            <pre className="overflow-x-auto pr-16 font-mono text-[10.5px] leading-[1.6] text-foreground sm:text-[11.5px]">
                               {mcpConfigText}
                             </pre>
                           </div>
@@ -621,7 +664,7 @@ export function McpCliSection() {
                               </button>
                             </div>
 
-                            <div className="mt-3.5 grid grid-cols-3 gap-2">
+                            <div className="mt-3.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-2">
                               {["Resolve schema", "Match tokens", "Write TSX"].map((label, idx) => {
                                 const done = idx < agentStep;
                                 return (

@@ -89,6 +89,7 @@ const FADE_FX_SLUGS = new Set([
   "ai-artifact-workbench",
   "ai-prompt-enhancer",
   "ai-automation-flow",
+  "ai-code-reviewer",
 ]);
 
 const PROP_COLUMNS =
@@ -880,7 +881,11 @@ export function ComponentDetailClient({
   const renderPreviewCanvas = (isFullscreenView = false) => {
     const isDeviceFrame = !isFullscreenView && viewport !== "full";
     // Workspace blocks fill the whole screen, like a real app
-    const isFullBleed = item.pillar === "blocks" && item.slug !== "editorial-bento-block";
+    const isFullBleed =
+      (item.pillar === "blocks" && item.slug !== "editorial-bento-block") ||
+      item.slug === "precision-stock-chart" ||
+      item.slug === "orderbook-depth-chart" ||
+      item.slug === "market-treemap-chart";
     // The island demo lives in the phone's own Dynamic Island
     const isIslandOnPhone = !isFullscreenView && viewport === "mobile" && item.slug === "dynamic-island";
     const screenThemeClass = resolvedStageDark

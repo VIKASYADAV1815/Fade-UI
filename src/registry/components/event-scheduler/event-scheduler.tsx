@@ -44,6 +44,9 @@ const DEFAULT_FORM: EventFormData = {
   duration: "45m",
   description: "",
   location: "",
+  coverImage: "",
+  avatar: "",
+  hostName: "",
 };
 
 export const ProScheduler = ({
@@ -140,6 +143,9 @@ export const ProScheduler = ({
       duration: selectedEvent.duration || "45m",
       description: selectedEvent.description || "",
       location: selectedEvent.location || "",
+      coverImage: selectedEvent.coverImage || "",
+      avatar: selectedEvent.avatar || "",
+      hostName: selectedEvent.hostName || "",
     });
     setModalMode("edit");
   };
@@ -183,6 +189,9 @@ export const ProScheduler = ({
                 duration: formData.duration,
                 description: formData.description.trim(),
                 location: formData.location.trim(),
+                coverImage: formData.coverImage || undefined,
+                avatar: formData.avatar || undefined,
+                hostName: formData.hostName || undefined,
                 date: eventDate,
               }
             : e
@@ -199,6 +208,9 @@ export const ProScheduler = ({
         completed: false,
         description: formData.description.trim(),
         location: formData.location.trim(),
+        coverImage: formData.coverImage || undefined,
+        avatar: formData.avatar || undefined,
+        hostName: formData.hostName || undefined,
       };
       setEvents((prev) => [...prev, newEvent]);
       onAddEvent?.(selectedDate);

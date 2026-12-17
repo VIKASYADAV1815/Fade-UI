@@ -60,6 +60,7 @@ export function CommitTreeSidebar({
       "voice-note-recorder",
       "ai-chatbot-block",
       "ai-chat-ui",
+      "ai-code-reviewer",
     ]);
 
     return PILLAR_LIST.map((pillar) => {

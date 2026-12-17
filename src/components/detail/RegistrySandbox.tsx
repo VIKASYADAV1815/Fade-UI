@@ -92,6 +92,21 @@ import {
   VoiceNoteRecorder,
   VoiceWaveformCard,
   WebhookRetryCard,
+  AiCodeReviewer,
+  AiDeepResearch,
+  AiSourceGrounding,
+  IsometricBarChart,
+  LiquidSplineChart,
+  OrbitalRingChart,
+  MagneticHeatmapChart,
+  TerrainSurfaceChart,
+  KineticRadarChart,
+  RibbonStreamChart,
+  ScatterConstellationChart,
+  PrecisionStockChart,
+  OrderbookDepthChart,
+  MarketTreemapChart,
+  ApiLatencyWaterfall,
 } from "@/registry";
 import dynamic from "next/dynamic";
 import { FitPreview } from "@/components/preview/FitPreview";
@@ -210,6 +225,7 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "ai-artifact-workbench": "#2563eb",
   "ai-prompt-enhancer": "#2563eb",
   "ai-automation-flow": "#2563eb",
+  "ai-code-reviewer": "#2563eb",
 };
 
 function NotchIslandDemo({ soundEnabled, className }: { soundEnabled?: boolean; className: string }) {
@@ -1932,6 +1948,289 @@ export const REGISTRY_PREVIEW_MAP: Record<
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
           fadeEnabled={opts?.fadeEnabled ?? true}
           interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "ai-code-reviewer": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={840} naturalHeight={560} maxScale={0.46}>
+        <div className="w-[820px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <AiCodeReviewer
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <AiCodeReviewer
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[580px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-deep-research": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={560} naturalHeight={420} maxScale={0.62}>
+        <div className="w-[540px]">
+          <AiDeepResearch
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <AiDeepResearch
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ai-source-grounding": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={600} naturalHeight={440} maxScale={0.58}>
+        <div className="w-[580px]">
+          <AiSourceGrounding
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <AiSourceGrounding
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "isometric-bar-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={600} naturalHeight={420} maxScale={0.58}>
+        <div className="w-[580px]">
+          <IsometricBarChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <IsometricBarChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "liquid-spline-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={600} naturalHeight={390} maxScale={0.58}>
+        <div className="w-[580px]">
+          <LiquidSplineChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <LiquidSplineChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "orbital-ring-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={620} naturalHeight={340} maxScale={0.56}>
+        <div className="w-[608px]">
+          <OrbitalRingChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <OrbitalRingChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "magnetic-heatmap-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={620} naturalHeight={420} maxScale={0.56}>
+        <div className="w-[608px]">
+          <MagneticHeatmapChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <MagneticHeatmapChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "terrain-surface-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={636} naturalHeight={420} maxScale={0.55}>
+        <div className="w-[624px]">
+          <TerrainSurfaceChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <TerrainSurfaceChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "kinetic-radar-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={484} naturalHeight={440} maxScale={0.56}>
+        <div className="w-[468px]">
+          <KineticRadarChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <KineticRadarChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "ribbon-stream-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={656} naturalHeight={390} maxScale={0.54}>
+        <div className="w-[644px]">
+          <RibbonStreamChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <RibbonStreamChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "scatter-constellation-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={656} naturalHeight={420} maxScale={0.54}>
+        <div className="w-[644px]">
+          <ScatterConstellationChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full justify-center">
+        <ScatterConstellationChart
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "precision-stock-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={840} naturalHeight={540} maxScale={0.46}>
+        <div className="w-[820px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <PrecisionStockChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <PrecisionStockChart
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[580px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "orderbook-depth-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={840} naturalHeight={540} maxScale={0.46}>
+        <div className="w-[820px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <OrderbookDepthChart
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <OrderbookDepthChart
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[580px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "market-treemap-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={840} naturalHeight={540} maxScale={0.46}>
+        <div className="w-[820px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <MarketTreemapChart soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <MarketTreemapChart
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[580px]"}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "api-latency-waterfall": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={560} naturalHeight={440} maxScale={0.56}>
+        <ApiLatencyWaterfall soundEnabled={false} compact />
+      </FitPreview>
+    ) : (
+      <div className="flex w-full items-center justify-center p-2">
+        <ApiLatencyWaterfall
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
         />
       </div>
     ),
@@ -4219,6 +4518,33 @@ export function LeadTriageDemo() {
       { name: "onRunComplete", type: '(payload: { preset: "leads" | "pr"; passed: number }) => void', defaultValue: "undefined", description: "Callback fired after a live test run finishes executing all enabled steps." },
     ],
   },
+  "ai-code-reviewer": {
+    code: `"use client";
+
+import { AiCodeReviewer } from "@/components/fade-ui/ai-code-reviewer/ai-code-reviewer";
+
+export function CodeReviewDemo() {
+  return <AiCodeReviewer accent="#ef4444" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import { AiCodeReviewer } from "@/components/fade-ui/ai-code-reviewer/ai-code-reviewer";
+
+export function ReviewerPage() {
+  return (
+    <AiCodeReviewer
+      accent="#ef4444"
+      fadeEnabled
+      soundEnabled
+      onDismiss={(id) => console.log("Dismissed", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#ef4444"', description: "Accent color applied to critical severity badges and progress beam." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves dismissed issue cards into HiDPI Fade pixel dispersion particles." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile ticks on reveal, clicks on card select, tap on dismiss, and copy chime." },
+      { name: "onDismiss", type: "(issueId: string) => void", defaultValue: "undefined", description: "Callback fired when an issue card is dismissed via pixel dispersion." },
+    ],
+  },
 };
 
 const PILLAR_EMPTY_META: Record<
@@ -4227,6 +4553,7 @@ const PILLAR_EMPTY_META: Record<
 > = {
   "pillar:components": { label: "Components", hint: "src/registry/components", icon: Layers },
   "pillar:ai": { label: "AI", hint: "src/registry/ai", icon: Cpu },
+  "pillar:charts": { label: "Charts & Graphs", hint: "src/registry/charts", icon: Layers },
   "pillar:workflows": { label: "Workflows", hint: "src/registry/workflows", icon: GitBranch },
   "pillar:blocks": { label: "Blocks", hint: "src/registry/blocks", icon: Blocks },
   "pillar:illustrations": { label: "Illustrations", hint: "src/registry/illustrations", icon: Cpu },
