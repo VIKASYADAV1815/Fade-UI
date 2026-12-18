@@ -106,27 +106,58 @@ function EcosystemGlyph({ id }: { id: TileId }) {
       );
     case "cursor":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" className="size-5 text-foreground" aria-hidden="true">
-          <path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z" />
+        <svg fill="none" viewBox="0 0 512 512" className="size-5 rounded-[4.5px]" aria-hidden="true">
+          <defs>
+            <linearGradient id={`${uid}-cur0`} x1="255.428" y1="256" x2="255.428" y2="423" gradientUnits="userSpaceOnUse">
+              <stop offset=".16" stopColor="#fff" stopOpacity=".39" />
+              <stop offset=".658" stopColor="#fff" stopOpacity=".8" />
+            </linearGradient>
+            <linearGradient id={`${uid}-cur1`} x1="404.419" y1="173.015" x2="257.482" y2="261.497" gradientUnits="userSpaceOnUse">
+              <stop offset=".182" stopColor="#fff" stopOpacity=".31" />
+              <stop offset=".715" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id={`${uid}-cur2`} x1="255.428" y1="89" x2="112.292" y2="342.802" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#fff" stopOpacity=".6" />
+              <stop offset=".667" stopColor="#fff" stopOpacity=".22" />
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="122" fill="#000" />
+          <path d="M255.428 423l148.991-83.5L255.428 256l-148.99 83.5 148.99 83.5z" fill={`url(#${uid}-cur0)`} />
+          <path d="M404.419 339.5v-167L255.428 89v167l148.991 83.5z" fill={`url(#${uid}-cur1)`} />
+          <path d="M255.428 89l-148.99 83.5v167l148.99-83.5V89z" fill={`url(#${uid}-cur2)`} />
+          <path d="M404.419 172.5L255.428 423V256l148.991-83.5z" fill="#E4E4E4" />
+          <path d="M404.419 172.5L255.428 256l-148.99-83.5h297.981z" fill="#fff" />
         </svg>
       );
     case "vercel":
       return (
-        <svg viewBox="0 0 24 24" className="size-4 fill-foreground" aria-hidden="true">
-          <path d="M12 3.2L22 20.5H2L12 3.2Z" />
+        <svg viewBox="0 0 512 512" className="size-4 fill-foreground" aria-hidden="true">
+          <path d="M255.998 48.152L496 463.848H16L255.998 48.152z" fillRule="nonzero" />
         </svg>
       );
     case "supabase":
       return (
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
-          <path d="M13.35 21.39c-.52.66-1.58.3-1.6-.55l-.18-8.28h8.34c1.51 0 2.35 1.74 1.41 2.93l-7.97 5.9Z" fill="#3ECF8E" />
-          <path d="M10.65 2.61c.52-.66 1.58-.3 1.6.55l.1 8.28H4.09c-1.51 0-2.35-1.74-1.41-2.93l7.97-5.9Z" fill="#3ECF8E" />
+        <svg viewBox="0 0 109 113" className="size-5" fill="none" aria-hidden="true">
+          <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill={`url(#${uid}-sb0)`} />
+          <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill={`url(#${uid}-sb1)`} fillOpacity="0.2" />
+          <path d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z" fill="#3ECF8E" />
+          <defs>
+            <linearGradient id={`${uid}-sb0`} x1="53.9738" y1="54.974" x2="94.1635" y2="71.8295" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#249361" />
+              <stop offset="1" stopColor="#3ECF8E" />
+            </linearGradient>
+            <linearGradient id={`${uid}-sb1`} x1="36.1558" y1="30.578" x2="54.4844" y2="65.0806" gradientUnits="userSpaceOnUse">
+              <stop />
+              <stop offset="1" stopOpacity="0" />
+            </linearGradient>
+          </defs>
         </svg>
       );
     case "stripe":
       return (
-        <svg viewBox="0 0 24 24" className="size-4 fill-[#635BFF]" aria-hidden="true">
-          <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z" />
+        <svg viewBox="0 0 512 512" fillRule="evenodd" clipRule="evenodd" className="size-4.5 rounded-[4.5px]" aria-hidden="true">
+          <path d="M506 116v280c0 60.71-49.29 110-110 110H116C55.29 506 6 456.71 6 396V116C6 55.289 55.29 6 116 6h280c60.71 0 110 49.289 110 110z" fill="#635bff" />
+          <path d="M237.458 204.11c0-10.998 9.198-15.228 24.435-15.228 21.848 0 49.446 6.486 71.293 18.048v-66.272c-23.86-9.307-47.433-12.973-71.293-12.973-58.358 0-97.167 29.893-97.167 79.81 0 77.834 109.24 65.426 109.24 98.985 0 12.973-11.499 17.202-27.597 17.202-23.86 0-54.334-9.587-78.48-22.56v67.119c26.734 11.28 53.757 16.074 78.48 16.074 59.796 0 100.905-29.047 100.905-79.526-.288-84.04-109.816-69.093-109.816-100.679z" fill="#fff" />
         </svg>
       );
     case "github":
@@ -158,12 +189,12 @@ function EcosystemGlyph({ id }: { id: TileId }) {
       );
     case "figma":
       return (
-        <svg viewBox="0 0 24 24" fill="none" className="size-4" aria-hidden="true">
-          <path d="M8.5 2h3.5v7H8.5a3.5 3.5 0 010-7z" fill="#F24E1E" />
-          <path d="M12 2h3.5a3.5 3.5 0 010 7H12V2z" fill="#FF7262" />
-          <path d="M12 12.5A3.5 3.5 0 1115.5 16 3.5 3.5 0 0112 12.5z" fill="#1ABCFE" />
-          <path d="M8.5 9H12v7H8.5a3.5 3.5 0 010-7z" fill="#A259FF" />
-          <path d="M8.5 16H12v3.5a3.5 3.5 0 11-3.5-3.5z" fill="#0ACF83" />
+        <svg viewBox="0 0 54 80" fill="none" className="h-4.5 w-auto" aria-hidden="true">
+          <path d="M13.3333 80.0002C20.6933 80.0002 26.6667 74.0268 26.6667 66.6668V53.3335H13.3333C5.97333 53.3335 0 59.3068 0 66.6668C0 74.0268 5.97333 80.0002 13.3333 80.0002Z" fill="#0ACF83" />
+          <path d="M0 39.9998C0 32.6398 5.97333 26.6665 13.3333 26.6665H26.6667V53.3332H13.3333C5.97333 53.3332 0 47.3598 0 39.9998Z" fill="#A259FF" />
+          <path d="M0 13.3333C0 5.97333 5.97333 0 13.3333 0H26.6667V26.6667H13.3333C5.97333 26.6667 0 20.6933 0 13.3333Z" fill="#F24E1E" />
+          <path d="M26.6667 0H40.0001C47.3601 0 53.3334 5.97333 53.3334 13.3333C53.3334 20.6933 47.3601 26.6667 40.0001 26.6667H26.6667V0Z" fill="#FF7262" />
+          <path d="M53.3334 39.9998C53.3334 47.3598 47.3601 53.3332 40.0001 53.3332C32.6401 53.3332 26.6667 47.3598 26.6667 39.9998C26.6667 32.6398 32.6401 26.6665 40.0001 26.6665C47.3601 26.6665 53.3334 32.6398 53.3334 39.9998Z" fill="#1ABCFE" />
         </svg>
       );
   }

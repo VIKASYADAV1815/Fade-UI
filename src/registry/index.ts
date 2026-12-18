@@ -101,3 +101,14 @@ export { default as MobileCheckoutPeek } from "./illustrations/mobile-checkout-p
 export { default as PerspectiveAnalyticsDeck } from "./illustrations/perspective-analytics-deck/perspective-analytics-deck";
 export { default as MarketTreemapChart } from "./charts/market-treemap-chart/market-treemap-chart";
 export { default as ApiLatencyWaterfall } from "./charts/api-latency-waterfall/api-latency-waterfall";
+export { default as AiUsageDashboardBlock } from "./blocks/ai-usage-dashboard-block/ai-usage-dashboard-block";
+export { default as RevenueMrrDashboardBlock } from "./blocks/revenue-mrr-dashboard-block/revenue-mrr-dashboard-block";
+export { default as CloudEdgeDashboardBlock } from "./blocks/cloud-edge-dashboard-block/cloud-edge-dashboard-block";
+export { default as CryptoPortfolioDashboardBlock } from "./blocks/crypto-portfolio-dashboard-block/crypto-portfolio-dashboard-block";
+export { default as LiveOrdersInvoicesBlock } from "./blocks/live-orders-invoices-block/live-orders-invoices-block";
+export { default as EmployeeManagementBlock } from "./blocks/employee-management-block/employee-management-block";
+export { default as PrecisionDataTable } from "./components/precision-data-table/precision-data-table";
+export { default as PricingComparisonMatrix } from "./components/pricing-comparison-matrix/pricing-comparison-matrix";
+export { default as ApiKeysRbacTable } from "./components/api-keys-rbac-table/api-keys-rbac-table";
+export { default as TeamChatBlock } from "./blocks/team-chat-block/team-chat-block";
+export { default as MinimalChatBlock } from "./blocks/minimal-chat-block/minimal-chat-block";

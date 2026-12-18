@@ -82,8 +82,27 @@ function ModelGlyph({ id, className = "size-3.5" }: { id: ModelId; className?: s
   }
 
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" className={`${className} text-foreground`} aria-hidden="true">
-      <path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z" />
+    <svg fill="none" viewBox="0 0 512 512" className={`${className} rounded-[3.5px]`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${uid}-cur0`} x1="255.428" y1="256" x2="255.428" y2="423" gradientUnits="userSpaceOnUse">
+          <stop offset=".16" stopColor="#fff" stopOpacity=".39" />
+          <stop offset=".658" stopColor="#fff" stopOpacity=".8" />
+        </linearGradient>
+        <linearGradient id={`${uid}-cur1`} x1="404.419" y1="173.015" x2="257.482" y2="261.497" gradientUnits="userSpaceOnUse">
+          <stop offset=".182" stopColor="#fff" stopOpacity=".31" />
+          <stop offset=".715" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${uid}-cur2`} x1="255.428" y1="89" x2="112.292" y2="342.802" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fff" stopOpacity=".6" />
+          <stop offset=".667" stopColor="#fff" stopOpacity=".22" />
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="122" fill="#000" />
+      <path d="M255.428 423l148.991-83.5L255.428 256l-148.99 83.5 148.99 83.5z" fill={`url(#${uid}-cur0)`} />
+      <path d="M404.419 339.5v-167L255.428 89v167l148.991 83.5z" fill={`url(#${uid}-cur1)`} />
+      <path d="M255.428 89l-148.99 83.5v167l148.99-83.5V89z" fill={`url(#${uid}-cur2)`} />
+      <path d="M404.419 172.5L255.428 423V256l148.991-83.5z" fill="#E4E4E4" />
+      <path d="M404.419 172.5L255.428 256l-148.99-83.5h297.981z" fill="#fff" />
     </svg>
   );
 }

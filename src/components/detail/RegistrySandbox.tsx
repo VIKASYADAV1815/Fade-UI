@@ -107,6 +107,17 @@ import {
   OrderbookDepthChart,
   MarketTreemapChart,
   ApiLatencyWaterfall,
+  AiUsageDashboardBlock,
+  RevenueMrrDashboardBlock,
+  CloudEdgeDashboardBlock,
+  CryptoPortfolioDashboardBlock,
+  LiveOrdersInvoicesBlock,
+  EmployeeManagementBlock,
+  PrecisionDataTable,
+  PricingComparisonMatrix,
+  ApiKeysRbacTable,
+  TeamChatBlock,
+  MinimalChatBlock,
 } from "@/registry";
 import dynamic from "next/dynamic";
 import { FitPreview } from "@/components/preview/FitPreview";
@@ -325,6 +336,28 @@ export const REGISTRY_PREVIEW_MAP: Record<
           wallpaper="/images/siri-wallpaper.webp"
           width={264}
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "revenue-mrr-dashboard-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <RevenueMrrDashboardBlock
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <RevenueMrrDashboardBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[620px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
         />
       </div>
     ),
@@ -2234,6 +2267,223 @@ export const REGISTRY_PREVIEW_MAP: Record<
         />
       </div>
     ),
+  "ai-usage-dashboard-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <AiUsageDashboardBlock
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <AiUsageDashboardBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[620px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "cloud-edge-dashboard-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <CloudEdgeDashboardBlock
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <CloudEdgeDashboardBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[620px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "crypto-portfolio-dashboard-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <CryptoPortfolioDashboardBlock
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <CryptoPortfolioDashboardBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "min-h-[560px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "precision-data-table": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={940} naturalHeight={540} maxScale={0.5}>
+        <div className="w-[920px]">
+          <PrecisionDataTable
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full max-w-[920px] items-center justify-center p-2">
+        <PrecisionDataTable
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "live-orders-invoices-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <LiveOrdersInvoicesBlock
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <LiveOrdersInvoicesBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "h-[calc(100dvh-110px)] min-h-[600px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "employee-management-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] overflow-hidden rounded-[16px] border border-black/[0.07] dark:border-transparent">
+          <EmployeeManagementBlock
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className={opts?.fullscreen ? "h-full w-full" : "w-full"}>
+        <EmployeeManagementBlock
+          className={opts?.fullscreen ? "h-[100dvh] min-h-[100dvh]" : "h-[calc(100dvh-110px)] min-h-[600px]"}
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          interactive={opts?.interactive ?? true}
+        />
+      </div>
+    ),
+  "pricing-comparison-matrix": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={940} naturalHeight={560} maxScale={0.48}>
+        <div className="w-[920px]">
+          <PricingComparisonMatrix
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full max-w-[920px] items-center justify-center p-2">
+        <PricingComparisonMatrix
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "api-keys-rbac-table": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={940} naturalHeight={520} maxScale={0.5}>
+        <div className="w-[920px]">
+          <ApiKeysRbacTable
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex w-full max-w-[920px] items-center justify-center p-2">
+        <ApiKeysRbacTable
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "team-chat-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={980} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[960px] h-[600px]">
+          <TeamChatBlock
+            className="h-full min-h-full"
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <TeamChatBlock
+        className={
+          opts?.fullscreen
+            ? "h-[100dvh] min-h-[100dvh]"
+            : "h-[calc(100dvh-110px)] min-h-[600px]"
+        }
+        accent={opts?.accentHex}
+        soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        interactive={opts?.interactive !== false}
+      />
+    ),
+  "minimal-chat-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={960} naturalHeight={600} maxScale={0.4}>
+        <div className="w-[940px] h-[580px]">
+          <MinimalChatBlock
+            className="h-full min-h-full"
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <MinimalChatBlock
+        className={
+          opts?.fullscreen
+            ? "h-[100dvh] min-h-[100dvh]"
+            : "h-[calc(100dvh-110px)] min-h-[600px]"
+        }
+        accent={opts?.accentHex}
+        soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        interactive={opts?.interactive !== false}
+      />
+    ),
 };
 
 export const REGISTRY_DOCS_MAP: Record<string, RegistryDocsMeta> = {
@@ -2475,6 +2725,30 @@ export function Demo() {
       { name: "width", type: "number", defaultValue: "280", description: "Device width in pixels." },
       { name: "showQuestion", type: "boolean", defaultValue: "true", description: "Shows the typed question above the phone." },
       { name: "className", type: "string", defaultValue: "undefined", description: "Optional classes for the root." },
+    ],
+  },
+  "revenue-mrr-dashboard-block": {
+    code: `"use client";
+
+import RevenueMrrDashboardBlock from "@/components/fade-ui/revenue-mrr-dashboard-block/revenue-mrr-dashboard-block";
+
+// Full-bleed revenue dashboard: KPIs, MRR chart, plan mix, live subscription activity, payouts.
+export { RevenueMrrDashboardBlock };`,
+    usageCode: `import RevenueMrrDashboardBlock from "@/components/fade-ui/revenue-mrr-dashboard-block/revenue-mrr-dashboard-block";
+
+export default function RevenuePage() {
+  return (
+    <div className="h-screen">
+      <RevenueMrrDashboardBlock accent="#2563eb" />
+    </div>
+  );
+}`,
+    props: [
+      { name: "accent", type: "string", defaultValue: '"#2563eb"', description: "Accent color for the MRR chart and highlights." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle feedback on filters, hover and live events." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Enables chart scrubbing, live events and dismissing rows." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Smaller layout for thumbnails and cards, with live updates off." },
+      { name: "className", type: "string", defaultValue: "undefined", description: "Optional classes for the root container." },
     ],
   },
   "tag-input": {
