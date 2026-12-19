@@ -47,6 +47,7 @@ export interface ChatMessage {
     excerpt: string;
   };
   attachment?: ChatAttachment;
+  attachments?: ChatAttachment[];
   reactions?: MessageReaction[];
   read?: boolean;
 }

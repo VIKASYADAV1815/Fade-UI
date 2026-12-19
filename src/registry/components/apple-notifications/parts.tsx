@@ -10,7 +10,7 @@ import { InstagramIcon, WhatsAppIcon, GmailIcon, AppleCalendarIcon, MessagesIcon
 
 export function AppSquircle({ app }: { app: AppKind }) {
   return (
-    <div className="size-10 shrink-0 overflow-hidden rounded-[11px] shadow-[0_2px_8px_rgba(15,23,42,0.14)] ring-1 ring-black/[0.06] dark:ring-white/[0.1]">
+    <div className="size-10 shrink-0 overflow-hidden rounded-[11px]">
       {app === "instagram" && <InstagramIcon />}
       {app === "whatsapp" && <WhatsAppIcon />}
       {app === "gmail" && <GmailIcon />}
@@ -85,20 +85,20 @@ export function NotificationCard({
       transition={APPLE_SPRING}
       className={cn(
         "relative w-full",
-        isCollapsedStack ? "mb-4" : "mb-2"
+        isCollapsedStack ? "mb-5" : "mb-2"
       )}
     >
-      {/* iOS Peeking Stacked Depth Cards (Collapsed Group Only) */}
+      {/* Authentic Borderless iOS Lock-Screen Stacked Depth Cards (Zero shadow, zero border) */}
       {isCollapsedStack && (
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-3 -bottom-[6px] h-full rounded-[18px] border border-black/[0.06] bg-white/70 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.1)] backdrop-blur-xl transition-transform duration-300 dark:border-transparent dark:bg-[#1a1a20]/70"
+            className="pointer-events-none absolute inset-x-3 -bottom-[6px] z-[2] h-full rounded-[20px] bg-[rgba(224,226,232,0.58)] backdrop-blur-2xl backdrop-saturate-[1.5] transition-transform duration-300 dark:bg-[#191920]/75"
           />
           {stackRemaining > 1 && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-6 -bottom-[11px] h-full rounded-[18px] border border-black/[0.05] bg-white/45 backdrop-blur-lg transition-transform duration-300 dark:border-transparent dark:bg-[#1a1a20]/45"
+              className="pointer-events-none absolute inset-x-6 -bottom-[11px] z-[1] h-full rounded-[18px] bg-[rgba(224,226,232,0.34)] backdrop-blur-xl transition-transform duration-300 dark:bg-[#17171d]/50"
             />
           )}
         </>
@@ -108,7 +108,7 @@ export function NotificationCard({
       {!isCollapsedStack && (
         <motion.div
           style={{ backgroundColor: backdropBg }}
-          className="pointer-events-none absolute inset-0 flex items-center justify-between rounded-[18px] px-4"
+          className="pointer-events-none absolute inset-0 flex items-center justify-between rounded-[22px] px-4"
         >
           <motion.div
             style={{ opacity: archiveOpacity, scale: archiveScale }}
@@ -127,7 +127,7 @@ export function NotificationCard({
         </motion.div>
       )}
 
-      {/* Frosted Apple Glass Foreground Pill */}
+      {/* Authentic Apple iOS Borderless Shadowless Frosted Glass Notification Pill */}
       <motion.div
         ref={(el) => {
           pillRef.current = el;
@@ -141,7 +141,7 @@ export function NotificationCard({
         style={{ x }}
         whileTap={{ scale: 0.985 }}
         className={cn(
-          "relative z-10 flex items-center gap-3 rounded-[18px] border border-black/[0.075] bg-white/88 px-3.5 py-3 shadow-[0_2px_10px_-3px_rgba(15,23,42,0.08),0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-2xl select-none dark:border-transparent dark:bg-[#1c1c22]/95 dark:shadow-[0_6px_20px_-6px_rgba(0,0,0,0.65)]",
+          "relative z-10 flex items-center gap-3 rounded-[22px] bg-[rgba(226,228,234,0.74)] px-3.5 py-3 backdrop-blur-[76px] backdrop-saturate-[1.65] select-none dark:bg-[#1c1c23]/92",
           isCollapsedStack
             ? "cursor-pointer"
             : "cursor-grab active:cursor-grabbing"
@@ -150,7 +150,7 @@ export function NotificationCard({
         <div className="relative shrink-0">
           <AppSquircle app={item.app} />
           {isCollapsedStack && (
-            <span className="absolute -right-1 -top-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#ff3b30] px-1 text-[9.5px] font-semibold leading-none text-white ring-2 ring-white tabular-nums dark:ring-[#1c1c22]">
+            <span className="absolute -right-1 -top-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#ff3b30] px-1 text-[9.5px] font-semibold leading-none text-white tabular-nums">
               {stackRemaining + 1}
             </span>
           )}

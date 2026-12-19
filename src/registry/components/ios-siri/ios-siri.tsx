@@ -8,9 +8,13 @@ import { SiriControls, type SiriMode } from "./siri-controls";
 import { useHeySiri } from "./use-hey-siri";
 import { playSiriWake } from "./audio";
 
+export type TitaniumFinish = "natural" | "desert" | "black";
+
 export interface IosSiriProps {
   /** Which card Siri answers with (defaults to "answer") */
   mode?: SiriMode;
+  /** Grade-5 brushed titanium chassis finish (defaults to "natural") */
+  finish?: TitaniumFinish;
   /** Shows a minimal settings trigger in the top-right corner */
   controls?: boolean;
   /** Enables subtle iOS Siri Web Audio chimes */
@@ -43,6 +47,62 @@ const SCREEN_H = Math.round((SCREEN_W * 1844) / 853);
 
 const DEFAULT_QUESTION = "what is Fade UI and how do I use it?";
 
+const TITANIUM_PALETTES: Record<
+  TitaniumFinish,
+  {
+    railGradient: string;
+    rimGlow: string;
+    buttonGradient: string;
+    buttonShadowLeft: string;
+    buttonShadowRight: string;
+    antenna: string;
+    chamfer: string;
+  }
+> = {
+  natural: {
+    railGradient:
+      "linear-gradient(142deg, #ebe6de 0%, #c7c1b7 11%, #8e887e 24%, #dfdad1 39%, #b4aea3 53%, #7b756c 68%, #d6d0c6 83%, #9e988e 93%, #e4dfd6 100%)",
+    rimGlow:
+      "inset 0 1px 1.2px rgba(255,253,248,0.72), inset 0 -1px 1.4px rgba(52,48,43,0.45), inset 1px 0 1px rgba(255,252,246,0.45), inset -1px 0 1px rgba(68,63,56,0.42)",
+    buttonGradient:
+      "linear-gradient(180deg, #f1ece4 0%, #c8c2b7 24%, #958f85 58%, #d5cfc5 86%, #7f7970 100%)",
+    buttonShadowLeft:
+      "-1.2px 0 2px rgba(0,0,0,0.22), inset 0 0.75px 0 rgba(255,255,255,0.72), inset 0 -0.75px 0 rgba(45,42,38,0.45)",
+    buttonShadowRight:
+      "1.2px 0 2px rgba(0,0,0,0.22), inset 0 0.75px 0 rgba(255,255,255,0.72), inset 0 -0.75px 0 rgba(45,42,38,0.45)",
+    antenna: "rgba(102,96,88,0.68)",
+    chamfer: "rgba(255,252,245,0.42)",
+  },
+  desert: {
+    railGradient:
+      "linear-gradient(142deg, #f0e3d3 0%, #d4bfa5 12%, #9f8a71 25%, #e6d5c1 40%, #bfa88d 55%, #89755e 70%, #dfc9b1 84%, #b09a80 94%, #eadacc 100%)",
+    rimGlow:
+      "inset 0 1px 1.2px rgba(255,250,242,0.72), inset 0 -1px 1.4px rgba(72,56,40,0.42), inset 1px 0 1px rgba(255,248,238,0.45), inset -1px 0 1px rgba(82,66,48,0.38)",
+    buttonGradient:
+      "linear-gradient(180deg, #f5e9da 0%, #d5c0a6 25%, #a38e75 58%, #e2d0ba 86%, #8e7a63 100%)",
+    buttonShadowLeft:
+      "-1.2px 0 2px rgba(0,0,0,0.22), inset 0 0.75px 0 rgba(255,252,245,0.7), inset 0 -0.75px 0 rgba(62,48,34,0.42)",
+    buttonShadowRight:
+      "1.2px 0 2px rgba(0,0,0,0.22), inset 0 0.75px 0 rgba(255,252,245,0.7), inset 0 -0.75px 0 rgba(62,48,34,0.42)",
+    antenna: "rgba(122,104,84,0.62)",
+    chamfer: "rgba(255,248,236,0.42)",
+  },
+  black: {
+    railGradient:
+      "linear-gradient(142deg, #6e6e77 0%, #3a3a41 12%, #1d1d22 25%, #585861 40%, #2c2c32 55%, #17171b 70%, #4d4d56 84%, #26262c 94%, #5e5e67 100%)",
+    rimGlow:
+      "inset 0 1px 1px rgba(255,255,255,0.32), inset 0 -1px 1.2px rgba(0,0,0,0.65), inset 1px 0 1px rgba(255,255,255,0.2), inset -1px 0 1px rgba(0,0,0,0.5)",
+    buttonGradient:
+      "linear-gradient(180deg, #74747e 0%, #3e3e46 25%, #232329 58%, #54545d 86%, #1f1f24 100%)",
+    buttonShadowLeft:
+      "-1.2px 0 2px rgba(0,0,0,0.42), inset 0 0.75px 0 rgba(255,255,255,0.3), inset 0 -0.75px 0 rgba(0,0,0,0.6)",
+    buttonShadowRight:
+      "1.2px 0 2px rgba(0,0,0,0.42), inset 0 0.75px 0 rgba(255,255,255,0.3), inset 0 -0.75px 0 rgba(0,0,0,0.6)",
+    antenna: "rgba(10,10,13,0.75)",
+    chamfer: "rgba(255,255,255,0.18)",
+  },
+};
+
 /**
  * iOS Siri with Apple Intelligence: the Dynamic Island opens into a liquid glass
  * wave, then morphs into a structured answer card. Rendered on a canvas inside a
@@ -50,6 +110,7 @@ const DEFAULT_QUESTION = "what is Fade UI and how do I use it?";
  */
 export function IosSiri({
   mode = "answer",
+  finish = "natural",
   controls = false,
   soundEnabled = true,
   onAsk,
@@ -158,8 +219,9 @@ export function IosSiri({
   }, [mode, answer, wallpaper, speed]);
 
   const outerRadius = width * 0.178;
-  const innerRadius = width * 0.166;
-  const screenRadius = width * 0.138;
+  const innerRadius = width * 0.163;
+  const screenRadius = width * 0.141;
+  const ti = TITANIUM_PALETTES[finish];
 
   const device = (
     <div ref={rootRef} className={cn("flex flex-col items-center gap-4", !controls && className)}>
@@ -167,58 +229,105 @@ export function IosSiri({
         <SiriPrompt time={time} speed={speed} question={question ?? DEFAULT_QUESTION} />
       )}
 
-      {/* Realistic iPhone 16 Pro Brushed Titanium Chassis */}
+      {/* Authentic Grade-5 Brushed Titanium iPhone 16 Pro Chassis */}
       <div className="relative" style={{ width }}>
-        {/* Sculpted Titanium Side Hardware Buttons (Action, Vol+, Vol-, Side/Power) */}
+        {/* Left Machined Titanium Buttons: Action, Volume Up, Volume Down */}
         <span
           aria-hidden
-          className="absolute -left-[2.5px] top-[16.5%] h-[4.4%] w-[3px] rounded-l-[2px] bg-[linear-gradient(180deg,#5b5b63_0%,#26262b_52%,#48484f_100%)] shadow-[-1px_0_2px_rgba(0,0,0,0.35)]"
+          className="absolute -left-[3px] top-[16.2%] h-[4.1%] w-[3.2px] rounded-l-[2px]"
+          style={{ background: ti.buttonGradient, boxShadow: ti.buttonShadowLeft }}
         />
         <span
           aria-hidden
-          className="absolute -left-[2.5px] top-[24.2%] h-[8.2%] w-[3px] rounded-l-[2px] bg-[linear-gradient(180deg,#5b5b63_0%,#26262b_52%,#48484f_100%)] shadow-[-1px_0_2px_rgba(0,0,0,0.35)]"
+          className="absolute -left-[3px] top-[23.4%] h-[7.8%] w-[3.2px] rounded-l-[2px]"
+          style={{ background: ti.buttonGradient, boxShadow: ti.buttonShadowLeft }}
         />
         <span
           aria-hidden
-          className="absolute -left-[2.5px] top-[34.6%] h-[8.2%] w-[3px] rounded-l-[2px] bg-[linear-gradient(180deg,#5b5b63_0%,#26262b_52%,#48484f_100%)] shadow-[-1px_0_2px_rgba(0,0,0,0.35)]"
+          className="absolute -left-[3px] top-[33.2%] h-[7.8%] w-[3.2px] rounded-l-[2px]"
+          style={{ background: ti.buttonGradient, boxShadow: ti.buttonShadowLeft }}
+        />
+        {/* Right Machined Titanium Buttons: Power/Side + Recessed Camera Control */}
+        <span
+          aria-hidden
+          className="absolute -right-[3px] top-[26.8%] h-[12.6%] w-[3.2px] rounded-r-[2px]"
+          style={{ background: ti.buttonGradient, boxShadow: ti.buttonShadowRight }}
         />
         <span
           aria-hidden
-          className="absolute -right-[2.5px] top-[27.5%] h-[13.2%] w-[3px] rounded-r-[2px] bg-[linear-gradient(180deg,#5b5b63_0%,#26262b_52%,#48484f_100%)] shadow-[1px_0_2px_rgba(0,0,0,0.35)]"
+          className="absolute -right-[1.8px] top-[60.5%] h-[8.2%] w-[2px] rounded-r-[1.5px]"
+          style={{
+            background: ti.buttonGradient,
+            boxShadow: ti.buttonShadowRight,
+            opacity: 0.92,
+          }}
         />
 
-        {/* Layer 1: Machined Brushed-Titanium Outer Rail + Subtle Chamfer & Ground Shadow */}
+        {/* Layer 1: Grade-5 Machined Brushed Titanium Rail + Studio Reflections */}
         <div
-          className="relative p-[2.5px] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.62),0_10px_22px_-10px_rgba(0,0,0,0.35),0_0_0_0.5px_rgba(255,255,255,0.14)_inset]"
+          className="relative p-[4px]"
           style={{
             borderRadius: outerRadius,
-            background:
-              "linear-gradient(148deg, #5c5c64 0%, #27272c 18%, #47474e 42%, #1a1a1e 66%, #3f3f46 86%, #242429 100%)",
+            background: ti.railGradient,
+            boxShadow: `${ti.rimGlow}, 0 28px 56px -22px rgba(15,15,20,0.42), 0 10px 22px -10px rgba(15,15,20,0.22), 0 0 0 0.5px rgba(0,0,0,0.16)`,
           }}
         >
-          {/* Authentic Titanium Antenna Band Hairlines */}
-          <span aria-hidden className="pointer-events-none absolute left-0 top-[11%] h-[2px] w-[2.5px] bg-black/55" />
-          <span aria-hidden className="pointer-events-none absolute right-0 top-[11%] h-[2px] w-[2.5px] bg-black/55" />
-          <span aria-hidden className="pointer-events-none absolute left-0 bottom-[11%] h-[2px] w-[2.5px] bg-black/55" />
-          <span aria-hidden className="pointer-events-none absolute right-0 bottom-[11%] h-[2px] w-[2.5px] bg-black/55" />
-
-          {/* Layer 2: Deep Ceramic-Shield Glossy Black Inner Bezel */}
+          {/* Micro-brushed Grade-5 Titanium directional metal grain */}
           <div
-            className="relative bg-[#050507] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_2px_rgba(255,255,255,0.14)]"
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-45"
             style={{
-              padding: width * 0.031,
+              borderRadius: outerRadius,
+              backgroundImage:
+                "repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 0.5px, rgba(0,0,0,0.07) 1px, transparent 1.75px)",
+            }}
+          />
+
+          {/* Authentic Matte Polymer Antenna Break Bands */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-[10.8%] h-[3px] w-[4px]"
+            style={{ background: ti.antenna }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute right-0 top-[10.8%] h-[3px] w-[4px]"
+            style={{ background: ti.antenna }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-0 bottom-[10.8%] h-[3px] w-[4px]"
+            style={{ background: ti.antenna }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute right-0 bottom-[10.8%] h-[3px] w-[4px]"
+            style={{ background: ti.antenna }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute right-[20%] top-0 h-[4px] w-[3px]"
+            style={{ background: ti.antenna }}
+          />
+
+          {/* Layer 2: Diamond-Cut Specular Chamfer + Ultra-Thin Ceramic Shield Obsidian Bezel */}
+          <div
+            className="relative bg-[#050507]"
+            style={{
+              padding: width * 0.024,
               borderRadius: innerRadius,
+              boxShadow: `0 0 0 0.75px ${ti.chamfer}, inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 2px rgba(255,255,255,0.12)`,
             }}
           >
-            {/* Subtle top-edge earpiece speaker micro-slit */}
+            {/* Precision Recessed Top Earpiece Speaker Micro-Mesh */}
             <span
               aria-hidden
-              className="pointer-events-none absolute left-1/2 top-[3.5px] h-[2px] w-[14%] -translate-x-1/2 rounded-full bg-white/[0.08]"
+              className="pointer-events-none absolute left-1/2 top-[2.5px] h-[2px] w-[14.5%] -translate-x-1/2 rounded-full bg-white/[0.11] shadow-[inset_0_0.5px_1px_rgba(0,0,0,0.85)]"
             />
 
-            {/* Layer 3: Edge-to-Edge OLED Display with Fine Glass Lip */}
+            {/* Layer 3: Edge-to-Edge ProMotion OLED Display */}
             <div
-              className="relative overflow-hidden bg-black shadow-[inset_0_0_0_0.75px_rgba(255,255,255,0.08)]"
+              className="relative overflow-hidden bg-black shadow-[inset_0_0_0_0.65px_rgba(255,255,255,0.07)]"
               style={{ borderRadius: screenRadius }}
             >
               <canvas
@@ -228,14 +337,14 @@ export function IosSiri({
                 className="block w-full bg-black"
                 style={{ aspectRatio: "853 / 1844" }}
               />
-              {/* Ultra-subtle curved OLED specular glass sheen */}
+              {/* Subtle Curved Ceramic Shield Specular Reflection */}
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0"
                 style={{
                   borderRadius: screenRadius,
                   background:
-                    "linear-gradient(132deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.0) 32%, rgba(255,255,255,0.0) 82%, rgba(255,255,255,0.03) 100%)",
+                    "linear-gradient(128deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.0) 28%, rgba(255,255,255,0.0) 84%, rgba(255,255,255,0.025) 100%)",
                 }}
               />
             </div>

@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, Check, ChevronUp, Plus, RotateCcw } from "lucide-react";
-import { triggerPixelCoalescence, triggerPixelDispersion } from "@/lib/fade-dispersion";
+import { triggerPixelDispersion } from "@/lib/fade-dispersion";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import type { AppleNotificationItem, AppleNotificationStackProps } from "./types";
@@ -33,7 +33,6 @@ export function AppleNotificationStack({
   const [toast, setToast] = useState<string | null>(null);
   const toastRef = useRef<number | null>(null);
   const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
-  const freshPingIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
@@ -81,7 +80,6 @@ export function AppleNotificationStack({
     const sample = LIVE_PING_POOL[pingCursor % LIVE_PING_POOL.length];
     setPingCursor((c) => c + 1);
     const freshId = `ping-${Date.now()}`;
-    freshPingIdRef.current = freshId;
     const fresh: AppleNotificationItem = {
       ...sample,
       id: freshId,
@@ -90,26 +88,6 @@ export function AppleNotificationStack({
     setItems((prev) => [fresh, ...prev]);
     flashToast(`New from ${sample.title}`);
   };
-
-  useEffect(() => {
-    const pid = freshPingIdRef.current;
-    if (!pid) return;
-    freshPingIdRef.current = null;
-    const raf = window.requestAnimationFrame(() => {
-      const node = cardNodesRef.current.get(pid);
-      const target = items.find((i) => i.id === pid);
-      if (node && target) {
-        triggerPixelCoalescence({
-          element: node,
-          label: target.title,
-          subtitle: target.subtitle,
-          intensity: "subtle",
-          maxParticles: 460,
-        });
-      }
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [items]);
 
   const handleReset = () => {
     if (soundEnabled) playSound("tick");
@@ -144,7 +122,7 @@ export function AppleNotificationStack({
       {/* Anchored Top iOS Header — Stays Rock-Steady When Ping Adds Items Below */}
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2.5">
-          <div className="grid size-8 place-items-center rounded-[10px] border border-black/[0.07] bg-white text-foreground shadow-[0_1px_3px_rgba(15,23,42,0.06)] dark:border-transparent dark:bg-[#1c1c22]">
+          <div className="grid size-8 place-items-center rounded-[11px] bg-[rgba(226,228,234,0.72)] text-foreground backdrop-blur-[76px] backdrop-saturate-[1.65] dark:bg-[#1c1c22]">
             <Bell className="size-4" strokeWidth={1.85} />
           </div>
           <div>
@@ -162,7 +140,7 @@ export function AppleNotificationStack({
             type="button"
             onClick={handleSimulatePing}
             title="Simulate incoming notification"
-            className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-black/[0.08] bg-white px-2.5 text-[11px] font-medium text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-colors hover:bg-[#fafafa] active:scale-[0.97] dark:border-transparent dark:bg-[#1c1c22] dark:hover:bg-[#24242c]"
+            className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-[rgba(226,228,234,0.72)] px-2.5 text-[11px] font-medium text-foreground backdrop-blur-[76px] backdrop-saturate-[1.65] transition-colors hover:bg-[rgba(218,220,228,0.88)] active:scale-[0.97] dark:bg-[#1c1c22] dark:hover:bg-[#24242c]"
           >
             <Plus className="size-3" strokeWidth={2.2} />
             <span>Ping</span>
@@ -172,7 +150,7 @@ export function AppleNotificationStack({
             onClick={handleReset}
             title="Reset notifications"
             aria-label="Reset notifications"
-            className="grid size-7 cursor-pointer place-items-center rounded-full border border-black/[0.08] bg-white text-muted-foreground shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-colors hover:bg-[#fafafa] hover:text-foreground active:scale-[0.97] dark:border-transparent dark:bg-[#1c1c22] dark:hover:bg-[#24242c]"
+            className="grid size-7 cursor-pointer place-items-center rounded-full bg-[rgba(226,228,234,0.72)] text-muted-foreground backdrop-blur-[76px] backdrop-saturate-[1.65] transition-colors hover:bg-[rgba(218,220,228,0.88)] hover:text-foreground active:scale-[0.97] dark:bg-[#1c1c22] dark:hover:bg-[#24242c]"
           >
             <RotateCcw className="size-3.5" strokeWidth={1.8} />
           </button>
@@ -206,8 +184,16 @@ export function AppleNotificationStack({
           )}
       </AnimatePresence>
 
-      {/* Free-floating notification stack */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden px-0.5 pb-12 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Free-floating notification stack with feathered bottom blend fade */}
+      <div
+        className="flex-1 overflow-y-auto overflow-x-hidden px-0.5 pb-14 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, black 0%, black 76%, rgba(0,0,0,0.45) 90%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, black 0%, black 76%, rgba(0,0,0,0.45) 90%, transparent 100%)",
+        }}
+      >
         <AnimatePresence initial={false}>
           {visibleItems.map((item) => {
             const isParent = item.groupId === "ig-group" && !item.isGroupChild;
@@ -247,7 +233,7 @@ export function AppleNotificationStack({
             <button
               type="button"
               onClick={handleReset}
-              className="mt-4 inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 text-[11px] font-medium text-foreground shadow-2xs transition-colors hover:bg-[#fafafa] dark:border-white/[0.1] dark:bg-[#1c1c22]"
+              className="mt-4 inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full bg-[rgba(226,228,234,0.74)] px-3 text-[11px] font-medium text-foreground backdrop-blur-xl transition-colors hover:bg-[rgba(218,220,228,0.88)] dark:bg-[#1c1c22] dark:hover:bg-[#24242c]"
             >
               <RotateCcw className="size-3" />
               <span>Restore stack</span>

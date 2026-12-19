@@ -80,7 +80,7 @@ export const INITIAL_MINIMAL_THREADS: ChatThread[] = [
         senderName: "Vikas Yadav",
         senderInitials: "VY",
         senderColor: "#22242a",
-        senderAvatarUrl: "/images/vikas-portrait.webp",
+        senderAvatarUrl: "/testimonials/vikas.webp",
         isMe: true,
         time: "11:48 AM",
         text: "Love the grayish palette — crisp charcoal sent bubbles with soft mist incoming cards feel effortless to scan.",
@@ -103,7 +103,7 @@ export const INITIAL_MINIMAL_THREADS: ChatThread[] = [
     timezone: "13:45 IST",
     autoReplies: [
       "Verified on Edge — p95 latency sits flat at 14ms.",
-      "Merging PR #422 into `main` now!",
+      "Merging PR #422 into main now!",
     ],
     messages: [
       {
@@ -123,7 +123,7 @@ export const INITIAL_MINIMAL_THREADS: ChatThread[] = [
         senderName: "Vikas Yadav",
         senderInitials: "VY",
         senderColor: "#22242a",
-        senderAvatarUrl: "/images/vikas-portrait.webp",
+        senderAvatarUrl: "/testimonials/vikas.webp",
         isMe: true,
         time: "12:44 PM",
         text: "Clean! Did the full registry build pass cleanly for all components?",
@@ -221,12 +221,13 @@ export const INITIAL_MINIMAL_THREADS: ChatThread[] = [
         senderColor: "#475569",
         senderAvatarUrl: "/images/avatar-kabir.jpg",
         time: "10:15 AM",
-        text: "Synced Linear milestone FADE-195 and verified strict `isMe` permissions across delete controls.",
+        text: "Wrapped up the Q4 motion spec and uploaded the final tokens sheet for review.",
         attachment: {
-          kind: "code",
-          title: "permission-guard.ts",
-          subtitle: "Strict message ownership",
-          codeSnippet: "if (!interactive || !msg.isMe) return;",
+          kind: "file",
+          title: "Motion_Spec_Q4.pdf",
+          subtitle: "Design Spec · Updated today",
+          meta: "2.4 MB",
+          brandIcon: "linear",
         },
       },
     ],
@@ -242,7 +243,7 @@ export const INITIAL_MINIMAL_THREADS: ChatThread[] = [
     unreadCount: 0,
     memberCount: 22,
     autoReplies: [
-      "Logged in `#releases` changelog!",
+      "Logged in #releases changelog!",
     ],
     messages: [
       {
@@ -259,4 +260,4 @@ export const INITIAL_MINIMAL_THREADS: ChatThread[] = [
   },
 ];
 
-export const QUICK_EMOJIS = ["👍", "❤️", "🔥", "⚡", "✨", "👏"];
+export const QUICK_EMOJIS = ["👍", "❤️", "🔥", "⚡", "👀", "👏"];

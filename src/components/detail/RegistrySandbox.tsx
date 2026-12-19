@@ -118,6 +118,16 @@ import {
   ApiKeysRbacTable,
   TeamChatBlock,
   MinimalChatBlock,
+  AiMailboxBlock,
+  CommandMailBlock,
+  CrumpleDeleteButton,
+  ClothDeploySwitch,
+  PaperShredderCard,
+  SilkSelect,
+  ElasticTabs,
+  SilkNavbar,
+  GlassLoupe,
+  LiquidSwitch,
 } from "@/registry";
 import dynamic from "next/dynamic";
 import { FitPreview } from "@/components/preview/FitPreview";
@@ -221,6 +231,15 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "mobile-checkout-peek": "#2563eb",
   "perspective-analytics-deck": "#2563eb",
   "hold-confirm-button": "#e11d48",
+  "crumple-delete-button": "#e11d48",
+  "cloth-deploy-switch": "#2563eb",
+  "paper-shredder-card": "#e11d48",
+  "silk-select": "#2563eb",
+  "elastic-tabs": "#2563eb",
+  "siri-orb": "#2563eb",
+  "silk-navbar": "#2563eb",
+  "glass-loupe": "#2563eb",
+  "liquid-switch": "#22c55e",
   "usage-tier-slider": "#2563eb",
   "tear-confirm-ticket": "#2563eb",
   "voice-note-recorder": "#2563eb",
@@ -268,6 +287,11 @@ function MacosDockDemo({ soundEnabled }: { soundEnabled?: boolean }) {
 const IosSiri = dynamic(() => import("@/registry/components/ios-siri/ios-siri"), {
   ssr: false,
   loading: () => <div className="h-[600px] w-[280px]" />,
+});
+
+const SiriOrb = dynamic(() => import("@/registry/components/siri-orb/siri-orb"), {
+  ssr: false,
+  loading: () => <div className="h-[180px] w-[240px]" />,
 });
 
 export const REGISTRY_PREVIEW_MAP: Record<
@@ -2483,6 +2507,234 @@ export const REGISTRY_PREVIEW_MAP: Record<
         soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
         interactive={opts?.interactive !== false}
       />
+    ),
+  "ai-mailbox-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={1020} naturalHeight={620} maxScale={0.4}>
+        <div className="w-[1000px] h-[600px]">
+          <AiMailboxBlock
+            className="h-full min-h-full"
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <AiMailboxBlock
+        className={
+          opts?.fullscreen
+            ? "h-[100dvh] min-h-[100dvh]"
+            : "h-[calc(100dvh-110px)] min-h-[620px]"
+        }
+        accent={opts?.accentHex}
+        soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        interactive={opts?.interactive !== false}
+      />
+    ),
+  "command-mail-block": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={1000} naturalHeight={600} maxScale={0.4}>
+        <div className="w-[980px] h-[580px]">
+          <CommandMailBlock
+            className="h-full min-h-full"
+            accent={opts?.accentHex}
+            soundEnabled={false}
+            interactive={false}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <CommandMailBlock
+        className={
+          opts?.fullscreen
+            ? "h-[100dvh] min-h-[100dvh]"
+            : "h-[calc(100dvh-110px)] min-h-[620px]"
+        }
+        accent={opts?.accentHex}
+        soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        interactive={opts?.interactive !== false}
+      />
+    ),
+  "crumple-delete-button": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={300} naturalHeight={268} maxScale={0.76}>
+        <div className="w-[280px]">
+          <CrumpleDeleteButton
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[340px]">
+        <CrumpleDeleteButton
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "cloth-deploy-switch": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={320} naturalHeight={330} maxScale={0.68}>
+        <div className="w-[304px]">
+          <ClothDeploySwitch
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[320px]">
+        <ClothDeploySwitch
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "paper-shredder-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={340} naturalHeight={330} maxScale={0.68}>
+        <div className="w-[330px]">
+          <PaperShredderCard
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            fadeEnabled={opts?.fadeEnabled ?? true}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full max-w-[340px]">
+        <PaperShredderCard
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "silk-select": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={280} naturalHeight={180} maxScale={0.85}>
+        <div className="flex w-[260px] justify-center py-6">
+          <SilkSelect
+            accent={opts?.accentHex}
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[430px] w-full items-start justify-center pt-5">
+        <SilkSelect
+          accent={opts?.accentHex}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          defaultOpen
+        />
+      </div>
+    ),
+  "elastic-tabs": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={390} naturalHeight={110} maxScale={0.78}>
+        <div className="flex items-center justify-center py-6">
+          <ElasticTabs
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[220px] w-full flex-col items-center justify-center gap-3.5 px-4">
+        <ElasticTabs
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+        <span className="text-[11px] font-normal text-zinc-400 dark:text-zinc-500">
+          Click any tab or drag the active pill to stretch
+        </span>
+      </div>
+    ),
+  "siri-orb": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={190} naturalHeight={150} maxScale={0.86}>
+        <div className="flex items-center justify-center p-2">
+          <SiriOrb
+            size={156}
+            defaultMode="listening"
+            interactive={false}
+            soundEnabled={false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[260px] w-full items-center justify-center py-4">
+        <SiriOrb
+          size={184}
+          defaultMode="listening"
+          showControls
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "silk-navbar": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={480} naturalHeight={140} maxScale={0.68}>
+        <div className="flex items-center justify-center py-6">
+          <SilkNavbar
+            soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+            compact
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[370px] w-full items-start justify-center pt-5">
+        <SilkNavbar
+          defaultOpenSection="footwear"
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "glass-loupe": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={340} naturalHeight={260} maxScale={0.74}>
+        <div className="flex items-center justify-center p-2">
+          <GlassLoupe soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[380px] w-full items-center justify-center px-4 py-3">
+        <GlassLoupe
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "liquid-switch": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={160} naturalHeight={96} maxScale={0.95}>
+        <div className="flex items-center justify-center py-4">
+          <LiquidSwitch
+            size="lg"
+            defaultChecked
+            accent={opts?.accentHex ?? "#22c55e"}
+            soundEnabled={false}
+          />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[240px] w-full flex-col items-center justify-center gap-4 px-4">
+        <LiquidSwitch
+          size="lg"
+          defaultChecked
+          accent={opts?.accentHex ?? "#22c55e"}
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+        <span className="text-[11px] font-normal text-zinc-400 dark:text-zinc-500">
+          Click or drag the liquid droplet
+        </span>
+      </div>
     ),
 };
 
