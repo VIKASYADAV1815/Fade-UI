@@ -885,7 +885,8 @@ export function ComponentDetailClient({
       (item.pillar === "blocks" && item.slug !== "editorial-bento-block") ||
       item.slug === "precision-stock-chart" ||
       item.slug === "orderbook-depth-chart" ||
-      item.slug === "market-treemap-chart";
+      item.slug === "market-treemap-chart" ||
+      item.slug === "slide-over-sheet";
     // The island demo lives in the phone's own Dynamic Island
     const isIslandOnPhone = !isFullscreenView && viewport === "mobile" && item.slug === "dynamic-island";
     const screenThemeClass = resolvedStageDark
@@ -1323,7 +1324,10 @@ export function ComponentDetailClient({
                 key={`${replayKey}-${stageSurface}`}
                 style={{ transform: `scale(${previewScale})` }}
                 className={`flex w-full min-w-0 origin-center justify-center transition-transform duration-200 ${
-                  isIslandOnPhone || item.slug === "notch-island" || (isEdgeToEdgeFullscreen && isFullBleed)
+                  isIslandOnPhone ||
+                  item.slug === "notch-island" ||
+                  item.slug === "slide-over-sheet" ||
+                  (isEdgeToEdgeFullscreen && isFullBleed)
                     ? "h-full items-stretch"
                     : "items-center"
                 }`}

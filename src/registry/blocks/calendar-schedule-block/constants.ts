@@ -136,7 +136,7 @@ export const TEAM_ATTENDEES: Record<string, CalendarAttendee> = {
   },
   aarav: {
     id: "a-aarav",
-    name: "Aarav Mehta",
+    name: "Rohan Kapoor",
     initials: "AM",
     role: "Infra Engineer",
     avatar:

@@ -75,7 +75,7 @@ export function ReviewStep({
               Shipping to
             </p>
             <p className="truncate text-[12px] font-medium text-foreground">
-              {formData.name || "Aarav Mehta"}
+              {formData.name || "Rohan Kapoor"}
             </p>
             <p className="truncate text-[11px] text-muted-foreground">
               {formData.address || "123 Innovation Dr"},{" "}

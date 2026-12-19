@@ -180,16 +180,16 @@ void main() {
   col = col / (1.0 + col * 0.22);
   col = clamp(col, 0.0, 1.0);
 
-  // Soft feathered chromatic gradient falloff at the outer lip (strictly 0.0 before r = 0.96 -> ZERO box!)
-  float outerDist = max(0.0, dist - (radius - 0.02));
-  float edgeGuard = 1.0 - smoothstep(radius + 0.01, 0.96, dist);
+  // Crisp feathered perimeter with zero detached outer circle ring on small viewports
+  float outerDist = max(0.0, dist - (radius - 0.015));
+  float edgeGuard = 1.0 - smoothstep(radius + 0.005, 0.86, dist);
   vec3 outerTint = mix(cCobalt, cCrimson, smoothstep(-0.3, 0.7, dot(rp, normalize(vec2(0.7, -0.5)))));
   outerTint = mix(outerTint, cCyan, smoothstep(0.2, 0.9, dot(rp, normalize(vec2(-0.8, 0.2)))));
   outerTint = mix(outerTint, cMagenta, smoothstep(0.1, 0.85, dot(rp, normalize(vec2(-0.5, -0.7)))) * 0.45);
-  float auraBase = mix(0.26, 0.22, u_dark);
-  float aura = exp(-pow(outerDist * 11.5, 2.0)) * (auraBase + 0.16 * u_active + 0.12 * u_pulse) * edgeGuard;
+  float auraBase = mix(0.12, 0.11, u_dark);
+  float aura = exp(-pow(outerDist * 16.0, 2.0)) * (auraBase + 0.12 * u_active + 0.10 * u_pulse) * edgeGuard;
 
-  vec3 finalRgb = mix(outerTint, col, smoothstep(0.0, 0.75, mask));
+  vec3 finalRgb = mix(outerTint, col, smoothstep(0.0, 0.8, mask));
   float finalAlpha = clamp(max(mask, aura), 0.0, 1.0);
 
   gl_FragColor = vec4(finalRgb, finalAlpha);

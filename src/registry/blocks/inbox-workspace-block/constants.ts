@@ -81,7 +81,7 @@ export const INITIAL_THREADS: InboxThread[] = [
     streamDot: "#2563eb",
     status: "open",
     unread: true,
-    sender: "Aarav Mehta",
+    sender: "Rohan Kapoor",
     senderInitials: "AM",
     senderTint: "#2563eb",
     title: "Bayer dither wave optimization",
@@ -92,13 +92,13 @@ export const INITIAL_THREADS: InboxThread[] = [
     slaLabel: "Ready to merge",
     participants: [
       { name: "Vikas", initials: "VK", tint: "#2563eb", avatar: OWNER_AVATAR },
-      { name: "Aarav Mehta", initials: "AM", tint: "#2563eb" },
+      { name: "Rohan Kapoor", initials: "RK", tint: "#2563eb" },
       { name: "Elena Rostova", initials: "ER", tint: "#059669" },
     ],
     messages: [
       {
         id: "m-1a",
-        author: "Aarav Mehta",
+        author: "Rohan Kapoor",
         handle: "@aarav",
         initials: "AM",
         tint: "#2563eb",

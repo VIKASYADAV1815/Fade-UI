@@ -49,7 +49,7 @@ export function ShippingStep({
   const handleAutofill = () => {
     setErrors({});
     onChange({
-      name: "Aarav Mehta",
+      name: "Rohan Kapoor",
       address: "123 Innovation Dr",
       city: "San Francisco",
       zip: "94103",
@@ -105,7 +105,7 @@ export function ShippingStep({
           </div>
           <input
             type="text"
-            placeholder="Aarav Mehta"
+            placeholder="Rohan Kapoor"
             className={cn(
               "h-8.5 w-full rounded-[8px] border bg-[#fafafa] px-2.5 text-[12px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:bg-white dark:bg-[#111116]",
               errors.name

@@ -137,6 +137,28 @@ import {
   ClaudeChatTeaser,
   ParticleMatrixChart,
   ParticleWaveChart,
+  MultiSelectCombobox,
+  ActionPopoverMenu,
+  PrecisionAccordion,
+  FadeDialog,
+  InlineEditableField,
+  SlideOverSheet,
+  HoverProfileCard,
+  RadioChoiceCards,
+  PrecisionPagination,
+  FilterBar,
+  ContextualTooltip,
+  ConfirmationPopover,
+  IosWheelPicker,
+  ParticleButton,
+  MorphingSurface,
+  MetaballNavbar,
+  JellyDropdown,
+  RollerSelect,
+  MorphSubmenu,
+  XProfileCard,
+  XTweetCard,
+  SocialProofWall,
 } from "@/registry";
 import dynamic from "next/dynamic";
 import { FitPreview } from "@/components/preview/FitPreview";
@@ -260,6 +282,28 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "claude-chat-teaser": "#d97757",
   "particle-matrix-chart": "#10b981",
   "particle-wave-chart": "#2563eb",
+  "multi-select-combobox": "#2563eb",
+  "action-popover-menu": "#141416",
+  "precision-accordion": "#141416",
+  "fade-dialog": "#2563eb",
+  "inline-editable-field": "#10b981",
+  "slide-over-sheet": "#141416",
+  "hover-profile-card": "#2563eb",
+  "radio-choice-cards": "#141416",
+  "precision-pagination": "#141416",
+  "filter-bar": "#141416",
+  "contextual-tooltip": "#2563eb",
+  "confirmation-popover": "#e11d48",
+  "ios-wheel-picker": "#141416",
+  "particle-button": "#141416",
+  "morphing-surface": "#141416",
+  "metaball-navbar": "#1773fc",
+  "jelly-dropdown": "#1778fc",
+  "roller-select": "#141416",
+  "morph-submenu": "#141416",
+  "x-profile-card": "#1d9bf0",
+  "x-tweet-card": "#1d9bf0",
+  "social-proof-wall": "#1d9bf0",
   "usage-tier-slider": "#2563eb",
   "tear-confirm-ticket": "#2563eb",
   "voice-note-recorder": "#2563eb",
@@ -2930,6 +2974,321 @@ export const REGISTRY_PREVIEW_MAP: Record<
         />
       </div>
     ),
+  "multi-select-combobox": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={360} naturalHeight={250} maxScale={0.76}>
+        <div className="w-[348px]">
+          <MultiSelectCombobox soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[340px] w-full items-start justify-center px-3 pt-6">
+        <MultiSelectCombobox
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "action-popover-menu": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={276} naturalHeight={276} maxScale={0.76}>
+        <div className="w-[260px]">
+          <ActionPopoverMenu soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[340px] w-full items-start justify-center px-3 pt-6">
+        <ActionPopoverMenu
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "precision-accordion": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={380} naturalHeight={225} maxScale={0.78}>
+        <div className="w-[366px]">
+          <PrecisionAccordion soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[340px] w-full items-center justify-center px-3 py-4">
+        <PrecisionAccordion
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "fade-dialog": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={374} naturalHeight={270} maxScale={0.74}>
+        <div className="w-[360px]">
+          <FadeDialog soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[360px] w-full items-center justify-center px-3 py-3">
+        <FadeDialog
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "inline-editable-field": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={380} naturalHeight={230} maxScale={0.78}>
+        <div className="w-[366px]">
+          <InlineEditableField soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-3">
+        <InlineEditableField
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "slide-over-sheet": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={400} naturalHeight={278} maxScale={0.72}>
+        <div className="w-[390px]">
+          <SlideOverSheet soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="w-full">
+        <SlideOverSheet
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "hover-profile-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={368} naturalHeight={240} maxScale={0.78}>
+        <div className="w-[356px]">
+          <HoverProfileCard soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-3">
+        <HoverProfileCard
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "radio-choice-cards": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={225} maxScale={0.78}>
+        <div className="w-[356px]">
+          <RadioChoiceCards soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-3">
+        <RadioChoiceCards
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "precision-pagination": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={370} naturalHeight={240} maxScale={0.76}>
+        <div className="w-[356px]">
+          <PrecisionPagination soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-3">
+        <PrecisionPagination
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "filter-bar": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={372} naturalHeight={270} maxScale={0.72}>
+        <div className="w-[360px]">
+          <FilterBar soundEnabled={false} fadeEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[360px] w-full items-center justify-center px-3 py-4">
+        <FilterBar
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "contextual-tooltip": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={352} naturalHeight={230} maxScale={0.78}>
+        <div className="w-[340px]">
+          <ContextualTooltip soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-4">
+        <ContextualTooltip
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "confirmation-popover": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={364} naturalHeight={260} maxScale={0.74}>
+        <div className="w-[350px]">
+          <ConfirmationPopover soundEnabled={false} fadeEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[340px] w-full items-center justify-center px-3 py-4">
+        <ConfirmationPopover
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "ios-wheel-picker": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={330} naturalHeight={235} maxScale={0.82}>
+        <div className="w-[320px]">
+          <IosWheelPicker soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[320px] w-full items-center justify-center px-3 py-4">
+        <IosWheelPicker
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "particle-button": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={260} naturalHeight={110} maxScale={0.92}>
+        <ParticleButton soundEnabled={false} compact />
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[280px] w-full items-center justify-center px-3 py-4">
+        <ParticleButton
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "morphing-surface": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={310} naturalHeight={120} maxScale={0.86}>
+        <MorphingSurface soundEnabled={false} compact />
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[320px] w-full items-center justify-center px-3 py-4">
+        <MorphingSurface
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "metaball-navbar": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={400} naturalHeight={84} maxScale={0.82}>
+        <div className="w-[390px]">
+          <MetaballNavbar soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[260px] w-full items-center justify-center px-3 py-4">
+        <MetaballNavbar
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "jelly-dropdown": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={300} naturalHeight={284} maxScale={0.74}>
+        <div className="w-[290px]">
+          <JellyDropdown soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[320px] w-full items-center justify-center px-3 py-4">
+        <JellyDropdown
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "roller-select": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={304} naturalHeight={244} maxScale={0.78}>
+        <div className="w-[292px]">
+          <RollerSelect soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-4">
+        <RollerSelect
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "morph-submenu": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={340} naturalHeight={262} maxScale={0.74}>
+        <div className="w-[330px]">
+          <MorphSubmenu soundEnabled={false} fadeEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[340px] w-full items-center justify-center px-3 py-4">
+        <MorphSubmenu
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "x-profile-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={286} naturalHeight={268} maxScale={0.78}>
+        <div className="w-[272px]">
+          <XProfileCard soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[320px] w-full items-center justify-center px-3 py-4">
+        <XProfileCard
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "x-tweet-card": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={364} naturalHeight={225} maxScale={0.76}>
+        <div className="w-[350px]">
+          <XTweetCard soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-4">
+        <XTweetCard
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "social-proof-wall": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={374} naturalHeight={290} maxScale={0.7}>
+        <div className="w-[360px]">
+          <SocialProofWall soundEnabled={false} fadeEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[410px] w-full items-start justify-center px-3 py-6">
+        <SocialProofWall
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
 };
 
 export const REGISTRY_DOCS_MAP: Record<string, RegistryDocsMeta> = {
@@ -5561,6 +5920,517 @@ export function SegmentBreakdown() {
       { name: "defaultMode", type: '"pie" | "donut" | "exploded"', defaultValue: '"pie"', description: "Initial slice layout: solid 3D Pie, Donut ring, or Exploded wedges." },
       { name: "default3D", type: "boolean", defaultValue: "true", description: "Renders true extruded 3D slice thickness with shaded curved walls and drag-to-rotate orbit." },
       { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays quiet acoustic cues on slice lock, mode morph, and 3D toggle." },
+    ],
+  },
+  "multi-select-combobox": {
+    code: `"use client";
+
+import MultiSelectCombobox from "@/components/fade-ui/multi-select-combobox/multi-select-combobox";
+
+export function TopicPicker() {
+  return <MultiSelectCombobox defaultSelected={["design", "motion"]} fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import MultiSelectCombobox from "@/components/fade-ui/multi-select-combobox/multi-select-combobox";
+
+export function FilterBar() {
+  return (
+    <MultiSelectCombobox
+      onChange={(values) => console.log("Selected topics", values)}
+    />
+  );
+}`,
+    props: [
+      { name: "options", type: "ComboboxOption[]", defaultValue: "7 default topics", description: "Searchable list of selectable options." },
+      { name: "defaultSelected", type: "string[]", defaultValue: '["design", "motion"]', description: "Initially selected option values." },
+      { name: "onChange", type: "(values: string[]) => void", defaultValue: "undefined", description: "Callback fired whenever selected chips change." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves removed chips via HiDPI Fade pixel dispersion." },
+    ],
+  },
+  "action-popover-menu": {
+    code: `"use client";
+
+import ActionPopoverMenu from "@/components/fade-ui/action-popover-menu/action-popover-menu";
+
+export function RowActions() {
+  return <ActionPopoverMenu fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import ActionPopoverMenu from "@/components/fade-ui/action-popover-menu/action-popover-menu";
+
+export function DocumentMenu() {
+  return (
+    <ActionPopoverMenu
+      defaultOpen={false}
+      onAction={(id) => console.log("Action", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Controls whether the dropdown starts expanded." },
+      { name: "onAction", type: "(actionId: string) => void", defaultValue: "undefined", description: "Callback fired when any menu item or submenu action is triggered." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves the menu panel on confirmed delete via Fade pixel dispersion." },
+    ],
+  },
+  "precision-accordion": {
+    code: `"use client";
+
+import PrecisionAccordion from "@/components/fade-ui/precision-accordion/precision-accordion";
+
+export function HelpFaq() {
+  return <PrecisionAccordion defaultBehavior="single" soundEnabled />;
+}`,
+    usageCode: `import PrecisionAccordion from "@/components/fade-ui/precision-accordion/precision-accordion";
+
+export function DisclosureList() {
+  return (
+    <PrecisionAccordion
+      defaultBehavior="multiple"
+      defaultOpenIds={["customize"]}
+    />
+  );
+}`,
+    props: [
+      { name: "items", type: "AccordionEntry[]", defaultValue: "4 FAQ entries", description: "List of disclosure question/answer entries." },
+      { name: "defaultBehavior", type: '"single" | "multiple"', defaultValue: '"single"', description: "Allows either one item or multiple items open simultaneously." },
+      { name: "defaultOpenIds", type: "string[]", defaultValue: '["customize"]', description: "IDs of initially expanded rows." },
+    ],
+  },
+  "fade-dialog": {
+    code: `"use client";
+
+import FadeDialog from "@/components/fade-ui/fade-dialog/fade-dialog";
+
+export function CreateCollectionModal() {
+  return <FadeDialog fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import FadeDialog from "@/components/fade-ui/fade-dialog/fade-dialog";
+
+export function CollectionToolbar() {
+  return (
+    <FadeDialog
+      defaultOpen={false}
+      onSave={(data) => console.log("Created", data)}
+    />
+  );
+}`,
+    props: [
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Controls whether the modal starts open." },
+      { name: "onSave", type: "(payload) => void", defaultValue: "undefined", description: "Callback fired when the collection form is submitted." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves the modal surface with HiDPI Fade pixel dispersion on close." },
+    ],
+  },
+  "inline-editable-field": {
+    code: `"use client";
+
+import InlineEditableField from "@/components/fade-ui/inline-editable-field/inline-editable-field";
+
+export function EditableDocumentHeader() {
+  return <InlineEditableField fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import InlineEditableField from "@/components/fade-ui/inline-editable-field/inline-editable-field";
+
+export function ProjectSummary() {
+  return (
+    <InlineEditableField
+      defaultTitle="Autumn Editorial Shoot"
+      onSave={(data) => console.log("Saved", data)}
+    />
+  );
+}`,
+    props: [
+      { name: "defaultTitle", type: "string", defaultValue: '"Autumn Editorial Shoot"', description: "Initial heading text." },
+      { name: "defaultSummary", type: "string", defaultValue: '"Minimal lookbook layout..."', description: "Initial subtitle line." },
+      { name: "defaultNote", type: "string", defaultValue: '"Keep daylight diffusers..."', description: "Initial editable note paragraph." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves cleared notes via HiDPI Fade pixel dispersion." },
+    ],
+  },
+  "slide-over-sheet": {
+    code: `"use client";
+
+import SlideOverSheet from "@/components/fade-ui/slide-over-sheet/slide-over-sheet";
+
+export function CartDrawer() {
+  return <SlideOverSheet fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import SlideOverSheet from "@/components/fade-ui/slide-over-sheet/slide-over-sheet";
+
+export function StoreHeader() {
+  return (
+    <SlideOverSheet
+      defaultOpen={false}
+      onCheckout={(total) => console.log("Checkout total", total)}
+    />
+  );
+}`,
+    props: [
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Controls whether the slide-over sheet starts open." },
+      { name: "initialItems", type: "SheetBagItem[]", defaultValue: "3 studio items", description: "Line items rendered inside the drawer." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves removed items via HiDPI Fade pixel dispersion." },
+    ],
+  },
+  "hover-profile-card": {
+    code: `"use client";
+
+import HoverProfileCard from "@/components/fade-ui/hover-profile-card/hover-profile-card";
+
+export function AuthorMentions() {
+  return <HoverProfileCard soundEnabled />;
+}`,
+    usageCode: `import HoverProfileCard from "@/components/fade-ui/hover-profile-card/hover-profile-card";
+
+export function EditorialByline() {
+  return <HoverProfileCard defaultOpenId={null} />;
+}`,
+    props: [
+      { name: "profiles", type: "HoverMemberProfile[]", defaultValue: "3 profiles", description: "Profiles bound to inline trigger pills." },
+      { name: "defaultOpenId", type: "string | null", defaultValue: '"maya"', description: "Initially open profile card ID." },
+    ],
+  },
+  "radio-choice-cards": {
+    code: `"use client";
+
+import RadioChoiceCards from "@/components/fade-ui/radio-choice-cards/radio-choice-cards";
+
+export function ShippingSelector() {
+  return <RadioChoiceCards defaultValue="express" soundEnabled />;
+}`,
+    usageCode: `import RadioChoiceCards from "@/components/fade-ui/radio-choice-cards/radio-choice-cards";
+
+export function CheckoutDelivery() {
+  return (
+    <RadioChoiceCards
+      baseSubtotal={185}
+      onChange={(id) => console.log("Selected delivery", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "options", type: "RadioChoiceOption[]", defaultValue: "3 delivery tiers", description: "Selectable radio options rendered as elevated cards." },
+      { name: "defaultValue", type: "string", defaultValue: '"express"', description: "Initially selected option ID." },
+      { name: "baseSubtotal", type: "number", defaultValue: "185", description: "Base subtotal combined with the selected option fee." },
+    ],
+  },
+  "precision-pagination": {
+    code: `"use client";
+
+import PrecisionPagination from "@/components/fade-ui/precision-pagination/precision-pagination";
+
+export function CatalogList() {
+  return <PrecisionPagination pageSize={3} soundEnabled />;
+}`,
+    usageCode: `import PrecisionPagination from "@/components/fade-ui/precision-pagination/precision-pagination";
+
+export function ResultsPager() {
+  return (
+    <PrecisionPagination
+      defaultPage={1}
+      onPageChange={(page) => console.log("Page", page)}
+    />
+  );
+}`,
+    props: [
+      { name: "items", type: "PaginatedCatalogItem[]", defaultValue: "18 items", description: "Items paginated across the minimal catalog sheet." },
+      { name: "pageSize", type: "number", defaultValue: "3", description: "Number of rows shown per page." },
+      { name: "defaultPage", type: "number", defaultValue: "1", description: "Initial 1-indexed active page." },
+    ],
+  },
+  "filter-bar": {
+    code: `"use client";
+
+import FilterBar from "@/components/fade-ui/filter-bar/filter-bar";
+
+export function CatalogFilter() {
+  return <FilterBar soundEnabled fadeEnabled />;
+}`,
+    usageCode: `import FilterBar from "@/components/fade-ui/filter-bar/filter-bar";
+
+export function StudioCatalog() {
+  return <FilterBar soundEnabled fadeEnabled />;
+}`,
+    props: [
+      { name: "items", type: "FilterCatalogItem[]", defaultValue: "8 studio pieces", description: "Catalog records filtered by category, availability, search query, and sort order." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile Web Audio ticks and morph chimes on filter actions." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Triggers HiDPI Fade pixel dispersion when removing filter chips." },
+    ],
+  },
+  "contextual-tooltip": {
+    code: `"use client";
+
+import ContextualTooltip from "@/components/fade-ui/contextual-tooltip/contextual-tooltip";
+
+export function EditorToolbar() {
+  return <ContextualTooltip defaultPlacement="top" soundEnabled />;
+}`,
+    usageCode: `import ContextualTooltip from "@/components/fade-ui/contextual-tooltip/contextual-tooltip";
+
+export function StudioToolbar() {
+  return <ContextualTooltip defaultPlacement="top" />;
+}`,
+    props: [
+      { name: "defaultPlacement", type: '"top" | "bottom"', defaultValue: '"top"', description: "Initial placement of the shared-geometry gliding tooltip." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays soft micro-ticks when gliding between toolbar buttons." },
+    ],
+  },
+  "confirmation-popover": {
+    code: `"use client";
+
+import ConfirmationPopover from "@/components/fade-ui/confirmation-popover/confirmation-popover";
+
+export function CollectionsList() {
+  return <ConfirmationPopover defaultOpenId="col-2" soundEnabled fadeEnabled />;
+}`,
+    usageCode: `import ConfirmationPopover from "@/components/fade-ui/confirmation-popover/confirmation-popover";
+
+export function WorkspaceCollections() {
+  return <ConfirmationPopover defaultOpenId={null} fadeEnabled />;
+}`,
+    props: [
+      { name: "initialItems", type: "CollectionItem[]", defaultValue: "4 collections", description: "Workspace collection rows supporting inline Archive and Delete confirmations." },
+      { name: "defaultOpenId", type: "string | null", defaultValue: '"col-2"', description: "Optional row ID whose anchored confirm popover opens initially." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves confirmed rows via HiDPI Fade pixel dispersion." },
+    ],
+  },
+  "ios-wheel-picker": {
+    code: `"use client";
+
+import IosWheelPicker from "@/components/fade-ui/ios-wheel-picker/ios-wheel-picker";
+
+export function DateWheel() {
+  return <IosWheelPicker defaultMode="date" soundEnabled />;
+}`,
+    usageCode: `import IosWheelPicker from "@/components/fade-ui/ios-wheel-picker/ios-wheel-picker";
+
+export function BirthdayPicker() {
+  return (
+    <IosWheelPicker
+      defaultMode="date"
+      onChange={(val) => console.log("Selected", val)}
+    />
+  );
+}`,
+    props: [
+      { name: "defaultMode", type: '"date" | "time"', defaultValue: '"date"', description: "Initial 3D cylindrical wheel mode (Date or Time)." },
+      { name: "onChange", type: "(value: IosWheelValue) => void", defaultValue: "undefined", description: "Fires continuously as any 3D cylindrical drum lands on a slot." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays authentic 5kHz mechanical scroll-wheel detent ticks." },
+    ],
+  },
+  "particle-button": {
+    code: `"use client";
+
+import ParticleButton from "@/components/fade-ui/particle-button/particle-button";
+
+export function HeroCta() {
+  return <ParticleButton defaultFinish="graphite" soundEnabled />;
+}`,
+    usageCode: `import ParticleButton from "@/components/fade-ui/particle-button/particle-button";
+
+export function UpgradeAction() {
+  return <ParticleButton defaultFinish="titanium" />;
+}`,
+    props: [
+      { name: "defaultFinish", type: '"graphite" | "titanium" | "anodized"', defaultValue: '"graphite"', description: "Machined metallic finish with center-bright corner-faded luminous white micro-dots." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile Web Audio feedback on click and completion." },
+    ],
+  },
+  "morphing-surface": {
+    code: `"use client";
+
+import MorphingSurface from "@/components/fade-ui/morphing-surface/morphing-surface";
+
+export function WorkspaceDock() {
+  return <MorphingSurface defaultMode="idle" soundEnabled />;
+}`,
+    usageCode: `import MorphingSurface from "@/components/fade-ui/morphing-surface/morphing-surface";
+
+export function FloatingActions() {
+  return <MorphingSurface defaultMode="idle" />;
+}`,
+    props: [
+      { name: "defaultMode", type: '"idle" | "share" | "feedback" | "invite" | "sent"', defaultValue: '"idle"', description: "Initial morphed surface state." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays soft tactile clicks on morph open, copy, and submit." },
+    ],
+  },
+  "metaball-navbar": {
+    code: `"use client";
+
+import MetaballNavbar from "@/components/fade-ui/metaball-navbar/metaball-navbar";
+
+export function HeaderNav() {
+  return <MetaballNavbar defaultAccent="cobalt" soundEnabled />;
+}`,
+    usageCode: `import MetaballNavbar from "@/components/fade-ui/metaball-navbar/metaball-navbar";
+
+export function FloatingNav() {
+  return (
+    <MetaballNavbar
+      defaultAccent="cobalt"
+      onSelect={(id) => console.log("Route", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "items", type: "MetaballNavItem[]", defaultValue: "4 routes", description: "Navigation pills fused into a flat bar via real-time WebGL GLSL smin metaball SDF." },
+      { name: "defaultAccent", type: '"cobalt" | "emerald" | "coral"', defaultValue: '"cobalt"', description: "Hovered detached pill accent color that bleeds smoothly across the jelly bridge." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays soft liquid-droplet audio pop on detach and re-fuse." },
+    ],
+  },
+  "jelly-dropdown": {
+    code: `"use client";
+
+import JellyDropdown from "@/components/fade-ui/jelly-dropdown/jelly-dropdown";
+
+export function StatusPicker() {
+  return <JellyDropdown defaultValue="review" soundEnabled />;
+}`,
+    usageCode: `import JellyDropdown from "@/components/fade-ui/jelly-dropdown/jelly-dropdown";
+
+export function ProjectStatus() {
+  return (
+    <JellyDropdown
+      defaultValue="active"
+      defaultOpen={false}
+      onChange={(id) => console.log("Status", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "options", type: "JellyStatusOption[]", defaultValue: "5 statuses", description: "Selectable status entries rendered inside the WebGL liquid menu surface." },
+      { name: "defaultValue", type: "string", defaultValue: '"review"', description: "Initially active status ID." },
+      { name: "defaultOpen", type: "boolean", defaultValue: "false", description: "Controls whether the liquid jelly menu starts open." },
+    ],
+  },
+  "roller-select": {
+    code: `"use client";
+
+import RollerSelect from "@/components/fade-ui/roller-select/roller-select";
+
+export function RegionSelect() {
+  return <RollerSelect defaultValue="tyo" soundEnabled />;
+}`,
+    usageCode: `import RollerSelect from "@/components/fade-ui/roller-select/roller-select";
+
+export function TimezoneDropdown() {
+  return (
+    <RollerSelect
+      defaultValue="sf"
+      defaultOpen={false}
+      onChange={(id) => console.log("Region", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "options", type: "RollerSelectOption[]", defaultValue: "8 regions", description: "Options arranged on the 3D curved cylindrical roller drum." },
+      { name: "defaultValue", type: "string", defaultValue: '"tyo"', description: "Initially centered option ID." },
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Controls whether the inline 3D roller starts expanded." },
+    ],
+  },
+  "morph-submenu": {
+    code: `"use client";
+
+import MorphSubmenu from "@/components/fade-ui/morph-submenu/morph-submenu";
+
+export function FileActions() {
+  return <MorphSubmenu soundEnabled fadeEnabled />;
+}`,
+    usageCode: `import MorphSubmenu from "@/components/fade-ui/morph-submenu/morph-submenu";
+
+export function DocumentMenu() {
+  return <MorphSubmenu defaultOpen={false} fadeEnabled />;
+}`,
+    props: [
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Controls whether the Apple frosted glass dropdown starts open." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays soft tactile clicks on sub-menu morph and actions." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Triggers HiDPI Fade pixel dispersion when deleting the file." },
+    ],
+  },
+  "x-profile-card": {
+    code: `"use client";
+
+import XProfileCard from "@/components/fade-ui/x-profile-card/x-profile-card";
+
+export function CreatorCard() {
+  return (
+    <XProfileCard
+      name="VIKAS YADAV"
+      handle="VikasYadav1518"
+      following={83}
+      followers={89}
+      verified
+    />
+  );
+}`,
+    usageCode: `import XProfileCard from "@/components/fade-ui/x-profile-card/x-profile-card";
+
+export function SocialEmbed() {
+  return (
+    <XProfileCard
+      name="VIKAS YADAV"
+      handle="VikasYadav1518"
+      avatar="/images/x-profile/avatar.webp"
+      banner="/images/x-profile/banner.webp"
+    />
+  );
+}`,
+    props: [
+      { name: "name", type: "string", defaultValue: '"VIKAS YADAV"', description: "Display name rendered beside the scalloped verified badge." },
+      { name: "handle", type: "string", defaultValue: '"VikasYadav1518"', description: "X username (without leading @) used for the handle and profile URL." },
+      { name: "avatar", type: "string", defaultValue: '"/images/x-profile/avatar.webp"', description: "Circular profile image URL." },
+      { name: "banner", type: "string", defaultValue: '"/images/x-profile/banner.webp"', description: "Header banner image with subtle 3D parallax tilt." },
+      { name: "following", type: "number", defaultValue: "83", description: "Following count." },
+      { name: "followers", type: "number", defaultValue: "89", description: "Base follower count (rolls smoothly +1 when Follow is toggled)." },
+      { name: "verified", type: "boolean", defaultValue: "true", description: "Shows the scalloped blue verified badge." },
+    ],
+  },
+  "x-tweet-card": {
+    code: `"use client";
+
+import XTweetCard from "@/components/fade-ui/x-tweet-card/x-tweet-card";
+
+export function FeaturedPost() {
+  return (
+    <XTweetCard
+      name="VIKAS YADAV"
+      handle="VikasYadav1518"
+      content="I build interfaces to impress myself."
+    />
+  );
+}`,
+    usageCode: `import XTweetCard from "@/components/fade-ui/x-tweet-card/x-tweet-card";
+
+export function SocialProof() {
+  return (
+    <XTweetCard
+      name="VIKAS YADAV"
+      handle="VikasYadav1518"
+      content="I build interfaces to impress myself."
+      likes={1842}
+      reposts={142}
+    />
+  );
+}`,
+    props: [
+      { name: "name", type: "string", defaultValue: '"VIKAS YADAV"', description: "Author display name." },
+      { name: "handle", type: "string", defaultValue: '"VikasYadav1518"', description: "Author handle (without leading @)." },
+      { name: "content", type: "string", defaultValue: '"I build interfaces..."', description: "Main tweet text body." },
+      { name: "reposts", type: "number", defaultValue: "142", description: "Base repost count (rolls live when toggled)." },
+      { name: "likes", type: "number", defaultValue: "1842", description: "Base like count (rolls live with micro-dot heart burst)." },
+    ],
+  },
+  "social-proof-wall": {
+    code: `"use client";
+
+import SocialProofWall from "@/components/fade-ui/social-proof-wall/social-proof-wall";
+
+export function TestimonialsSection() {
+  return <SocialProofWall soundEnabled />;
+}`,
+    usageCode: `import SocialProofWall from "@/components/fade-ui/social-proof-wall/social-proof-wall";
+
+export function FounderWall() {
+  return <SocialProofWall soundEnabled />;
+}`,
+    props: [
+      { name: "items", type: "SocialEndorsement[]", defaultValue: "6 verified notes", description: "X-style endorsements rendered in an optical focus spotlight grid." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays soft tactile clicks on filter change, card focus, and like." },
     ],
   },
 };

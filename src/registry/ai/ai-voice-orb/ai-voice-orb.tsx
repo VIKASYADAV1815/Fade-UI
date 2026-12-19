@@ -458,6 +458,7 @@ export default function AiVoiceOrb({
   const micCtxRef = useRef<AudioContext | null>(null);
 
   const [isDark, setIsDark] = useState(false);
+  const [isNarrow, setIsNarrow] = useState(false);
   const [phase, setPhase] = useState<VoiceOrbPhase>("idle");
   const [usingRealMic, setUsingRealMic] = useState(false);
   const [scenarioIdx, setScenarioIdx] = useState(0);
@@ -533,12 +534,26 @@ export default function AiVoiceOrb({
     return () => obs.disconnect();
   }, []);
 
-  // 60fps Phase-Integrated Iridescent WebGL Orb Loop
+  // Track container width so sm/mobile device frames respond cleanly
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const sync = () => {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) setIsNarrow(w < 420);
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // 60fps Phase-Integrated Iridescent WebGL Orb Loop (resizes cleanly on sm devices)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const sizeCss = compact ? 118 : 164;
+    const sizeCss = compact ? 108 : isNarrow ? 124 : 160;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pxW = Math.round(sizeCss * dpr);
     const pxH = Math.round(sizeCss * dpr);
@@ -654,7 +669,7 @@ export default function AiVoiceOrb({
       cancelAnimationFrame(raf);
       glRenderer?.destroy();
     };
-  }, [compact]);
+  }, [compact, isNarrow]);
 
   const tryAttachMic = useCallback(async () => {
     if (
@@ -811,14 +826,18 @@ export default function AiVoiceOrb({
           : "Tap orb to talk";
 
   return (
-    /* Frameless, top-pinned voice assistant presence — responsive on sm screens */
+    /* Frameless, top-pinned voice assistant presence — container-responsive on sm screens */
     <div
       ref={rootRef}
-      className={`relative flex w-full max-w-full flex-col items-center justify-between overflow-x-clip px-2 select-none sm:px-0 ${
-        compact ? "py-1" : "min-h-[320px] py-2 sm:min-h-[396px]"
+      className={`relative flex w-full max-w-full flex-col items-center justify-between overflow-x-clip select-none ${
+        compact
+          ? "py-1"
+          : isNarrow
+            ? "min-h-[300px] px-3 py-2"
+            : "min-h-[388px] px-2 py-2"
       } ${className}`}
     >
-      {/* 1. Razor-Crisp Iridescent Obsidian-Glass WebGL Voice Orb */}
+      {/* 1. Razor-Crisp Iridescent Obsidian-Glass WebGL Voice Orb (Zero Outer Circle Ring) */}
       <div className="relative flex flex-col items-center">
         <motion.button
           type="button"
@@ -834,20 +853,15 @@ export default function AiVoiceOrb({
             if (phase === "idle") runVoiceTurn(undefined, false);
             else handleStopOrInterrupt();
           }}
-          className="relative grid cursor-pointer place-items-center rounded-full focus-visible:outline-none"
+          className="relative grid cursor-pointer place-items-center bg-transparent focus-visible:outline-none"
         >
           <canvas
             ref={canvasRef}
             style={{
-              filter: isDark
-                ? undefined
-                : "drop-shadow(0 10px 22px rgba(15, 20, 42, 0.12))",
+              width: compact ? 108 : isNarrow ? 124 : 160,
+              height: compact ? 108 : isNarrow ? 124 : 160,
             }}
-            className={
-              compact
-                ? "block size-[104px] rounded-full sm:size-[118px]"
-                : "block size-[132px] rounded-full sm:size-[164px]"
-            }
+            className="block"
           />
         </motion.button>
 

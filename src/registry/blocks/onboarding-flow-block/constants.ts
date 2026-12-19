@@ -144,8 +144,8 @@ export const AVATAR_TINTS = [
 export const INITIAL_TEAM: TeamInvite[] = [
   {
     id: "inv-1",
-    name: "Aarav Mehta",
-    email: "aarav@northstar.dev",
+    name: "Rohan Kapoor",
+    email: "rohan@northstar.dev",
     role: "Admin",
     initials: "AM",
     tint: "#2563eb",

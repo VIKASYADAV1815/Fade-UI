@@ -85,12 +85,12 @@ export default function RoleAccessCard({
           <div className="flex min-w-0 items-center gap-2.5">
             <img
               src="https://i.postimg.cc/3xgQH76g/Whats-App-Image-2026-02-19-at-8-23-43-PM.jpg"
-              alt="Aarav Mehta"
+              alt="Rohan Kapoor"
               className="size-7 shrink-0 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.1]"
             />
             <div className="min-w-0">
               <div className="truncate text-[12px] font-medium tracking-[-0.012em] text-foreground">
-                Aarav Mehta
+                Rohan Kapoor
               </div>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div

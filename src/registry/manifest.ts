@@ -2900,6 +2900,425 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
       "src/registry/charts/particle-wave-chart/particle-wave-chart.tsx",
     ],
   },
+  {
+    slug: "multi-select-combobox",
+    name: "Multi-Select Combobox",
+    summary:
+      "Clean minimal Shadcn-styled searchable multi-select dropdown with blur-fade chip entry, keyboard arrow & Backspace support, feathered scroll list with gliding active highlight, and real HiDPI Fade pixel dispersion whenever chips are dismissed or cleared.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/multi-select-combobox",
+    mcpPrompt:
+      "Install Fade UI's Multi-Select Combobox: clean minimal Shadcn searchable token dropdown with gliding highlight, keyboard support, blur-fade chips, and HiDPI Fade pixel dispersion on remove.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/multi-select-combobox/multi-select-combobox.tsx",
+    ],
+  },
+  {
+    slug: "action-popover-menu",
+    name: "Morphing Action Menu",
+    summary:
+      "Minimal Shadcn-styled dropdown menu featuring a gliding shared-layout hover pill, zero-modal inline morphing sub-menus (Move to, Share), keyboard shortcut hints, and an inline destructive Delete confirmation that dissolves via HiDPI Fade pixel dispersion with instant Undo.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/action-popover-menu",
+    mcpPrompt:
+      "Install Fade UI's Morphing Action Menu: minimal Shadcn dropdown menu with gliding active highlight, inline morphing Move/Share sub-menus, and inline Delete confirmation with HiDPI Fade pixel dispersion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/action-popover-menu/action-popover-menu.tsx",
+    ],
+  },
+  {
+    slug: "precision-accordion",
+    name: "Fade Accordion",
+    summary:
+      "Clean minimal Shadcn disclosure accordion pairing smooth zero-jerk CSS grid interpolation and a rotating +/− micro-icon with phrase-staggered blur-fade coalescence on open and subtle HiDPI Fade pixel dispersion on close.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/precision-accordion",
+    mcpPrompt:
+      "Install Fade UI's Fade Accordion: minimal Shadcn disclosure list with zero-jerk CSS grid reveal, rotating +/- icon, phrase blur-fade coalescence, and subtle Fade pixel dispersion on close.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/components/precision-accordion/precision-accordion.tsx",
+    ],
+  },
+  {
+    slug: "fade-dialog",
+    name: "Fade Dialog",
+    summary:
+      "Clean minimal Shadcn modal dialog with double-bezel restraint, blur-fade entrance coalescence, cover tone swatches, gliding Private/Shared visibility switcher, Esc support, and HiDPI Fade pixel dispersion on dismiss.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/fade-dialog",
+    mcpPrompt:
+      "Install Fade UI's Fade Dialog: minimal Shadcn collection modal with smooth blur-fade entrance, color swatches, segmented visibility control, and HiDPI Fade pixel dispersion on close.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/fade-dialog/fade-dialog.tsx",
+    ],
+  },
+  {
+    slug: "inline-editable-field",
+    name: "Inline Editable Card",
+    summary:
+      "Notion & Linear inspired click-to-edit document card with zero layout shift between resting typography and active minimal Shadcn inputs, Enter save / Esc cancel, live blur-fade Saved pill, and Fade pixel dispersion when clearing notes.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/inline-editable-field",
+    mcpPrompt:
+      "Install Fade UI's Inline Editable Card: zero-layout-shift click-to-edit title, subtitle, and notes with Enter/Esc keyboard workflow, blur-fade Saved badge, and Fade dispersion clear.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/inline-editable-field/inline-editable-field.tsx",
+    ],
+  },
+  {
+    slug: "slide-over-sheet",
+    name: "Slide-Over Sheet Drawer",
+    summary:
+      "Full-bleed borderless Apple frosted glass slide-over drawer with pure GPU-accelerated glide, floating item tiles, live quantity steppers, vertical rolling fade subtotal readout, Esc/backdrop dismiss, and HiDPI Fade pixel dispersion on item removal.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/slide-over-sheet",
+    mcpPrompt:
+      "Install Fade UI's Slide-Over Sheet Drawer: full-bleed Apple frosted glass cart/inspector drawer with pure GPU glide, rolling fade subtotal, and HiDPI Fade pixel dispersion on item removal.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/slide-over-sheet/slide-over-sheet.tsx",
+    ],
+  },
+  {
+    slug: "hover-profile-card",
+    name: "Hover Profile Card",
+    summary:
+      "Clean minimal Shadcn hover preview card triggered from inline mention pills with smooth blur-fade coalescence, subtle double-bezel depth, location & works telemetry, and an interactive Follow/Following toggle.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/hover-profile-card",
+    mcpPrompt:
+      "Install Fade UI's Hover Profile Card: minimal Shadcn hover preview card with blur-fade transitions, inline trigger pills, and tactile Follow toggle.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/hover-profile-card/hover-profile-card.tsx",
+    ],
+  },
+  {
+    slug: "radio-choice-cards",
+    name: "Radio Choice Cards",
+    summary:
+      "Minimal Shadcn selectable radio card group featuring a gliding shared-layout active card surface, spring-animated radio indicator dot, ETA tags, and a live vertical rolling fade order total readout.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/radio-choice-cards",
+    mcpPrompt:
+      "Install Fade UI's Radio Choice Cards: clean minimal Shadcn radio group with gliding active card elevation, spring radio dot, and rolling fade order total.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/radio-choice-cards/radio-choice-cards.tsx",
+    ],
+  },
+  {
+    slug: "precision-pagination",
+    name: "Precision Pagination",
+    summary:
+      "Minimal Shadcn pagination bar paired with a live catalog sheet featuring a gliding active page pill, directional blur-fade page transitions, and a vertical rolling fade page counter.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/precision-pagination",
+    mcpPrompt:
+      "Install Fade UI's Precision Pagination: minimal Shadcn pagination strip with gliding active pill, directional blur-fade page content swap, and rolling page odometer.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/precision-pagination/precision-pagination.tsx",
+    ],
+  },
+  {
+    slug: "filter-bar",
+    name: "Precision Filter Bar",
+    summary:
+      "Double-Boxed Architectural SaaS search and composable filter bar with an anchored category & status popover, gliding hover selection, HiDPI Fade pixel dispersion when dismissing filter chips, and in-place blur-fade catalog filtering.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/filter-bar",
+    mcpPrompt:
+      "Install Fade UI's Precision Filter Bar: Double-Boxed SaaS search + composable filter popover with gliding highlight, Fade pixel dispersion chips, and blur-fade live filtering.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/filter-bar/filter-bar.tsx",
+    ],
+  },
+  {
+    slug: "contextual-tooltip",
+    name: "Gliding Tooltip Group",
+    summary:
+      "Borderless Apple frosted glass toolbar with a single persistent shared-geometry tooltip that glides smoothly across icons with spring x-tracking, blur-fade shortcut crossfades, Top/Bottom placement toggle, and live reactive typography preview.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/contextual-tooltip",
+    mcpPrompt:
+      "Install Fade UI's Gliding Tooltip Group: Apple frosted glass toolbar with zero-flicker spring-tracking tooltip, blur-fade shortcut labels, and Top/Bottom placement control.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/contextual-tooltip/contextual-tooltip.tsx",
+    ],
+  },
+  {
+    slug: "confirmation-popover",
+    name: "Inline Confirm Popover",
+    summary:
+      "Double-Boxed Architectural SaaS workspace list with lightweight anchored Delete & Archive confirm popovers, directional carets, Esc/click-outside dismiss, HiDPI Fade pixel dispersion on confirmation, and a clean inline Undo tray.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/confirmation-popover",
+    mcpPrompt:
+      "Install Fade UI's Inline Confirm Popover: lightweight anchored confirmation popover for destructive and archive actions with Fade pixel dispersion and instant inline Undo.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/confirmation-popover/confirmation-popover.tsx",
+    ],
+  },
+  {
+    slug: "ios-wheel-picker",
+    name: "3D Curved Wheel Picker",
+    summary:
+      "Frameless Apple-inspired 3D curved cylindrical Date & Time wheel picker with full month drums, soft pill center selection lens, true inertial pointer drag, mouse-wheel flicking, tap-to-center roll, auto-clamped month lengths, and authentic mechanical Web Audio detent clicks.",
+    pillar: "components",
+    domains: ["hardware", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ios-wheel-picker",
+    mcpPrompt:
+      "Install Fade UI's 3D Curved Wheel Picker: frameless Apple-style cylindrical 3D date and time drum picker with inertial physics, wheel scroll, and mechanical detent ticks.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/components/ios-wheel-picker/ios-wheel-picker.tsx",
+    ],
+  },
+  {
+    slug: "particle-button",
+    name: "Metallic Micro-Dot Button",
+    summary:
+      "Machined metallic CTA and utility buttons in Graphite, Brushed Titanium, and Anodized finishes filled with center-glowing luminous white circular micro-dots that feather softly toward the corners, ripple under your pointer, and smoothly morph geometry on click.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/particle-button",
+    mcpPrompt:
+      "Install Fade UI's Metallic Micro-Dot Button: machined Graphite, Titanium, and Anodized metallic buttons with center-faded luminous white micro-dots and smooth layout-morphing click states.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/particle-button/particle-button.tsx",
+    ],
+  },
+  {
+    slug: "morphing-surface",
+    name: "Smooth Morphing Metallic Dock",
+    summary:
+      "Brushed metallic shared-geometry action dock with center-faded luminous white micro-dots where Share, Feedback, and Invite buttons seamlessly morph into complete interactive cards, fold into confirmation pills, and glide smoothly back without layout cuts.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/morphing-surface",
+    mcpPrompt:
+      "Install Fade UI's Smooth Morphing Metallic Dock: machined metallic Share, Feedback, and Invite triggers that seamlessly morph via shared spring geometry into interactive sheets and confirmation pills.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/morphing-surface/morphing-surface.tsx",
+    ],
+  },
+  {
+    slug: "metaball-navbar",
+    name: "Liquid Detach Navbar",
+    summary:
+      "Frameless navigation bar driven by a real-time WebGL GLSL polynomial smooth-minimum (smin) SDF metaball shader — hovering or clicking any route physically pinches that pill off the fused ink bar with an organic liquid neck, smooth color bleed, crisp 4K SDF edges, and droplet Web Audio.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/metaball-navbar",
+    mcpPrompt:
+      "Install Fade UI's Liquid Detach Navbar: WebGL GLSL smin SDF metaball navigation bar where hovered and active pills physically detach and re-fuse with color-bleeding liquid bridges.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/components/metaball-navbar/metaball-navbar.tsx",
+      "src/registry/components/metaball-navbar/metaball-shader.ts",
+    ],
+  },
+  {
+    slug: "jelly-dropdown",
+    name: "Liquid Jelly Drip Dropdown",
+    summary:
+      "WebGL GLSL vertical polynomial smin metaball dropdown where clicking the status pill stretches a glossy concave liquid neck downward, bleeds status color across the bridge, snaps into a crisp 4K menu card, and smoothly melts back up on selection.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/jelly-dropdown",
+    mcpPrompt:
+      "Install Fade UI's Liquid Jelly Drip Dropdown: WebGL GLSL vertical metaball dropdown with concave liquid drip bridge, color bleed, gliding row highlight, and droplet Web Audio.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/jelly-dropdown/jelly-dropdown.tsx",
+    ],
+  },
+  {
+    slug: "roller-select",
+    name: "3D Curved Roller Select",
+    summary:
+      "Borderless Apple frosted glass select trigger that smoothly expands inline into a compact 3D curved cylindrical wheel drum with inertial drag, normalized mouse-wheel scrolling, tap-to-confirm, and authentic 5kHz mechanical Apple detent clicks.",
+    pillar: "components",
+    domains: ["hardware", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/roller-select",
+    mcpPrompt:
+      "Install Fade UI's 3D Curved Roller Select: Apple frosted glass inline select dropdown that expands into a 3D cylindrical drum with inertial scroll and 5kHz mechanical ticks.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/roller-select/roller-select.tsx",
+    ],
+  },
+  {
+    slug: "morph-submenu",
+    name: "Morphing Sub-Menu Dropdown",
+    summary:
+      "Borderless Apple frosted glass contextual dropdown with smooth in-place height-morphing sub-panels (Rename, Export, Appearance), directional blur-fade view swaps, gliding row highlights, and HiDPI Fade pixel dispersion on destructive removal.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/morph-submenu",
+    mcpPrompt:
+      "Install Fade UI's Morphing Sub-Menu Dropdown: borderless Apple glass dropdown with in-place morphing sub-menus, directional blur-fade swaps, and Fade dispersion delete.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/morph-submenu/morph-submenu.tsx",
+    ],
+  },
+  {
+    slug: "x-profile-card",
+    name: "X Profile Share Card",
+    summary:
+      "Compact X-style shareable social profile card featuring a scenic parallax banner, cutout avatar ring, authentic scalloped blue verified badge, damped 3D spring tilt with optical glare sheen, live rolling follower odometer on Follow toggle, and 1-click copyable x.com URL.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/x-profile-card",
+    mcpPrompt:
+      "Install Fade UI's X Profile Share Card: compact shareable X profile card with 3D parallax banner tilt, scalloped verified badge, rolling follower counter, and 1-click copy profile link.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/x-profile-card/x-profile-card.tsx",
+    ],
+  },
+  {
+    slug: "x-tweet-card",
+    name: "X Tweet Embed Card",
+    summary:
+      "Shadowless minimalist X tweet card featuring authentic scalloped verified badge, crisp editorial typography, live rolling fade Repost/Quote/Like counters, spring heart micro-dot burst, bookmark toggle, 1-click copy link, and smooth inline quick reply.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/x-tweet-card",
+    mcpPrompt:
+      "Install Fade UI's X Tweet Embed Card: clean shadowless X post card with rolling odometer metrics, micro-dot heart burst, repost flip, and inline reply drawer.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/x-tweet-card/x-tweet-card.tsx",
+    ],
+  },
+  {
+    slug: "social-proof-wall",
+    name: "Founder Social Proof Wall",
+    summary:
+      "Shadowless X-style founder and designer endorsement grid featuring optical spotlight focus (hovering any quote smoothly blur-fades neighbors), gliding role filter tabs, in-place blur-fade transitions, and live rolling Like counters.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/social-proof-wall",
+    mcpPrompt:
+      "Install Fade UI's Founder Social Proof Wall: shadowless X-style testimonial grid with optical blur-fade focus spotlight, role filter tabs, and rolling like odometers.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/social-proof-wall/social-proof-wall.tsx",
+    ],
+  },
 ];
 
 export function filterRegistry(
