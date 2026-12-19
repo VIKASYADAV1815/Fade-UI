@@ -10,8 +10,8 @@ import {
   drawSvgShadow,
   interpolateThemes,
   type SiriWaveTheme,
-} from "../ios-siri/siriIslandShader";
-import { playSiriWake } from "../ios-siri/audio";
+} from "./siriIslandShader";
+import { playSiriWake } from "./audio";
 import { playSound } from "@/lib/sound";
 
 export type { SiriWaveTheme };
@@ -345,9 +345,9 @@ export function SiriOrb({
         />
       </button>
 
-      {/* Quiet Borderless Dock-Glass Mode + Palette Controls */}
+      {/* Quiet Borderless Dock-Glass Mode + Palette Controls — wraps cleanly on sm screens */}
       {showControls && (
-        <div className="inline-flex items-center gap-2 rounded-[13px] bg-[rgba(226,228,234,0.72)] p-1 backdrop-blur-[76px] backdrop-saturate-[1.65] dark:bg-[rgba(22,22,28,0.84)]">
+        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-[13px] bg-[rgba(226,228,234,0.72)] p-1 backdrop-blur-[76px] backdrop-saturate-[1.65] dark:bg-[rgba(22,22,28,0.84)]">
           <div className="flex items-center gap-0.5">
             {MODE_OPTIONS.map((opt) => {
               const active = opt.id === currentMode;

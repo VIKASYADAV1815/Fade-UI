@@ -106,16 +106,19 @@ const VERT_SRC = `
       float rotX = relX * cos(-openAngle) - relY * sin(-openAngle);
       float rotY = relX * sin(-openAngle) + relY * cos(-openAngle);
 
-      // 1:1 cursor tracking on the peeled portion
-      float followX = pullRight * 0.58 * s;
-      float followY = -pullDown * 0.48 * s;
+      // 1:1 cursor tracking + organic silk/paper edge wave flutter on the peeled flap!
+      float followX = pullRight * 0.60 * s;
+      float followY = -pullDown * 0.50 * s;
+      float paperFlutter = sin(s * 5.8 + dxNorm * 2.4) * peelMask * (0.014 + pullMag * 0.016);
 
       float targetX = seamX + rotX + followX;
       float targetY = (tearFront - 0.5) * 2.0 + rotY - arcDrop + followY;
 
       x = mix(x, targetX, peelMask);
       y = mix(y, targetY, peelMask);
-      z += arcLift + peelMask * min(0.14, pullMag * 0.08);
+      // Subtle inviting micro-curl at the top-right paper edge even before tearing
+      float restCornerLift = smoothstep(0.65, 1.0, uv.y) * dxNorm * dxNorm * 0.012 * (1.0 - uTear);
+      z += arcLift + paperFlutter + restCornerLift + peelMask * min(0.16, pullMag * 0.09);
 
       // Post-tear momentum carry along cursor release vector
       if (uDetach > 0.001) {
@@ -233,25 +236,26 @@ const FRAG_SRC = `
 
     float tearFront = 1.0 - uTear;
     float isUnzipped = step(tearFront, vUv.y);
-    float fiberJagged = (noise1(vUv.y * 96.0) * 0.65 + noise1(vUv.y * 230.0) * 0.35 - 0.5) * 0.009 * isUnzipped;
+    // Richer organic cotton-rag fibrous torn deckle edge
+    float fiberJagged = (noise1(vUv.y * 88.0) * 0.55 + noise1(vUv.y * 210.0) * 0.30 + noise1(vUv.y * 420.0) * 0.15 - 0.5) * 0.014 * isUnzipped;
 
     float alpha = 1.0 - smoothstep(-0.004, 0.005, dCard);
     alpha *= smoothstep(-0.004, 0.005, dNotches);
     alpha *= smoothstep(-0.002, 0.003, pinholeDist);
 
     float distFromSeam = abs(vUv.x - ${SEAM_U.toFixed(3)});
-    if (isUnzipped > 0.5 && distFromSeam < 0.01) {
+    if (isUnzipped > 0.5 && distFromSeam < 0.014) {
       float deckleEdge = (vSide < 0.5)
         ? (${SEAM_U.toFixed(3)} + fiberJagged - vUv.x)
         : (vUv.x - (${SEAM_U.toFixed(3)} + fiberJagged));
-      alpha *= smoothstep(-0.001, 0.003, deckleEdge);
+      alpha *= smoothstep(-0.001, 0.0035, deckleEdge);
     }
 
     if (alpha < 0.01) discard;
 
     if (uShadowPass > 0.5) {
       float fadeDetach = 1.0 - smoothstep(0.25, 0.95, uDetach) * vSide;
-      float softShadow = (uIsDark > 0.5 ? 0.38 : 0.11) * (1.0 - min(0.55, vLift * 1.1));
+      float softShadow = (uIsDark > 0.5 ? 0.38 : 0.10) * (1.0 - min(0.55, vLift * 1.1));
       float edgeFeather = 1.0 - smoothstep(-0.05, 0.01, dCard);
       gl_FragColor = vec4(0.0, 0.0, 0.0, alpha * softShadow * (0.55 + 0.45 * edgeFeather) * fadeDetach);
       return;
@@ -263,41 +267,35 @@ const FRAG_SRC = `
     vec4 tex = texture2D(uTex, vec2(vUv.x, 1.0 - vUv.y));
     vec3 col = tex.rgb;
 
-    // Fine cotton cardstock micro-grain (kept whisper-subtle so small typography stays razor sharp)
-    float grain = (hash21(floor(vUv * vec2(720.0, 340.0))) - 0.5) * (uIsDark > 0.5 ? 0.014 : 0.01);
-    col += grain;
+    // Tactile 320gsm cotton paper micro-grain + subtle horizontal paper-mill felt weave
+    float fineGrain = (hash21(floor(vUv * vec2(680.0, 320.0))) - 0.5) * (uIsDark > 0.5 ? 0.016 : 0.022);
+    float feltWeave = (noise1(vUv.y * 190.0 + vUv.x * 12.0) - 0.5) * (uIsDark > 0.5 ? 0.008 : 0.014);
+    col += fineGrain + feltWeave;
 
-    // Calibrated studio lighting: crisp archival paper in Light Mode, rich brushed titanium in Dark Mode
+    // Smooth wrap-diffuse paper lighting (creamy silk/paper curve shading — zero harsh gray bands!)
     vec3 N = normalize(vNormal);
-    vec3 L1 = normalize(vec3(-0.28, 0.46, 0.92));
-    vec3 L2 = normalize(vec3(0.62, -0.22, 0.65));
+    vec3 L1 = normalize(vec3(-0.26, 0.44, 0.86));
+    vec3 L2 = normalize(vec3(0.58, -0.20, 0.72));
     vec3 V = vec3(0.0, 0.0, 1.0);
 
-    float diff1 = max(dot(N, L1), 0.0);
-    float diff2 = max(dot(N, L2), 0.0);
+    float wrap1 = clamp((dot(N, L1) + 0.58) / 1.58, 0.0, 1.0);
+    float wrap2 = clamp((dot(N, L2) + 0.50) / 1.50, 0.0, 1.0);
 
     float shade = uIsDark > 0.5
-      ? (0.76 + diff1 * 0.30 + diff2 * 0.14)
-      : (0.78 + diff1 * 0.24 + diff2 * 0.06);
-    shade -= vCrease * (uIsDark > 0.5 ? 0.14 : 0.14) * vSide;
+      ? (0.74 + wrap1 * 0.28 + wrap2 * 0.10)
+      : (0.82 + wrap1 * 0.19 + wrap2 * 0.05);
+    shade -= vCrease * (uIsDark > 0.5 ? 0.11 : 0.095) * vSide;
     col *= shade;
 
-    // Anisotropic brushed titanium diagonal specular sheen in Dark Mode + crisp bend crest gleam
-    vec3 H = normalize(L1 + V);
-    if (uIsDark > 0.5) {
-      float brushLine = (hash21(vec2(floor(vUv.x * 90.0), floor(vUv.y * 420.0))) - 0.5) * 0.022;
-      float diagBand = exp(-pow((vUv.x * 0.72 + vUv.y * 0.58 - 0.62) * 3.4, 2.0));
-      float rimEdge = smoothstep(-0.028, 0.0, dCard);
-      col += vec3(0.76, 0.80, 0.90) * (diagBand * 0.065 + rimEdge * 0.11) + brushLine;
-    }
+    // Soft cotton fiber grazing sheen along curved paper bend
+    float grazing = pow(clamp(1.0 - abs(N.z), 0.0, 1.0), 1.8);
+    col += vec3(1.0, 0.99, 0.97) * grazing * (uIsDark > 0.5 ? 0.09 : 0.13) * vSide;
 
-    float spec = pow(max(dot(N, H), 0.0), uIsDark > 0.5 ? 18.0 : 28.0) * (uIsDark > 0.5 ? (0.06 + vCrease * 0.48) : vCrease * 0.34);
-    col += vec3(0.95, 0.97, 1.0) * spec * (uIsDark > 0.5 ? 0.52 : 0.55);
-
-    if (isUnzipped > 0.5 && distFromSeam < 0.014) {
-      float rim = smoothstep(0.014, 0.002, distFromSeam);
-      vec3 pulp = uIsDark > 0.5 ? vec3(0.28, 0.29, 0.34) : vec3(0.99, 0.985, 0.97);
-      col = mix(col, pulp, rim * 0.5);
+    // Exposed bright raw cotton paper pulp along the freshly torn jagged deckle seam!
+    if (isUnzipped > 0.5 && distFromSeam < 0.018) {
+      float rim = smoothstep(0.018, 0.002, distFromSeam);
+      vec3 pulp = uIsDark > 0.5 ? vec3(0.34, 0.35, 0.41) : vec3(1.0, 0.995, 0.975);
+      col = mix(col, pulp, rim * 0.72);
     }
 
     float inFoilX = smoothstep(0.025, 0.029, vUv.x) * (1.0 - smoothstep(0.043, 0.047, vUv.x));
@@ -385,11 +383,11 @@ function drawPassCanvas(opts: {
 
   const seamX = Math.round(W * SEAM_U);
 
-  const bgMain = opts.isDark ? "#121318" : "#fbfbfa";
-  const bgStub = opts.isDark ? "#171820" : "#f4f4f1";
-  const inkPrimary = opts.isDark ? "#f2f4f8" : "#141416";
-  const inkMuted = opts.isDark ? "rgba(216,222,235,0.54)" : "rgba(20,20,22,0.52)";
-  const ruleColor = opts.isDark ? "rgba(255,255,255,0.1)" : "rgba(20,20,22,0.09)";
+  const bgMain = opts.isDark ? "#14151b" : "#f9f7f2";
+  const bgStub = opts.isDark ? "#191a22" : "#f1eee6";
+  const inkPrimary = opts.isDark ? "#f2f4f8" : "#161514";
+  const inkMuted = opts.isDark ? "rgba(216,222,235,0.54)" : "rgba(28,25,22,0.52)";
+  const ruleColor = opts.isDark ? "rgba(255,255,255,0.1)" : "rgba(28,25,22,0.11)";
 
   if (opts.isDark) {
     // Brushed Dark Titanium / Anodized Obsidian metallic gradient for main pass
@@ -588,50 +586,91 @@ function drawPassCanvas(opts: {
     ctx.textAlign = "left";
   }
 
-  // === RIGHT TEAR-OFF STUB ===
+  // === RIGHT TEAR-OFF ARCHIVAL COTTON STUB ===
   const stubCenter = seamX + (W - seamX) / 2;
+  const stubLeft = seamX + 32;
+  const stubRight = W - 36;
+  const stubInnerW = stubRight - stubLeft;
 
+  // Subtle recessed perforation shadow right next to the seam on the stub side
+  const seamShade = ctx.createLinearGradient(seamX, 0, seamX + 26, 0);
+  seamShade.addColorStop(
+    0,
+    opts.isDark ? "rgba(0,0,0,0.28)" : "rgba(62,54,44,0.08)"
+  );
+  seamShade.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = seamShade;
+  ctx.fillRect(seamX, 0, 26, H);
+
+  // Top Header: GATE STUB + Sequence No.
   ctx.fillStyle = inkMuted;
-  ctx.font = '500 19px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.textAlign = "center";
-  ctx.fillText("GATE STUB", stubCenter, 78);
+  ctx.font = '500 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.textAlign = "left";
+  ctx.fillText("GATE STUB", stubLeft, 78);
+  ctx.textAlign = "right";
+  ctx.fillText(opts.passId, stubRight, 78);
 
   ctx.fillStyle = ruleColor;
-  ctx.fillRect(seamX + 36, 112, W - seamX - 72, 2);
+  ctx.fillRect(stubLeft, 108, stubInnerW, 2);
 
+  // Clean Vertical Route Stack
+  ctx.textAlign = "left";
   ctx.fillStyle = inkPrimary;
-  ctx.font = '500 42px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText("SFO", stubCenter, 178);
+  ctx.font = '600 40px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText("SFO", stubLeft, 166);
+  ctx.textAlign = "right";
+  ctx.fillText("NRT", stubRight, 166);
 
+  // Crisp route arrow & duration line between SFO and NRT
   ctx.fillStyle = opts.accentHex === "#141416" ? inkMuted : opts.accentHex;
+  ctx.textAlign = "center";
   ctx.font = '500 22px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText("↓", stubCenter, 212);
-
-  ctx.fillStyle = inkPrimary;
-  ctx.font = '500 42px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText("NRT", stubCenter, 256);
-
-  ctx.fillStyle = ruleColor;
-  ctx.fillRect(seamX + 36, 282, W - seamX - 72, 2);
+  ctx.fillText("→", stubCenter, 161);
 
   ctx.fillStyle = inkMuted;
-  ctx.font = '500 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText("SEAT · GATE", stubCenter, 322);
+  ctx.textAlign = "left";
+  ctx.font = '400 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText("FLIGHT FD 408 · 14:30", stubLeft, 202);
+
+  ctx.fillStyle = ruleColor;
+  ctx.fillRect(stubLeft, 232, stubInnerW, 2);
+
+  // 2-Column Seat / Gate Telemetry
+  ctx.fillStyle = inkMuted;
+  ctx.font = '500 16px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.textAlign = "left";
+  ctx.fillText("SEAT", stubLeft, 270);
+  ctx.textAlign = "right";
+  ctx.fillText("GATE", stubRight, 270);
 
   ctx.fillStyle = inkPrimary;
-  ctx.font = '500 30px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText("02A · B14", stubCenter, 360);
+  ctx.font = '600 32px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.textAlign = "left";
+  ctx.fillText("02A", stubLeft, 310);
+  ctx.textAlign = "right";
+  ctx.fillText("B14", stubRight, 310);
 
-  ctx.fillStyle = opts.isDark ? "rgba(255,255,255,0.18)" : "rgba(20,20,22,0.18)";
-  for (let g = 0; g < 4; g++) {
-    ctx.beginPath();
-    ctx.roundRect(stubCenter - 38, 404 + g * 12, 76, 4, 2);
-    ctx.fill();
+  // Authentic Mini Boarding Stub Barcode (replaces plain grey lines!)
+  const stubBarPattern = [
+    2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1,
+    1, 2, 1, 2,
+  ];
+  let sbx = stubLeft;
+  ctx.fillStyle = opts.isDark ? "rgba(242,244,248,0.72)" : "rgba(22,21,20,0.78)";
+  for (let i = 0; i < stubBarPattern.length; i++) {
+    const bw = stubBarPattern[i] * 3.4;
+    if (sbx + bw > stubRight) break;
+    if (i % 2 === 0) {
+      ctx.fillRect(sbx, 352, bw, 66);
+    }
+    sbx += bw + 2.4;
   }
 
+  // Quiet bottom peel cue with delicate downward chevron
   ctx.fillStyle = inkMuted;
-  ctx.font = '500 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText("PULL TO TEAR ↓", stubCenter, 488);
+  ctx.textAlign = "center";
+  ctx.font = '500 16px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText("PEEL DOWN TO TEAR ↓", stubCenter, 482);
   ctx.textAlign = "left";
 
   return c;

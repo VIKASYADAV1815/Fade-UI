@@ -811,11 +811,11 @@ export default function AiVoiceOrb({
           : "Tap orb to talk";
 
   return (
-    /* Frameless, top-pinned voice assistant presence */
+    /* Frameless, top-pinned voice assistant presence — responsive on sm screens */
     <div
       ref={rootRef}
-      className={`relative flex w-full flex-col items-center justify-between select-none ${
-        compact ? "py-1" : "min-h-[396px] py-2"
+      className={`relative flex w-full max-w-full flex-col items-center justify-between overflow-x-clip px-2 select-none sm:px-0 ${
+        compact ? "py-1" : "min-h-[320px] py-2 sm:min-h-[396px]"
       } ${className}`}
     >
       {/* 1. Razor-Crisp Iridescent Obsidian-Glass WebGL Voice Orb */}
@@ -839,13 +839,15 @@ export default function AiVoiceOrb({
           <canvas
             ref={canvasRef}
             style={{
-              width: compact ? 118 : 164,
-              height: compact ? 118 : 164,
               filter: isDark
                 ? undefined
                 : "drop-shadow(0 10px 22px rgba(15, 20, 42, 0.12))",
             }}
-            className="block rounded-full"
+            className={
+              compact
+                ? "block size-[104px] rounded-full sm:size-[118px]"
+                : "block size-[132px] rounded-full sm:size-[164px]"
+            }
           />
         </motion.button>
 
@@ -897,7 +899,7 @@ export default function AiVoiceOrb({
       {!compact && (
         <div
           ref={captionRef}
-          className="my-2.5 flex min-h-[108px] w-full max-w-[476px] flex-col items-center justify-center px-2 text-center"
+          className="my-2.5 flex min-h-[88px] w-full max-w-[476px] flex-col items-center justify-center px-2 text-center sm:min-h-[108px]"
         >
           <AnimatePresence mode="wait" initial={false}>
             {activeScenario && showReply ? (

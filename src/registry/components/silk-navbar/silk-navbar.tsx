@@ -19,14 +19,14 @@ import {
   triggerClothImpulse,
   triggerClothUnfurl,
   type SilkCloth3D,
-} from "../silk-select/cloth-sheet";
-import { WebGLSilkRenderer } from "../silk-select/webgl-cloth";
+} from "./cloth-sheet";
+import { WebGLSilkRenderer } from "./webgl-cloth";
 import {
   playSilkFold,
   playSilkSelect,
   playSilkTick,
   playSilkUnfurl,
-} from "../silk-select/audio";
+} from "./audio";
 import {
   DEFAULT_SILK_NAV_SECTIONS,
   MEGA_CARD_H,

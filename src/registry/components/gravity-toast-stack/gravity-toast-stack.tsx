@@ -352,7 +352,7 @@ export default function GravityToastStack({
                   if (Math.abs(info.offset.x) > 76) removeToast(toast.id);
                 }}
                 style={{ position: "absolute", bottom: 0 }}
-                className="flex w-full cursor-grab items-center gap-2.5 overflow-hidden rounded-[11px] border border-black/[0.08] bg-white px-2.5 py-2 shadow-[0_8px_22px_-10px_rgba(15,23,42,0.14),0_1px_2px_rgba(15,23,42,0.04)] active:cursor-grabbing dark:border-transparent dark:bg-[#141416] dark:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.75)]"
+                className="flex w-full cursor-grab items-center gap-3 overflow-hidden rounded-[20px] bg-[#16161c]/92 px-3.5 py-2.5 text-white backdrop-blur-2xl backdrop-saturate-[1.6] active:cursor-grabbing dark:bg-[#1e1e26]/94"
               >
                 {/* Specular Sweep */}
                 <motion.div
@@ -373,7 +373,7 @@ export default function GravityToastStack({
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 440, damping: 24 }}
                   className={cn(
-                    "relative z-10 grid size-6 shrink-0 place-items-center rounded-[7px]",
+                    "relative z-10 grid size-7 shrink-0 place-items-center rounded-full",
                     meta.iconBg,
                     meta.iconTone
                   )}
@@ -403,16 +403,16 @@ export default function GravityToastStack({
                               "linear-gradient(110deg, currentColor 30%, rgba(139,92,246,0.95) 50%, currentColor 70%)",
                             backgroundSize: "240% 100%",
                           }}
-                          className="truncate bg-clip-text text-[12px] font-medium leading-tight tracking-[-0.015em] text-foreground/85"
+                          className="truncate bg-clip-text text-[12px] font-medium leading-tight tracking-[-0.015em] text-white/90"
                         >
                           {toast.title}
                         </motion.h4>
                       ) : (
-                        <h4 className="truncate text-[12px] font-medium leading-tight tracking-[-0.015em] text-foreground">
+                        <h4 className="truncate text-[12px] font-medium leading-tight tracking-[-0.015em] text-white">
                           {toast.title}
                         </h4>
                       )}
-                      <p className="mt-[1px] truncate text-[10.5px] leading-tight text-muted-foreground">
+                      <p className="mt-[1px] truncate text-[10.5px] leading-tight text-white/60">
                         {toast.description}
                       </p>
                     </motion.div>
@@ -426,7 +426,7 @@ export default function GravityToastStack({
                       e.stopPropagation();
                       handleUndo(toast.id);
                     }}
-                    className="relative z-10 inline-flex h-5.5 shrink-0 cursor-pointer items-center gap-1 rounded-[6px] bg-black/[0.05] px-2 text-[10px] font-medium text-foreground transition-colors hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
+                    className="relative z-10 inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white/[0.12] px-2.5 text-[10.5px] font-medium text-white transition-colors hover:bg-white/[0.2]"
                   >
                     <RotateCcw className="size-2.5" />
                     <span>Undo</span>
@@ -437,7 +437,7 @@ export default function GravityToastStack({
                   type="button"
                   aria-label="Dismiss"
                   onClick={() => removeToast(toast.id)}
-                  className="relative z-10 grid size-5 shrink-0 cursor-pointer place-items-center rounded-[5px] text-muted-foreground/65 transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.08]"
+                  className="relative z-10 grid size-5.5 shrink-0 cursor-pointer place-items-center rounded-full text-white/55 transition-colors hover:bg-white/[0.12] hover:text-white"
                 >
                   <X className="size-3" />
                 </button>
@@ -453,10 +453,10 @@ export default function GravityToastStack({
         )}
       </div>
 
-      {/* Crisp Architectural Squared Trigger Bar (Zero Capsule Shape) */}
+      {/* Apple Borderless Frosted Dock-Glass Trigger Bar */}
       <div
         onMouseLeave={() => setHoveredDock(null)}
-        className="relative z-40 inline-flex items-center rounded-[9px] border border-black/[0.08] bg-black/[0.035] p-[3px] dark:border-transparent dark:bg-[#141416]"
+        className="relative z-40 inline-flex items-center rounded-[14px] bg-[rgba(226,228,234,0.74)] p-1 backdrop-blur-[76px] backdrop-saturate-[1.65] dark:bg-[rgba(22,22,28,0.84)]"
       >
         {(["success", "loading", "info", "warning", "error"] as const).map(
           (type) => {
@@ -468,13 +468,13 @@ export default function GravityToastStack({
                 type="button"
                 onMouseEnter={() => setHoveredDock(type)}
                 onClick={() => addToast(type)}
-                className="relative inline-flex h-6.5 cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground active:scale-[0.97]"
+                className="relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 text-[11px] font-medium text-zinc-600 transition-colors hover:text-zinc-950 active:scale-[0.97] dark:text-zinc-400 dark:hover:text-zinc-50"
               >
                 {isHot && (
                   <motion.span
                     layoutId={`${dockId}-hover`}
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="pointer-events-none absolute inset-0 rounded-[6px] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] dark:bg-[#222228]"
+                    className="pointer-events-none absolute inset-0 rounded-[10px] bg-white dark:bg-[#2a2a36]"
                   />
                 )}
                 <span

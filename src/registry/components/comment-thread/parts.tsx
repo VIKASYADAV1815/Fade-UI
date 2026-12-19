@@ -216,10 +216,10 @@ export function CommentItem({
                     whileTap={{ scale: 0.88 }}
                     onClick={() => triggerReaction(r.emoji)}
                     className={cn(
-                      "relative inline-flex h-5 cursor-pointer items-center gap-1 rounded-[6px] border px-1.5 text-[10px] font-medium tabular-nums transition-colors",
+                      "relative inline-flex h-5.5 cursor-pointer items-center gap-1 rounded-full px-2 text-[10.5px] font-medium tabular-nums transition-colors",
                       r.reacted
-                        ? "border-[#2563eb]/25 bg-[#2563eb]/[0.08] text-[#2563eb] dark:border-transparent dark:bg-[#3b82f6]/18 dark:text-[#93c5fd]"
-                        : "border-black/[0.065] bg-black/[0.025] text-muted-foreground hover:text-foreground dark:border-transparent dark:bg-white/[0.05]"
+                        ? "bg-[#2563eb]/[0.11] text-[#2563eb] dark:bg-[#3b82f6]/20 dark:text-[#93c5fd]"
+                        : "bg-black/[0.045] text-muted-foreground hover:bg-black/[0.08] hover:text-foreground dark:bg-white/[0.065] dark:hover:bg-white/[0.11]"
                     )}
                   >
                     <AnimatePresence>
@@ -271,7 +271,7 @@ export function CommentItem({
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.85, y: 4 }}
                       transition={{ duration: 0.16, ease: SILK_EASE }}
-                      className="absolute bottom-6 left-0 z-30 flex items-center gap-0.5 rounded-[8px] border border-black/[0.08] bg-white p-0.5 shadow-md dark:border-transparent dark:bg-[#1e1e24]"
+                      className="absolute bottom-6 left-0 z-30 flex items-center gap-0.5 rounded-[10px] bg-[rgba(232,234,240,0.92)] p-1 backdrop-blur-xl dark:bg-[#22222c]"
                     >
                       {QUICK_EMOJIS.map((em) => (
                         <button

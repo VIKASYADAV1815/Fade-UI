@@ -55,7 +55,7 @@ export default function CommentThread({
       reactions: [],
       isFresh: true,
     };
-    setComments((prev) => [next, ...prev]);
+    setComments((prev) => [...prev, next]);
     setDraft("");
     flashInlineStatus("Posted");
 
@@ -149,18 +149,18 @@ export default function CommentThread({
   return (
     <div
       className={cn(
-        "relative mx-auto flex w-full max-w-[400px] flex-col rounded-[15px] border border-black/[0.08] bg-[#f2f2f4] p-[3px] font-sans shadow-[0_1px_2px_rgba(15,23,42,0.03),0_12px_30px_-16px_rgba(15,23,42,0.09)] dark:border-transparent dark:bg-[#0e0e10] dark:shadow-none",
+        "relative mx-auto flex w-full max-w-[412px] flex-col rounded-[19px] bg-[#f4f4f6] p-[5px] font-sans ring-1 ring-black/[0.06] dark:bg-[#0e0e12] dark:ring-0",
         className
       )}
     >
       {/* Top Header Strip with Clean Inline Morphing Status */}
-      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
-        <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-between gap-2 px-3 py-2">
+        <div className="flex items-center gap-2">
           <MessageSquare
-            className="size-3.5 text-muted-foreground"
+            className="size-3.5 text-zinc-500 dark:text-zinc-400"
             strokeWidth={1.85}
           />
-          <h3 className="text-[12px] font-medium tracking-[-0.015em] text-foreground">
+          <h3 className="text-[12.5px] font-semibold tracking-[-0.016em] text-foreground">
             Design feedback
           </h3>
           <AnimatePresence mode="wait" initial={false}>
@@ -171,7 +171,7 @@ export default function CommentThread({
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -3, filter: "blur(2px)" }}
                 transition={{ duration: 0.18 }}
-                className="rounded-[5px] bg-emerald-500/12 px-1.5 py-[0.5px] text-[10px] font-medium text-emerald-600 dark:text-emerald-400"
+                className="rounded-full bg-emerald-500/12 px-2 py-[1px] text-[10px] font-medium text-emerald-600 dark:text-emerald-400"
               >
                 {inlineStatus}
               </motion.span>
@@ -181,7 +181,7 @@ export default function CommentThread({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="rounded-[5px] bg-black/[0.05] px-1.5 py-[0.5px] text-[10px] font-medium text-muted-foreground tabular-nums dark:bg-white/[0.07]"
+                className="rounded-full bg-black/[0.055] px-1.5 py-[1px] text-[10px] font-medium text-muted-foreground tabular-nums dark:bg-white/[0.07]"
               >
                 {totalCount}
               </motion.span>
@@ -199,12 +199,12 @@ export default function CommentThread({
                 setComments(INITIAL_COMMENTS);
                 flashInlineStatus("Restored");
               }}
-              className="grid size-6 cursor-pointer place-items-center rounded-[5px] text-muted-foreground transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.08]"
+              className="grid size-6 cursor-pointer place-items-center rounded-[7px] text-muted-foreground transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.08]"
             >
               <RotateCcw className="size-3" />
             </button>
           )}
-          <div className="relative flex items-center rounded-[6px] bg-black/[0.04] p-0.5 dark:bg-white/[0.06]">
+          <div className="relative flex items-center rounded-[8px] bg-black/[0.045] p-0.5 dark:bg-white/[0.06]">
             {(["latest", "top"] as const).map((tab) => {
               const active = sortBy === tab;
               return (
@@ -216,7 +216,7 @@ export default function CommentThread({
                     if (soundEnabled) playSound("tick");
                   }}
                   className={cn(
-                    "relative h-5 cursor-pointer rounded-[4.5px] px-2 text-[10px] font-medium capitalize transition-colors",
+                    "relative h-5.5 cursor-pointer rounded-[6px] px-2.5 text-[10.5px] font-medium capitalize transition-colors",
                     active
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -225,8 +225,8 @@ export default function CommentThread({
                   {active && (
                     <motion.span
                       layoutId={`${sortId}-sort`}
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      className="pointer-events-none absolute inset-0 rounded-[4.5px] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.07)] dark:bg-[#222228]"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="pointer-events-none absolute inset-0 rounded-[6px] bg-white dark:bg-[#25252f]"
                     />
                   )}
                   <span className="relative z-10">{tab}</span>
@@ -237,13 +237,13 @@ export default function CommentThread({
         </div>
       </div>
 
-      {/* Elevated Inner Discussion Card — overflow-visible so Vapor Dust & Reaction Bursts Never Clip */}
+      {/* Elevated Inner Discussion Card — Double-Bezel Architectural SaaS */}
       <motion.div
         layout
         transition={{ duration: 0.34, ease: SILK_EASE }}
-        className="flex flex-col overflow-visible rounded-[12px] border border-black/[0.065] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_6px_16px_-6px_rgba(15,23,42,0.07)] dark:border-transparent dark:bg-[#141416] dark:shadow-none"
+        className="flex flex-col overflow-visible rounded-[14px] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-black/[0.05] dark:bg-[#16161d] dark:shadow-none dark:ring-0"
       >
-        <div className="space-y-3 p-3.5">
+        <div className="space-y-3.5 p-4">
           <AnimatePresence initial={false}>
             {ordered.map((c) => (
               <CommentItem
@@ -297,7 +297,7 @@ export default function CommentThread({
         </div>
 
         {/* Inline Tactile Composer */}
-        <div className="flex items-center gap-2 rounded-b-[12px] border-t border-black/[0.055] bg-[#fafafa] px-2.5 py-2 dark:border-white/[0.05] dark:bg-[#101013]">
+        <div className="flex items-center gap-2 rounded-b-[14px] border-t border-black/[0.05] bg-[#f8f8fa] px-3 py-2.5 dark:border-transparent dark:bg-[#131318]">
           <img
             src={USER_AVATAR}
             alt="You"
@@ -313,8 +313,8 @@ export default function CommentThread({
                 handlePost();
               }
             }}
-            placeholder="Post a comment to trigger live reply..."
-            className="h-7 flex-1 bg-transparent px-1 text-[11.5px] text-foreground outline-none placeholder:text-muted-foreground/55"
+            placeholder="Write a comment..."
+            className="h-7 flex-1 bg-transparent px-1 text-[12px] text-foreground outline-none placeholder:text-muted-foreground/55"
           />
           <button
             type="button"

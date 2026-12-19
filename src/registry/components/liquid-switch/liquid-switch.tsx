@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { LiquidSwitchRenderer } from "./liquid-switch-shader";
-import { playLiquidToggle } from "./audio";
+import { playGlassPress, playLiquidToggle } from "./audio";
 
 export interface LiquidSwitchProps {
   /** Controlled checked state */
@@ -24,10 +24,11 @@ export interface LiquidSwitchProps {
   className?: string;
 }
 
+// Balanced inner gap around the true circular crystal glass knob
 const DIMS = {
-  sm: { width: 58, height: 30, pad: 3.5 },
-  md: { width: 76, height: 38, pad: 4 },
-  lg: { width: 92, height: 46, pad: 4.5 },
+  sm: { width: 60, height: 32, pad: 4 },
+  md: { width: 78, height: 40, pad: 4.5 },
+  lg: { width: 92, height: 46, pad: 5 },
 };
 
 function useIsDarkMode(): boolean {
@@ -54,7 +55,7 @@ export function LiquidSwitch({
   defaultChecked = false,
   onChange,
   accent = "#22c55e",
-  ariaLabel = "Toggle switch",
+  ariaLabel = "Crystal Glass Switch",
   size = "md",
   disabled = false,
   soundEnabled = true,
@@ -69,9 +70,9 @@ export function LiquidSwitch({
   const [isDragging, setIsDragging] = useState(false);
 
   const { width, height, pad } = DIMS[size];
-  const baseR = height * 0.5 - pad;
-  const leftX = pad + baseR;
-  const rightX = width - pad - baseR;
+  const knobR = height * 0.5 - pad;
+  const leftX = pad + knobR;
+  const rightX = width - pad - knobR;
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<LiquidSwitchRenderer | null>(null);
@@ -84,11 +85,11 @@ export function LiquidSwitch({
   accentRef.current = accent;
 
   const physRef = useRef({
-    mainX: isChecked ? rightX : leftX,
-    mainVel: 0,
-    trailX: isChecked ? rightX : leftX,
-    trailVel: 0,
+    knobX: isChecked ? rightX : leftX,
+    knobVel: 0,
     targetX: isChecked ? rightX : leftX,
+    glassness: 0,
+    targetGlassness: 0,
     progress: isChecked ? 1 : 0,
     targetProgress: isChecked ? 1 : 0,
     dragging: false,
@@ -101,116 +102,77 @@ export function LiquidSwitch({
     startX: 0,
   });
 
-  // Render one frame of the GLSL smooth-minimum liquid droplet metaball
   const renderFrame = useCallback(() => {
     const renderer = rendererRef.current;
     if (!renderer) return;
     const st = physRef.current;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const span = Math.max(1, rightX - leftX);
-    const sep = Math.abs(st.mainX - st.trailX);
-    const stretchNorm = Math.min(1, sep / (span * 0.72));
-
-    // Volume-conserving radius coupling: as the liquid separates into main + trailing drop,
-    // both slightly slim so total liquid volume stays physically balanced!
-    const mainR = baseR * (1.0 - 0.11 * stretchNorm);
-    const trailR = baseR * (0.86 - 0.24 * stretchNorm);
-    // Smooth-minimum surface tension neck radius (creates authentic viscous liquid bridge!)
-    const mergeK = baseR * (0.95 + 0.35 * (1.0 - stretchNorm));
+    // Motion automatically makes the circular knob turn crystal-clear mid-glide!
+    const motionGlass = Math.min(1, Math.abs(st.knobVel) / 140);
+    const liveGlass = Math.max(st.glassness, motionGlass * 0.92);
 
     renderer.render({
       width,
       height,
       dpr,
-      mainX: st.mainX,
-      trailX: st.trailX,
-      mainR,
-      trailR,
-      mergeK,
+      knobX: st.knobX,
+      knobR,
+      glassness: liveGlass,
       progress: st.progress,
+      velX: st.knobVel,
       isDark: isDarkRef.current,
       accent: accentRef.current,
     });
-  }, [width, height, baseR, leftX, rightX]);
+  }, [width, height, knobR]);
 
   const wakeLoop = useCallback(() => {
     if (rafRef.current) return;
     lastTsRef.current = performance.now();
 
     const step = (now: number) => {
-      const dt = Math.min(0.022, Math.max(0.004, (now - lastTsRef.current) / 1000));
+      const dt = Math.min(0.02, Math.max(0.004, (now - lastTsRef.current) / 1000));
       lastTsRef.current = now;
       const st = physRef.current;
 
       if (prefersReduced) {
-        st.mainX = st.targetX;
-        st.trailX = st.targetX;
+        st.knobX = st.targetX;
+        st.knobVel = 0;
+        st.glassness = st.targetGlassness;
         st.progress = st.targetProgress;
-        st.mainVel = 0;
-        st.trailVel = 0;
         renderFrame();
         rafRef.current = 0;
         return;
       }
 
-      if (st.dragging) {
-        // Main droplet tracks finger closely; trailing droplet clings via surface tension until threshold!
-        const kMain = 620;
-        const cMain = 36;
-        st.mainVel += ((st.dragX - st.mainX) * kMain - st.mainVel * cMain) * dt;
-        st.mainX += st.mainVel * dt;
+      const span = Math.max(1, rightX - leftX);
+      const goalX = st.dragging ? st.dragX : st.targetX;
+      const k = st.dragging ? 640 : 460;
+      const c = st.dragging ? 38 : 31;
 
-        // Trailing drop clings near origin until main drop stretches past ~55%, then chases smoothly!
-        const midX = (leftX + rightX) * 0.5;
-        const trailAnchor =
-          Math.abs(st.mainX - st.trailX) > (rightX - leftX) * 0.56
-            ? st.mainX
-            : st.dragX >= midX
-              ? leftX + (st.dragX - leftX) * 0.36
-              : rightX - (rightX - st.dragX) * 0.36;
+      st.knobVel += ((goalX - st.knobX) * k - st.knobVel * c) * dt;
+      st.knobX = Math.max(leftX - 1.5, Math.min(rightX + 1.5, st.knobX + st.knobVel * dt));
 
-        const kTrail = 165;
-        const cTrail = 20;
-        st.trailVel += ((trailAnchor - st.trailX) * kTrail - st.trailVel * cTrail) * dt;
-        st.trailX += st.trailVel * dt;
+      const glassLerp = 1 - Math.exp(-dt * 15);
+      st.glassness += (st.targetGlassness - st.glassness) * glassLerp;
 
-        const liveProg = Math.max(0, Math.min(1, (st.mainX - leftX) / Math.max(1, rightX - leftX)));
-        st.progress += (liveProg - st.progress) * (1 - Math.exp(-dt * 14));
-        renderFrame();
-        rafRef.current = window.requestAnimationFrame(step);
-        return;
-      }
-
-      // Asymmetric dual-droplet spring: main droplet darts swiftly, trailing droplet forms a
-      // silky liquid bridge and snaps home to coalesce!
-      const kMain = 520;
-      const cMain = 31;
-      const kTrail = 190;
-      const cTrail = 21;
-
-      st.mainVel += ((st.targetX - st.mainX) * kMain - st.mainVel * cMain) * dt;
-      st.mainX += st.mainVel * dt;
-
-      st.trailVel += ((st.targetX - st.trailX) * kTrail - st.trailVel * cTrail) * dt;
-      st.trailX += st.trailVel * dt;
-
-      st.progress += (st.targetProgress - st.progress) * (1 - Math.exp(-dt * 12));
+      const progGoal = st.dragging
+        ? Math.max(0, Math.min(1, (st.knobX - leftX) / span))
+        : st.targetProgress;
+      st.progress += (progGoal - st.progress) * (1 - Math.exp(-dt * 14));
 
       renderFrame();
 
       const err =
-        Math.abs(st.mainX - st.targetX) +
-        Math.abs(st.trailX - st.targetX) +
-        Math.abs(st.progress - st.targetProgress) * 10;
-      const vel = Math.abs(st.mainVel) + Math.abs(st.trailVel);
+        Math.abs(st.knobX - goalX) +
+        Math.abs(st.glassness - st.targetGlassness) * 10 +
+        Math.abs(st.progress - progGoal) * 10;
 
-      if (err < 0.06 && vel < 0.35) {
-        st.mainX = st.targetX;
-        st.trailX = st.targetX;
+      if (!st.dragging && err < 0.06 && Math.abs(st.knobVel) < 0.35) {
+        st.knobX = st.targetX;
+        st.knobVel = 0;
+        st.glassness = st.targetGlassness;
         st.progress = st.targetProgress;
-        st.mainVel = 0;
-        st.trailVel = 0;
         renderFrame();
         rafRef.current = 0;
         return;
@@ -222,7 +184,6 @@ export function LiquidSwitch({
     rafRef.current = window.requestAnimationFrame(step);
   }, [leftX, rightX, prefersReduced, renderFrame]);
 
-  // Mount WebGL renderer
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -231,8 +192,7 @@ export function LiquidSwitch({
 
     const st = physRef.current;
     const restX = isChecked ? rightX : leftX;
-    st.mainX = restX;
-    st.trailX = restX;
+    st.knobX = restX;
     st.targetX = restX;
     st.progress = isChecked ? 1 : 0;
     st.targetProgress = isChecked ? 1 : 0;
@@ -249,23 +209,16 @@ export function LiquidSwitch({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [width, height]);
 
-  // Repaint on theme or accent change
   useEffect(() => {
     renderFrame();
   }, [isDark, accent, renderFrame]);
 
-  // Sync physics target whenever checked changes
   useEffect(() => {
     const st = physRef.current;
     st.targetX = isChecked ? rightX : leftX;
     st.targetProgress = isChecked ? 1 : 0;
-    // Slight initial forward impulse on main drop to accentuate the liquid meniscus bridge
-    if (!st.dragging && !prefersReduced) {
-      const dir = isChecked ? 1 : -1;
-      st.mainVel += dir * 95;
-    }
     wakeLoop();
-  }, [isChecked, leftX, rightX, prefersReduced, wakeLoop]);
+  }, [isChecked, leftX, rightX, wakeLoop]);
 
   const setNext = useCallback(
     (next: boolean) => {
@@ -275,7 +228,6 @@ export function LiquidSwitch({
         onChange?.(next);
         if (soundEnabled) playLiquidToggle(next);
       } else {
-        // Snap back cleanly if released on same side
         physRef.current.targetX = next ? rightX : leftX;
         physRef.current.targetProgress = next ? 1 : 0;
         wakeLoop();
@@ -292,6 +244,10 @@ export function LiquidSwitch({
       dragging: false,
       startX: e.clientX,
     };
+    // Pressing immediately turns the circular knob into clear refractive crystal glass!
+    physRef.current.targetGlassness = 1;
+    if (soundEnabled) playGlassPress();
+    wakeLoop();
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -304,8 +260,7 @@ export function LiquidSwitch({
     }
     if (!dm.dragging) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const localX = Math.max(leftX, Math.min(rightX, e.clientX - rect.left));
-    physRef.current.dragX = localX;
+    physRef.current.dragX = Math.max(leftX, Math.min(rightX, e.clientX - rect.left));
     wakeLoop();
   };
 
@@ -317,6 +272,7 @@ export function LiquidSwitch({
     dm.dragging = false;
     setIsDragging(false);
     physRef.current.dragging = false;
+    physRef.current.targetGlassness = 0;
 
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -324,8 +280,7 @@ export function LiquidSwitch({
 
     if (wasDragging) {
       const rect = e.currentTarget.getBoundingClientRect();
-      const localX = e.clientX - rect.left;
-      const next = localX >= width * 0.5;
+      const next = e.clientX - rect.left >= width * 0.5;
       setNext(next);
     } else {
       setNext(!isChecked);

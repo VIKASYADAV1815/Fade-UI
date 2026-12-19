@@ -337,12 +337,12 @@ export default function PricingComparisonMatrix({
         </div>
       </div>
 
-      {/* Main Inner Surface */}
-      <div className="overflow-hidden rounded-[17px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.035)] dark:bg-[#15151e] dark:shadow-none">
+      {/* Main Inner Surface — Clean Double-Bezel Architectural SaaS */}
+      <div className="overflow-hidden rounded-[17px] bg-white ring-1 ring-black/[0.055] dark:bg-[#15151e] dark:ring-0">
         {/* Plan Headers Row */}
         <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="min-w-[660px]">
-            <div className="grid grid-cols-[minmax(210px,1.35fr)_repeat(3,minmax(135px,1fr))] border-b border-black/[0.055] dark:border-white/[0.06]">
+            <div className="grid grid-cols-[minmax(210px,1.35fr)_repeat(3,minmax(135px,1fr))] border-b border-black/[0.055] dark:border-transparent">
               {/* Left Feature Filter Controls Column */}
               <div className="flex flex-col justify-between p-4">
                 <div>
@@ -391,10 +391,10 @@ export default function PricingComparisonMatrix({
                       if (soundEnabled) playSound("copy");
                     }}
                     className={cn(
-                      "relative flex cursor-pointer flex-col justify-between border-l border-black/[0.05] p-3.5 transition-colors dark:border-white/[0.055]",
+                      "relative flex cursor-pointer flex-col justify-between border-l border-black/[0.05] p-4 transition-colors dark:border-transparent",
                       isHighlight
-                        ? "bg-[#fafafa] dark:bg-[#191926]"
-                        : "hover:bg-[#fafafa]/60 dark:hover:bg-[#191926]/50"
+                        ? "bg-[#f8f9fb] dark:bg-[#1b1b26]"
+                        : "hover:bg-[#fafafa]/70 dark:hover:bg-[#181822]"
                     )}
                   >
                     <div
@@ -445,10 +445,12 @@ export default function PricingComparisonMatrix({
                         if (soundEnabled) playSound("copy");
                       }}
                       className={cn(
-                        "mt-3 flex h-7 w-full cursor-pointer items-center justify-center gap-1 rounded-[7px] text-[10.5px] font-medium transition-colors",
-                        isSelected
-                          ? "bg-[#141416] text-white dark:bg-[#f2f2f5] dark:text-[#0d0d11]"
-                          : "bg-black/[0.05] text-[#141416] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:text-[#f2f2f5] dark:hover:bg-white/[0.14]"
+                        "mt-3.5 flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[9px] text-[11px] font-medium tracking-[-0.01em] transition-all active:scale-[0.985]",
+                        isSelected && plan.id === "pro"
+                          ? "bg-[linear-gradient(135deg,#dce2ee_0%,#ffffff_28%,#c4cede_54%,#eef2f9_78%,#b5c1d6_100%)] text-[#11131a] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.95),inset_0_-1px_0.5px_rgba(15,23,42,0.16),0_2px_8px_-3px_rgba(15,23,42,0.22)] hover:brightness-[1.03]"
+                          : isSelected
+                            ? "bg-[#141416] text-white dark:bg-[#f2f2f5] dark:text-[#0d0d11]"
+                            : "bg-black/[0.05] text-[#141416] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:text-[#f2f2f5] dark:hover:bg-white/[0.14]"
                       )}
                     >
                       {isSelected && <Check className="size-3" strokeWidth={2.4} />}

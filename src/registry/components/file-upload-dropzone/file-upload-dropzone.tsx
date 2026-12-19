@@ -770,12 +770,12 @@ export default function FileUploadDropzone({
               maskRepeat: "no-repeat",
               WebkitMaskRepeat: "no-repeat",
             }}
-            className="relative flex size-full flex-col justify-end bg-white/54 px-4 pb-3.5 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-200 dark:bg-[#14151c]/58"
+            className="relative flex size-full flex-col justify-end bg-white/36 px-4 pb-3.5 backdrop-blur-[8px] backdrop-saturate-140 transition-colors duration-200 dark:bg-[#14151c]/42"
           >
             {/* Subtle optical glass sheen */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/42 via-white/12 to-white/38 dark:from-white/[0.12] dark:via-white/[0.02] dark:to-black/32"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/24 via-white/[0.05] to-white/20 dark:from-white/[0.08] dark:via-white/[0.01] dark:to-black/26"
             />
 
             <div className="relative z-10 flex items-end justify-between gap-2">

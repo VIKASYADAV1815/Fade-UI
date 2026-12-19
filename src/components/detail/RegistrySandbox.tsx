@@ -126,8 +126,17 @@ import {
   SilkSelect,
   ElasticTabs,
   SilkNavbar,
-  GlassLoupe,
   LiquidSwitch,
+  FloatingActionBar,
+  DateRangePicker,
+  OtpVerificationInput,
+  CommandPalette,
+  RangeFilterSlider,
+  CylindricalTypography,
+  StatementDrum,
+  ClaudeChatTeaser,
+  ParticleMatrixChart,
+  ParticleWaveChart,
 } from "@/registry";
 import dynamic from "next/dynamic";
 import { FitPreview } from "@/components/preview/FitPreview";
@@ -238,8 +247,19 @@ export const SLUG_SIGNATURE_ACCENT: Record<string, string> = {
   "elastic-tabs": "#2563eb",
   "siri-orb": "#2563eb",
   "silk-navbar": "#2563eb",
-  "glass-loupe": "#2563eb",
   "liquid-switch": "#22c55e",
+  "floating-action-bar": "#2563eb",
+  "date-range-picker": "#2563eb",
+  "otp-verification-input": "#10b981",
+  "command-palette": "#2563eb",
+  "range-filter-slider": "#141416",
+  "cylindrical-typography": "#141416",
+  "statement-drum": "#141416",
+  "curved-panorama": "#141416",
+  "ocean-swell": "#141416",
+  "claude-chat-teaser": "#d97757",
+  "particle-matrix-chart": "#10b981",
+  "particle-wave-chart": "#2563eb",
   "usage-tier-slider": "#2563eb",
   "tear-confirm-ticket": "#2563eb",
   "voice-note-recorder": "#2563eb",
@@ -293,6 +313,22 @@ const SiriOrb = dynamic(() => import("@/registry/components/siri-orb/siri-orb"),
   ssr: false,
   loading: () => <div className="h-[180px] w-[240px]" />,
 });
+
+const CurvedPanorama = dynamic(
+  () => import("@/registry/components/curved-panorama/curved-panorama"),
+  {
+    ssr: false,
+    loading: () => <div className="h-[360px] w-full" />,
+  }
+);
+
+const OceanSwell = dynamic(
+  () => import("@/registry/components/ocean-swell/ocean-swell"),
+  {
+    ssr: false,
+    loading: () => <div className="h-[410px] w-full max-w-[560px]" />,
+  }
+);
 
 export const REGISTRY_PREVIEW_MAP: Record<
   string,
@@ -2697,20 +2733,6 @@ export const REGISTRY_PREVIEW_MAP: Record<
         />
       </div>
     ),
-  "glass-loupe": (opts) =>
-    opts?.compact ? (
-      <FitPreview naturalWidth={340} naturalHeight={260} maxScale={0.74}>
-        <div className="flex items-center justify-center p-2">
-          <GlassLoupe soundEnabled={false} compact />
-        </div>
-      </FitPreview>
-    ) : (
-      <div className="flex min-h-[380px] w-full items-center justify-center px-4 py-3">
-        <GlassLoupe
-          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
-        />
-      </div>
-    ),
   "liquid-switch": (opts) =>
     opts?.compact ? (
       <FitPreview naturalWidth={160} naturalHeight={96} maxScale={0.95}>
@@ -2732,8 +2754,180 @@ export const REGISTRY_PREVIEW_MAP: Record<
           soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
         />
         <span className="text-[11px] font-normal text-zinc-400 dark:text-zinc-500">
-          Click or drag the liquid droplet
+          Press &amp; glide to inspect crystal glass refraction
         </span>
+      </div>
+    ),
+  "floating-action-bar": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={400} naturalHeight={270} maxScale={0.72}>
+        <div className="w-[388px]">
+          <FloatingActionBar soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[395px] w-full items-center justify-center px-3 py-2">
+        <FloatingActionBar
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "date-range-picker": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={340} naturalHeight={365} maxScale={0.62}>
+        <div className="w-[332px]">
+          <DateRangePicker soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[460px] w-full items-center justify-center px-3 py-3">
+        <DateRangePicker
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "otp-verification-input": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={342} naturalHeight={175} maxScale={0.82}>
+        <div className="w-[330px]">
+          <OtpVerificationInput soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[260px] w-full items-center justify-center px-3 py-3">
+        <OtpVerificationInput
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "command-palette": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={402} naturalHeight={290} maxScale={0.68}>
+        <div className="w-[388px]">
+          <CommandPalette soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[430px] w-full items-center justify-center px-3 py-3">
+        <CommandPalette
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+          fadeEnabled={opts?.fadeEnabled ?? true}
+        />
+      </div>
+    ),
+  "range-filter-slider": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={380} naturalHeight={225} maxScale={0.76}>
+        <div className="w-[366px]">
+          <RangeFilterSlider soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[300px] w-full items-center justify-center px-3 py-3">
+        <RangeFilterSlider
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "cylindrical-typography": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={380} naturalHeight={200} maxScale={0.82}>
+        <div className="w-[372px]">
+          <CylindricalTypography soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[360px] w-full items-center justify-center px-3 py-2">
+        <CylindricalTypography
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "statement-drum": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={380} naturalHeight={210} maxScale={0.82}>
+        <div className="w-[372px]">
+          <StatementDrum soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[380px] w-full items-center justify-center px-3 py-2">
+        <StatementDrum
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "curved-panorama": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={420} naturalHeight={220} maxScale={0.76}>
+        <div className="w-[410px]">
+          <CurvedPanorama soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[420px] w-full items-center justify-center px-2 py-2">
+        <CurvedPanorama
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "ocean-swell": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={340} naturalHeight={265} maxScale={0.76}>
+        <div className="w-[330px]">
+          <OceanSwell soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[470px] w-full items-center justify-center px-3 py-2">
+        <OceanSwell
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "claude-chat-teaser": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={396} naturalHeight={236} maxScale={0.76}>
+        <div className="w-[384px]">
+          <ClaudeChatTeaser soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[380px] w-full items-center justify-center px-3 py-2">
+        <ClaudeChatTeaser
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "particle-matrix-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={412} naturalHeight={255} maxScale={0.72}>
+        <div className="w-[400px]">
+          <ParticleMatrixChart soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[450px] w-full items-center justify-center px-3 py-3">
+        <ParticleMatrixChart
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
+      </div>
+    ),
+  "particle-wave-chart": (opts) =>
+    opts?.compact ? (
+      <FitPreview naturalWidth={412} naturalHeight={255} maxScale={0.72}>
+        <div className="w-[400px]">
+          <ParticleWaveChart soundEnabled={false} compact />
+        </div>
+      </FitPreview>
+    ) : (
+      <div className="flex min-h-[450px] w-full items-center justify-center px-3 py-3">
+        <ParticleWaveChart
+          soundEnabled={opts?.interactive === false ? false : opts?.soundEnabled}
+        />
       </div>
     ),
 };
@@ -5069,6 +5263,304 @@ export function ReviewerPage() {
       { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves dismissed issue cards into HiDPI Fade pixel dispersion particles." },
       { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile ticks on reveal, clicks on card select, tap on dismiss, and copy chime." },
       { name: "onDismiss", type: "(issueId: string) => void", defaultValue: "undefined", description: "Callback fired when an issue card is dismissed via pixel dispersion." },
+    ],
+  },
+  "floating-action-bar": {
+    code: `"use client";
+
+import FloatingActionBar from "@/components/fade-ui/floating-action-bar/floating-action-bar";
+
+export function AssetSelectionDemo() {
+  return <FloatingActionBar soundEnabled fadeEnabled />;
+}`,
+    usageCode: `import FloatingActionBar from "@/components/fade-ui/floating-action-bar/floating-action-bar";
+
+export function BulkActionWorkspace() {
+  return (
+    <FloatingActionBar
+      defaultSelectedIds={["asset-1", "asset-2"]}
+      onMove={(ids, folder) => console.log("Move", ids, "to", folder)}
+      onTag={(ids, tag) => console.log("Tag", ids, tag)}
+      onDelete={(ids) => console.log("Delete", ids)}
+    />
+  );
+}`,
+    props: [
+      { name: "initialItems", type: "SelectableAssetItem[]", defaultValue: "DEFAULT_ITEMS", description: "Initial list of selectable files or records rendered inside the Apple glass tray." },
+      { name: "defaultSelectedIds", type: "string[]", defaultValue: '["asset-1", "asset-2"]', description: "Pre-selected item IDs on mount so the floating HUD pill is immediately inspectable." },
+      { name: "onMove", type: "(ids: string[], folder: string) => void", defaultValue: "undefined", description: "Callback fired when selected rows are moved inline to a target folder." },
+      { name: "onTag", type: "(ids: string[], tagLabel: string | null) => void", defaultValue: "undefined", description: "Callback fired when a color tag is applied or cleared inline." },
+      { name: "onDelete", type: "(ids: string[]) => void", defaultValue: "undefined", description: "Callback fired when selected rows are removed via HiDPI Fade pixel dispersion." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves deleted rows into real sampled Fade micro-particles." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays quiet tactile Web Audio clicks on select, inline morph, and bulk actions." },
+    ],
+  },
+  "date-range-picker": {
+    code: `"use client";
+
+import DateRangePicker from "@/components/fade-ui/date-range-picker/date-range-picker";
+
+export function AnalyticsDateFilter() {
+  return <DateRangePicker soundEnabled />;
+}`,
+    usageCode: `import DateRangePicker from "@/components/fade-ui/date-range-picker/date-range-picker";
+
+export function BookingRange() {
+  return (
+    <DateRangePicker
+      onRangeChange={({ start, end }) => console.log("Selected range", start, end)}
+    />
+  );
+}`,
+    props: [
+      { name: "defaultRange", type: "{ start: Date; end: Date }", defaultValue: "May 8 – May 18, 2026", description: "Initial date range highlighted on mount." },
+      { name: "onRangeChange", type: "(range: DateRangeValue) => void", defaultValue: "undefined", description: "Callback fired whenever a full range is selected or confirmed." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays crisp Web Audio ticks on day selection, month stepping, and preset switching." },
+    ],
+  },
+  "otp-verification-input": {
+    code: `"use client";
+
+import OtpVerificationInput from "@/components/fade-ui/otp-verification-input/otp-verification-input";
+
+export function TwoFactorCard() {
+  return <OtpVerificationInput expectedCode="428190" fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import OtpVerificationInput from "@/components/fade-ui/otp-verification-input/otp-verification-input";
+
+export function VerifyLogin() {
+  return (
+    <OtpVerificationInput
+      length={6}
+      expectedCode="428190"
+      onComplete={(code, isValid) => console.log({ code, isValid })}
+    />
+  );
+}`,
+    props: [
+      { name: "length", type: "number", defaultValue: "6", description: "Number of passcode digit slots." },
+      { name: "expectedCode", type: "string", defaultValue: '"428190"', description: "Expected code used for interactive valid/invalid state demonstration." },
+      { name: "onComplete", type: "(code: string, isValid: boolean) => void", defaultValue: "undefined", description: "Fired once all digits are entered and verification resolves." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves invalid codes via Fade pixel dispersion after the damped shake." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle ticks on digit entry and confirmation/error chimes." },
+    ],
+  },
+  "command-palette": {
+    code: `"use client";
+
+import CommandPalette from "@/components/fade-ui/command-palette/command-palette";
+
+export function QuickActionsMenu() {
+  return <CommandPalette fadeEnabled soundEnabled />;
+}`,
+    usageCode: `import CommandPalette from "@/components/fade-ui/command-palette/command-palette";
+
+export function GlobalCommandMenu() {
+  return (
+    <CommandPalette
+      onSelectCommand={(id, label) => console.log("Executed", id, label)}
+    />
+  );
+}`,
+    props: [
+      { name: "onSelectCommand", type: "(commandId: string, label: string) => void", defaultValue: "undefined", description: "Callback fired when a command or nested sub-page option is selected." },
+      { name: "fadeEnabled", type: "boolean", defaultValue: "true", description: "Dissolves cleared Recent entries via HiDPI Fade pixel dispersion." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays quiet tactile ticks on keyboard navigation and page transitions." },
+    ],
+  },
+  "range-filter-slider": {
+    code: `"use client";
+
+import RangeFilterSlider from "@/components/fade-ui/range-filter-slider/range-filter-slider";
+
+export function PriceFilter() {
+  return <RangeFilterSlider min={0} max={500} step={10} defaultValue={[100, 340]} />;
+}`,
+    usageCode: `import RangeFilterSlider from "@/components/fade-ui/range-filter-slider/range-filter-slider";
+
+export function CatalogFilter() {
+  return (
+    <RangeFilterSlider
+      prefix="$"
+      defaultValue={[100, 340]}
+      onValueChange={([low, high]) => console.log("Range", low, high)}
+    />
+  );
+}`,
+    props: [
+      { name: "min", type: "number", defaultValue: "0", description: "Lower bound of the range filter." },
+      { name: "max", type: "number", defaultValue: "500", description: "Upper bound of the range filter." },
+      { name: "step", type: "number", defaultValue: "10", description: "Snap step increment for both thumbs." },
+      { name: "defaultValue", type: "[number, number]", defaultValue: "[100, 340]", description: "Initial selected [min, max] range." },
+      { name: "onValueChange", type: "(range: [number, number]) => void", defaultValue: "undefined", description: "Callback fired whenever either thumb or a preset updates the range." },
+    ],
+  },
+  "cylindrical-typography": {
+    code: `"use client";
+
+import CylindricalTypography from "@/components/fade-ui/cylindrical-typography/cylindrical-typography";
+
+export function HeroHeadline() {
+  return <CylindricalTypography prefixText="We animate" soundEnabled />;
+}`,
+    usageCode: `import CylindricalTypography from "@/components/fade-ui/cylindrical-typography/cylindrical-typography";
+
+export function KineticHero() {
+  return (
+    <CylindricalTypography
+      prefixText="We craft"
+      words={["interfaces", "systems", "products", "motions", "brands"]}
+      defaultMode="spin_to_target"
+    />
+  );
+}`,
+    props: [
+      { name: "prefixText", type: "string", defaultValue: '"We animate"', description: "Static headline prefix anchored to the left of the revolving cylinder." },
+      { name: "words", type: "string[]", defaultValue: "7 default words", description: "List of words projected around the 3D cylindrical drum." },
+      { name: "defaultMode", type: '"continuous" | "spin_to_target"', defaultValue: '"continuous"', description: "Playback mode: step-looping or fast deceleration spin onto targetIndex." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays procedural 5kHz mechanical ticker ticks on slot crossings." },
+    ],
+  },
+  "statement-drum": {
+    code: `"use client";
+
+import StatementDrum from "@/components/fade-ui/statement-drum/statement-drum";
+
+export function ValuePropDrum() {
+  return <StatementDrum defaultMode="spin_to_target" soundEnabled />;
+}`,
+    usageCode: `import StatementDrum from "@/components/fade-ui/statement-drum/statement-drum";
+
+export function FeatureStatements() {
+  return (
+    <StatementDrum
+      statements={[
+        "Sub-frame spring motion.",
+        "Optical depth & blur physics.",
+        "Borderless matte dark surfaces.",
+        "Crafted with Fade UI.",
+      ]}
+      targetIndex={3}
+    />
+  );
+}`,
+    props: [
+      { name: "statements", type: "string[]", defaultValue: "8 statements", description: "Full-line statements projected around the 3D drum." },
+      { name: "defaultMode", type: '"spin_to_target" | "step_pause" | "continuous"', defaultValue: '"spin_to_target"', description: "Initial rotational choreography mode." },
+      { name: "targetIndex", type: "number", defaultValue: "7", description: "Statement index that spin_to_target decelerates onto." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays tactile mechanical ticker sound on slot crossings." },
+    ],
+  },
+  "curved-panorama": {
+    code: `"use client";
+
+import CurvedPanorama from "@/components/fade-ui/curved-panorama/curved-panorama";
+
+export function ShowcaseArc() {
+  return <CurvedPanorama defaultMode="step_pause" />;
+}`,
+    usageCode: `import CurvedPanorama from "@/components/fade-ui/curved-panorama/curved-panorama";
+
+export function ProductCylinder() {
+  return (
+    <CurvedPanorama
+      images={["/images/slate/products/prod-1.png", "/images/slate/products/prod-2.webp"]}
+      tilt={-10}
+    />
+  );
+}`,
+    props: [
+      { name: "images", type: "string[]", defaultValue: "8 curated posters", description: "Image URLs mapped onto GPU-curved cylindrical cards." },
+      { name: "defaultMode", type: '"step_pause" | "continuous"', defaultValue: '"step_pause"', description: "Carousel stepping cadence (also supports direct pointer drag)." },
+      { name: "tilt", type: "number", defaultValue: "-10", description: "3D pitch tilt of the cylinder ring in degrees." },
+    ],
+  },
+  "ocean-swell": {
+    code: `"use client";
+
+import OceanSwell from "@/components/fade-ui/ocean-swell/ocean-swell";
+
+export function EditorialGallery() {
+  return <OceanSwell waveIntensity={0.055} />;
+}`,
+    usageCode: `import OceanSwell from "@/components/fade-ui/ocean-swell/ocean-swell";
+
+export function LookbookPlate() {
+  return (
+    <OceanSwell
+      waveIntensity={0.06}
+      waveFrequency={10}
+      waveSpeed={4.2}
+    />
+  );
+}`,
+    props: [
+      { name: "images", type: "string[]", defaultValue: "10 curated frames", description: "Editorial image plates transitioned via the GLSL wave displacement shader." },
+      { name: "waveIntensity", type: "number", defaultValue: "0.055", description: "Amplitude of horizontal sine-wave liquid refraction during crossfade." },
+      { name: "waveFrequency", type: "number", defaultValue: "10", description: "Vertical wave density across the image plate." },
+      { name: "waveSpeed", type: "number", defaultValue: "4.2", description: "Temporal oscillation speed of the liquid swell." },
+    ],
+  },
+  "claude-chat-teaser": {
+    code: `"use client";
+
+import ClaudeChatTeaser from "@/components/fade-ui/claude-chat-teaser/claude-chat-teaser";
+
+export function AiChatHero() {
+  return <ClaudeChatTeaser soundEnabled />;
+}`,
+    usageCode: `import ClaudeChatTeaser from "@/components/fade-ui/claude-chat-teaser/claude-chat-teaser";
+
+export function EditorialAiPreview() {
+  return (
+    <ClaudeChatTeaser
+      userPrompt="Help us design a calm kinetic motion teaser."
+      claudeResponse="Lead with calm typography, tactile physics, and one focal reveal that breathes."
+    />
+  );
+}`,
+    props: [
+      { name: "userPrompt", type: "string", defaultValue: "Preset prompt", description: "Optional initial prompt typed character-by-character." },
+      { name: "claudeResponse", type: "string", defaultValue: "Preset response", description: "Optional response streamed word-by-word with liquid ink drift." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle mechanical key ticks and liquid ink cues after interaction." },
+    ],
+  },
+  "particle-matrix-chart": {
+    code: `"use client";
+
+import ParticleMatrixChart from "@/components/fade-ui/particle-matrix-chart/particle-matrix-chart";
+
+export function MonthlyReturnsChart() {
+  return <ParticleMatrixChart defaultView="distribution" soundEnabled />;
+}`,
+    usageCode: `import ParticleMatrixChart from "@/components/fade-ui/particle-matrix-chart/particle-matrix-chart";
+
+export function AnalyticsDistribution() {
+  return <ParticleMatrixChart defaultView="average" />;
+}`,
+    props: [
+      { name: "defaultView", type: '"distribution" | "average" | "ranked"', defaultValue: '"distribution"', description: "Initial particle formation mode across the 12 monthly columns." },
+      { name: "default3D", type: "boolean", defaultValue: "false", description: "Starts the particle matrix in volumetric 3D isometric prism mode with interactive pointer tilt." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays subtle acoustic feedback when morphing between chart views." },
+    ],
+  },
+  "particle-wave-chart": {
+    code: `"use client";
+
+import ParticleWaveChart from "@/components/fade-ui/particle-wave-chart/particle-wave-chart";
+
+export function RevenuePie() {
+  return <ParticleWaveChart defaultMode="pie" default3D soundEnabled />;
+}`,
+    usageCode: `import ParticleWaveChart from "@/components/fade-ui/particle-wave-chart/particle-wave-chart";
+
+export function SegmentBreakdown() {
+  return <ParticleWaveChart defaultMode="donut" default3D />;
+}`,
+    props: [
+      { name: "defaultMode", type: '"pie" | "donut" | "exploded"', defaultValue: '"pie"', description: "Initial slice layout: solid 3D Pie, Donut ring, or Exploded wedges." },
+      { name: "default3D", type: "boolean", defaultValue: "true", description: "Renders true extruded 3D slice thickness with shaded curved walls and drag-to-rotate orbit." },
+      { name: "soundEnabled", type: "boolean", defaultValue: "true", description: "Plays quiet acoustic cues on slice lock, mode morph, and 3D toggle." },
     ],
   },
 };

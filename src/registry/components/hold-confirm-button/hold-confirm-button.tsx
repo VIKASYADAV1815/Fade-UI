@@ -147,7 +147,7 @@ export default function HoldConfirmButton({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const btnRef = useRef<HTMLButtonElement | null>(null);
-  const frontCardRef = useRef<HTMLDivElement | null>(null);
+  const cardNodesRef = useRef<Map<AssetId, HTMLDivElement>>(new Map());
   const shaderRef = useRef<VaporShaderHandle | null>(null);
 
   const holdingRef = useRef(false);
@@ -224,9 +224,10 @@ export default function HoldConfirmButton({
 
     if (soundRef.current) playVaporDetonate();
 
-    if (fadeRef.current && frontCardRef.current) {
+    const targetEl = cardNodesRef.current.get(target.id);
+    if (fadeRef.current && targetEl) {
       triggerPixelDispersion({
-        element: frontCardRef.current,
+        element: targetEl,
         label: target.title,
         direction: "up-right",
         durationScale: 0.9,
@@ -334,9 +335,10 @@ export default function HoldConfirmButton({
     onRestore?.();
 
     window.requestAnimationFrame(() => {
-      if (fadeRef.current && frontCardRef.current) {
+      const firstEl = cardNodesRef.current.get(INITIAL_STACK[0].id);
+      if (fadeRef.current && firstEl) {
         triggerPixelCoalescence({
-          element: frontCardRef.current,
+          element: firstEl,
           label: INITIAL_STACK[0].title,
           durationScale: 0.82,
           intensity: "subtle",
@@ -355,22 +357,25 @@ export default function HoldConfirmButton({
         className
       )}
     >
-      {/* BORDERLESS APPLE GLASS NOTIFICATION STACK (ZERO SHADOW, ZERO HOVER JUMP, ZERO BLEED-THROUGH) */}
-      <div className="relative h-[90px] w-full">
+      {/* BORDERLESS APPLE GLASS NOTIFICATION STACK */}
+      <div className="relative h-[94px] w-full">
         <AnimatePresence initial={false} mode="popLayout">
           {!allCleared ? (
             stack.map((item, depth) => {
               const isFront = depth === 0;
               const isArming = isFront && holding;
 
-              const yOffset = depth === 0 ? 20 : depth === 1 ? 10 : 1;
+              const yOffset = depth === 0 ? 22 : depth === 1 ? 11 : 1;
               const scaleVal = depth === 0 ? 1 : depth === 1 ? 0.94 : 0.88;
               const opacityVal = isArming ? 1 - progress * 0.16 : 1;
 
               return (
                 <motion.div
                   key={item.id}
-                  ref={isFront ? frontCardRef : undefined}
+                  ref={(el) => {
+                    if (el) cardNodesRef.current.set(item.id, el);
+                    else cardNodesRef.current.delete(item.id);
+                  }}
                   onClick={() => promoteCard(item.id)}
                   initial={{ opacity: 0, y: 28, scale: 0.96, filter: "blur(4px)" }}
                   animate={{
@@ -399,14 +404,13 @@ export default function HoldConfirmButton({
                     transformOrigin: "50% 0%",
                   }}
                   className={cn(
-                    "absolute inset-x-0 top-0 flex h-[68px] items-center gap-3 overflow-hidden rounded-[16px] px-3 py-2.5 backdrop-blur-2xl transition-colors",
-                    // Crisp borderless Apple frosted glass layers with ZERO drop shadow & zero ghost bleed-through
+                    "absolute inset-x-0 top-0 flex h-[68px] items-center gap-3 overflow-hidden rounded-[20px] px-3.5 py-2.5 backdrop-blur-[76px] backdrop-saturate-[1.65] transition-colors",
                     depth === 0 &&
-                      "bg-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:bg-[#1a1a21]/96 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.09)]",
+                      "bg-[rgba(226,228,234,0.82)] dark:bg-[#1e1e26]/95",
                     depth === 1 &&
-                      "cursor-pointer bg-[#f2f2f5]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:bg-[#14141a]/96 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
+                      "cursor-pointer bg-[rgba(226,228,234,0.56)] dark:bg-[#17171e]/92",
                     depth >= 2 &&
-                      "cursor-pointer bg-[#e8e8ed]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:bg-[#101015]/96 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                      "cursor-pointer bg-[rgba(226,228,234,0.36)] dark:bg-[#121218]/90"
                   )}
                 >
                   {/* Inner row cleanly hidden on tucked background cards so nothing bleeds through */}

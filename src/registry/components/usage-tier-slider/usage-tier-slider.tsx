@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useId, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
   playBillingToggle,
@@ -390,52 +390,41 @@ export default function UsageTierSlider({
           </div>
         </div>
 
-        {/* FAMILIAR PROGRESSIVE SAAS CAPABILITIES */}
+        {/* ARCHITECTURAL 3-COLUMN QUANTITATIVE SPEC STRIP */}
         {!compact && (
-          <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-black/[0.055] pt-3.5 dark:border-white/[0.06]">
-            {CAPABILITIES.map((cap) => {
-              const unlocked = tierIndex >= cap.minTier;
-              return (
-                <motion.div
-                  key={cap.label}
-                  animate={{ opacity: unlocked ? 1 : 0.45 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center gap-2 text-[11px]"
-                >
-                  <span
-                    className={cn(
-                      "grid size-4 shrink-0 place-items-center rounded-full transition-all duration-200",
-                      unlocked
-                        ? "bg-emerald-500/15 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400"
-                        : "border border-dashed border-black/[0.18] dark:border-white/[0.18]"
-                    )}
+          <div className="mt-4 grid grid-cols-3 divide-x divide-black/[0.06] border-t border-black/[0.055] pt-3.5 dark:divide-white/[0.06] dark:border-white/[0.06]">
+            {[
+              {
+                label: "Bandwidth",
+                value: ["100 GB", "500 GB", "2 TB", "10 TB", "Unlimited"][tierIndex] ?? "Unlimited",
+              },
+              {
+                label: "Team seats",
+                value: ["3 seats", "8 seats", "20 seats", "50 seats", "Unlimited"][tierIndex] ?? "Unlimited",
+              },
+              {
+                label: "SLA uptime",
+                value: ["99.9%", "99.9%", "99.95%", "99.99%", "99.999%"][tierIndex] ?? "99.99%",
+              },
+            ].map((spec) => (
+              <div key={spec.label} className="px-2.5 first:pl-0 last:pr-0">
+                <div className="text-[10px] font-normal text-muted-foreground/80">
+                  {spec.label}
+                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={spec.value}
+                    initial={{ opacity: 0, y: 3, filter: "blur(2px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -3, filter: "blur(2px)" }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="mt-0.5 truncate text-[12px] font-medium tracking-[-0.014em] text-foreground tabular-nums"
                   >
-                    {unlocked && (
-                      <svg viewBox="0 0 12 12" className="size-2.5" fill="none" aria-hidden="true">
-                        <motion.path
-                          d="M2.5 6.2L4.9 8.6L9.5 3.6"
-                          stroke="currentColor"
-                          strokeWidth="1.75"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                        />
-                      </svg>
-                    )}
-                  </span>
-                  <span
-                    className={cn(
-                      "truncate transition-colors duration-200",
-                      unlocked ? "font-medium text-foreground" : "font-normal text-muted-foreground"
-                    )}
-                  >
-                    {cap.label}
-                  </span>
-                </motion.div>
-              );
-            })}
+                    {spec.value}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            ))}
           </div>
         )}
       </div>

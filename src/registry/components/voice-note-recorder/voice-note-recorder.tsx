@@ -520,9 +520,9 @@ export default function VoiceNoteRecorder({
         element: shellRef.current,
         label: "Voice note",
         direction: "up-right",
-        intensity: "subtle",
-        durationScale: 0.78,
-        maxParticles: 680,
+        intensity: "normal",
+        durationScale: 1.05,
+        maxParticles: 1800,
       });
     }
     setPlaying(false);
@@ -578,13 +578,13 @@ export default function VoiceNoteRecorder({
       <motion.div
         ref={shellRef}
         layout
-        transition={{ type: "spring", stiffness: 320, damping: 30, mass: 0.85 }}
-        className="rounded-[17px] bg-[#f4f4f6] p-[4px] ring-1 ring-black/[0.06] dark:bg-[#0e0e11] dark:ring-0"
+        transition={{ type: "spring", stiffness: 235, damping: 29, mass: 0.92 }}
+        className="relative overflow-hidden rounded-[22px] bg-[rgba(226,228,234,0.74)] backdrop-blur-[76px] backdrop-saturate-[1.65] dark:bg-[rgba(22,22,28,0.86)]"
       >
         <motion.div
           layout
-          transition={{ type: "spring", stiffness: 320, damping: 30, mass: 0.85 }}
-          className="relative overflow-hidden rounded-[13px] bg-white shadow-[0_8px_24px_-14px_rgba(15,23,42,0.14),0_1px_2px_rgba(15,23,42,0.05)] dark:bg-[#141416] dark:shadow-none"
+          transition={{ type: "spring", stiffness: 235, damping: 29, mass: 0.92 }}
+          className="relative overflow-hidden"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {/* === STATE 1: IDLE TRIGGER DOCK === */}
@@ -592,10 +592,10 @@ export default function VoiceNoteRecorder({
               <motion.div
                 key="phase-idle"
                 layout
-                initial={{ opacity: 0, filter: "blur(4px)" }}
+                initial={{ opacity: 0, filter: "blur(2px)" }}
                 animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(4px)" }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, filter: "blur(2px)" }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="flex items-center justify-between gap-3 px-3.5 py-3"
               >
                 <button
@@ -603,7 +603,7 @@ export default function VoiceNoteRecorder({
                   onClick={startRecording}
                   className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left outline-none"
                 >
-                  <span className="relative grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#f4f4f6] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(15,23,42,0.08)] transition-transform duration-150 group-active:translate-y-[1px] dark:bg-[#1c1c22] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                  <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white/80 transition-transform duration-150 group-active:scale-95 dark:bg-[#272732]">
                     <span className="size-3 rounded-full bg-rose-500 transition-transform duration-200 group-hover:scale-110" />
                   </span>
                   <div className="min-w-0">
@@ -620,7 +620,7 @@ export default function VoiceNoteRecorder({
                 </button>
 
                 {/* Gliding Studio vs Mic Switcher */}
-                <div className="relative inline-flex shrink-0 items-center rounded-[8px] bg-[#f4f4f6] p-0.5 dark:bg-[#0f0f12]">
+                <div className="relative inline-flex shrink-0 items-center rounded-[10px] bg-black/[0.055] p-0.5 dark:bg-white/[0.06]">
                   {(
                     [
                       { id: "studio" as const, label: "Studio" },
@@ -638,7 +638,7 @@ export default function VoiceNoteRecorder({
                           if (soundRef.current) playStudioTap(740);
                         }}
                         className={cn(
-                          "relative inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-[10.5px] font-medium transition-colors",
+                          "relative inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-[8px] px-2.5 text-[11px] font-medium transition-colors",
                           active
                             ? "text-foreground"
                             : "text-muted-foreground/75 hover:text-foreground"
@@ -652,7 +652,7 @@ export default function VoiceNoteRecorder({
                               stiffness: 460,
                               damping: 34,
                             }}
-                            className="absolute inset-0 rounded-[6px] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.07)] dark:bg-[#23232c] dark:shadow-none"
+                            className="absolute inset-0 rounded-[8px] bg-white dark:bg-[#2a2a36]"
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center gap-1">
@@ -716,7 +716,7 @@ export default function VoiceNoteRecorder({
                         Listening &amp; transcribing
                       </motion.span>
                     )}
-                    <span className="rounded-[5px] bg-[#f4f4f6] px-1.5 py-[1px] text-[10px] font-medium text-muted-foreground tabular-nums dark:bg-[#1c1c22]">
+                    <span className="rounded-full bg-white/65 px-2 py-[1px] text-[10px] font-medium text-muted-foreground tabular-nums dark:bg-white/[0.07]">
                       {peakDb} dB
                     </span>
                   </div>
@@ -726,7 +726,7 @@ export default function VoiceNoteRecorder({
                 </div>
 
                 {/* 60fps Sub-Pixel Scrolling HiDPI Acoustic Waveform Canvas */}
-                <div className="relative h-[50px] w-full overflow-hidden rounded-[10px] bg-[#f6f6f8] px-1 dark:bg-[#1b1b21]">
+                <div className="relative h-[50px] w-full overflow-hidden rounded-[14px] bg-white/55 px-1.5 dark:bg-white/[0.045]">
                   <canvas
                     ref={recCanvasRef}
                     className="pointer-events-none block size-full"
@@ -734,7 +734,7 @@ export default function VoiceNoteRecorder({
                 </div>
 
                 {/* Live Blur-Fade Streaming Transcript with Subtle Traveling Top Shimmer */}
-                <div className="relative min-h-[46px] overflow-hidden rounded-[10px] bg-[#f6f6f8]/80 px-3 py-2.5 text-[12px] leading-[1.55] font-normal text-foreground/88 dark:bg-[#18181e]">
+                <div className="relative min-h-[46px] overflow-hidden rounded-[14px] bg-white/45 px-3 py-2.5 text-[12px] leading-[1.55] font-normal text-foreground/88 dark:bg-white/[0.035]">
                   {!paused && (
                     <motion.span
                       aria-hidden="true"
@@ -791,7 +791,7 @@ export default function VoiceNoteRecorder({
                         setPaused((p) => !p);
                         if (soundRef.current) playStudioTap(paused ? 720 : 560);
                       }}
-                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#f4f4f6] px-2.5 text-[11.5px] font-medium text-foreground transition-colors hover:bg-[#eaeaef] dark:bg-[#1c1c22] dark:hover:bg-[#23232c]"
+                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-white/75 px-3 text-[11.5px] font-medium text-foreground transition-colors hover:bg-white dark:bg-[#2a2a36] dark:hover:bg-[#323240]"
                     >
                       {paused ? (
                         <>
@@ -810,7 +810,7 @@ export default function VoiceNoteRecorder({
                       type="button"
                       onClick={handleSaveRecording}
                       style={{ backgroundColor: activeAccent }}
-                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-3 text-[11.5px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-opacity hover:opacity-92"
+                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 text-[11.5px] font-medium text-white transition-opacity hover:opacity-92"
                     >
                       <Square className="size-2.5 fill-current" />
                       <span>Finish</span>
@@ -841,7 +841,7 @@ export default function VoiceNoteRecorder({
                     }}
                     style={{ backgroundColor: activeAccent }}
                     aria-label={playing ? "Pause voice note" : "Play voice note"}
-                    className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-[10px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform active:scale-95"
+                    className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-white transition-transform active:scale-95"
                   >
                     {playing ? (
                       <Pause className="size-3.5 fill-current" />
@@ -883,7 +883,7 @@ export default function VoiceNoteRecorder({
 
                 {/* Synchronized Transcript with Active Word Highlight */}
                 {!compact && (
-                  <div className="rounded-[10px] bg-[#f6f6f8] px-3 py-2.5 text-[12px] leading-[1.55] font-normal text-muted-foreground dark:bg-[#1b1b21]">
+                  <div className="rounded-[14px] bg-white/55 px-3 py-2.5 text-[12px] leading-[1.55] font-normal text-muted-foreground dark:bg-white/[0.045]">
                     <p className="m-0">
                       {visibleWords.map((w, idx) => {
                         const isActiveWord = idx === activeSpokenIdx;
@@ -923,7 +923,7 @@ export default function VoiceNoteRecorder({
                           setSpeedIdx((i) => (i + 1) % SPEEDS.length);
                           if (soundRef.current) playStudioTap(800);
                         }}
-                        className="inline-flex h-7 cursor-pointer items-center rounded-[7px] bg-[#f4f4f6] px-2 text-[10.5px] font-medium text-foreground tabular-nums transition-colors hover:bg-[#eaeaef] dark:bg-[#1c1c22] dark:hover:bg-[#23232c]"
+                        className="inline-flex h-7 cursor-pointer items-center rounded-[9px] bg-white/75 px-2.5 text-[10.5px] font-medium text-foreground tabular-nums transition-colors hover:bg-white dark:bg-[#2a2a36] dark:hover:bg-[#323240]"
                       >
                         {SPEEDS[speedIdx]}×
                       </button>
@@ -931,7 +931,7 @@ export default function VoiceNoteRecorder({
                       <button
                         type="button"
                         onClick={handleCopyTranscript}
-                        className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[7px] bg-[#f4f4f6] px-2.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-[#eaeaef] dark:bg-[#1c1c22] dark:hover:bg-[#23232c]"
+                        className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[9px] bg-white/75 px-2.5 text-[10.5px] font-medium text-foreground transition-colors hover:bg-white dark:bg-[#2a2a36] dark:hover:bg-[#323240]"
                       >
                         {copied ? (
                           <>

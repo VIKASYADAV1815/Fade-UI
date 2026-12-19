@@ -2646,36 +2646,16 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     files: [
       "src/registry/components/silk-navbar/silk-navbar.tsx",
       "src/registry/components/silk-navbar/silk-navbar-data.ts",
-      "src/registry/components/silk-select/cloth-sheet.ts",
-      "src/registry/components/silk-select/webgl-cloth.ts",
-      "src/registry/components/silk-select/audio.ts",
-    ],
-  },
-  {
-    slug: "glass-loupe",
-    name: "Refractive Glass Loupe",
-    summary:
-      "WebGL Snell's Law optical crystal magnifying glass for product photography: smooth spherical barrel magnification, curved-bevel RGB chromatic dispersion, velocity-tilted specular dome sheen, press-and-hold deep zoom, and minimal borderless dock-glass gallery switching.",
-    pillar: "components",
-    domains: ["marketing", "hardware"],
-    tier: "pro",
-    hasSound: true,
-    hasPhysics: true,
-    isNew: true,
-    cliCommand: "npx shadcn@latest add @fade/glass-loupe",
-    mcpPrompt:
-      "Install Fade UI's Refractive Glass Loupe: pure WebGL Snell's Law spherical magnifying lens with barrel refraction, prismatic RGB bevel dispersion, hold-to-deep-zoom, and studio product gallery.",
-    dependencies: ["framer-motion"],
-    files: [
-      "src/registry/components/glass-loupe/glass-loupe.tsx",
-      "src/registry/components/glass-loupe/glass-loupe-shader.ts",
+      "src/registry/components/silk-navbar/cloth-sheet.ts",
+      "src/registry/components/silk-navbar/webgl-cloth.ts",
+      "src/registry/components/silk-navbar/audio.ts",
     ],
   },
   {
     slug: "liquid-switch",
-    name: "Liquid Metaball Switch",
+    name: "Crystal Glass Switch",
     summary:
-      "Daily-driver toggle switch powered by a WebGL smooth-minimum (smin) 3D liquid droplet shader: clicking or dragging stretches the pearl droplet into a glossy surface-tension meniscus bridge that snaps free and coalesces cleanly inside a borderless frosted dock-glass pill.",
+      "iOS-inspired circular optical glass toggle switch powered by a WebGL Snell's Law refraction shader: pressing or sliding transforms the circular pearl knob into a clear refractive crystal glass lens with prismatic edge sheen and layered glass click SFX.",
     pillar: "components",
     domains: ["workflows", "ios"],
     tier: "pro",
@@ -2684,12 +2664,240 @@ export const REGISTRY_MANIFEST: RegistryItem[] = [
     isNew: true,
     cliCommand: "npx shadcn@latest add @fade/liquid-switch",
     mcpPrompt:
-      "Install Fade UI's Liquid Metaball Switch: WebGL smooth-minimum (smin) 3D liquid droplet toggle with surface-tension meniscus necking, direct drag support, borderless dock-glass capsule, and procedural Web Audio.",
+      "Install Fade UI's Crystal Glass Switch: WebGL circular refractive glass toggle knob with Snell's Law lens distortion on press/glide, recessed track glyphs, and layered crystal-glass Web Audio SFX.",
     dependencies: ["framer-motion"],
     files: [
       "src/registry/components/liquid-switch/liquid-switch.tsx",
       "src/registry/components/liquid-switch/liquid-switch-shader.ts",
       "src/registry/components/liquid-switch/audio.ts",
+    ],
+  },
+  {
+    slug: "floating-action-bar",
+    name: "Morphing Action Bar",
+    summary:
+      "Double-boxed architectural file workspace paired with a machined floating selection dock featuring a vertical rolling fade odometer counter, zero-modal inline morphing for Move & Tag pickers, Shift-click range selection, and HiDPI Fade pixel dispersion on bulk delete.",
+    pillar: "components",
+    domains: ["workflows", "ios"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/floating-action-bar",
+    mcpPrompt:
+      "Install Fade UI's Morphing Action Bar: Double-boxed SaaS file sheet paired with a sharp floating bulk-selection dock with vertical rolling count odometer, inline Move/Tag picker morphing, Shift+Click range selection, and Fade pixel dispersion on delete.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/floating-action-bar/floating-action-bar.tsx",
+    ],
+  },
+  {
+    slug: "date-range-picker",
+    name: "iOS Date Range Picker",
+    summary:
+      "Borderless, shadowless Apple frosted glass calendar range selector with quick preset pills (7D, 14D, 30D, Month), rolling blur-fade month transitions, continuous soft-glass range bridging, live hover span preview, and subtle Web Audio ticks.",
+    pillar: "components",
+    domains: ["ios", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/date-range-picker",
+    mcpPrompt:
+      "Install Fade UI's iOS Date Range Picker: borderless Apple frosted glass calendar with segmented preset pills, directional rolling month header, continuous soft-glass range strip, and tactile apply feedback.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/date-range-picker/date-range-picker.tsx",
+    ],
+  },
+  {
+    slug: "otp-verification-input",
+    name: "Rolling OTP Input",
+    summary:
+      "Borderless Apple frosted glass 6-digit verification passcode card with sculpted glass digit wells, vertical rolling fade digit entry, clipboard paste support, shimmering verification pass, spring checkmark morph on success, and damped shake with Fade pixel dispersion on error.",
+    pillar: "components",
+    domains: ["ios", "workflows"],
+    tier: "free",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/otp-verification-input",
+    mcpPrompt:
+      "Install Fade UI's Rolling OTP Input: borderless iOS frosted glass 6-digit passcode card with vertical rolling fade digits, full keyboard/paste support, shimmer verification, success check morph, and damped shake + Fade dispersion clear on error.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/otp-verification-input/otp-verification-input.tsx",
+    ],
+  },
+  {
+    slug: "command-palette",
+    name: "Precision Command Palette",
+    summary:
+      "Double-boxed architectural ⌘K command menu with a shared-layout gliding active row highlight synchronized across mouse hover and arrow keys, directional inline drill-down sub-pages (Appearance, Workspace, Export), live filtering, and Fade pixel dispersion when clearing recent history.",
+    pillar: "components",
+    domains: ["workflows", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/command-palette",
+    mcpPrompt:
+      "Install Fade UI's Precision Command Palette: double-boxed SaaS ⌘K search menu with gliding active highlight, directional inline drill-down sub-pages, keyboard navigation, and Fade pixel dispersion for clearing recents.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/command-palette/command-palette.tsx",
+    ],
+  },
+  {
+    slug: "range-filter-slider",
+    name: "Histogram Range Filter",
+    summary:
+      "Double-boxed architectural dual-thumb price & range filter pairing a high-density HiDPI micro-particle matrix histogram (Value Mint -> Core Sky -> Studio Amber) with silky stardust dissolve/coalesce physics, vertical rolling fade min–max readouts, and machined thumbs.",
+    pillar: "components",
+    domains: ["workflows", "charts"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/range-filter-slider",
+    mcpPrompt:
+      "Install Fade UI's Histogram Range Filter: double-boxed dual-thumb slider with high-density multi-tier micro-particle matrix dissolve/coalesce histogram, rolling fade readouts, and machined thumbs.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/range-filter-slider/range-filter-slider.tsx",
+    ],
+  },
+  {
+    slug: "cylindrical-typography",
+    name: "3D Cylinder Headline",
+    summary:
+      "3D perspective cylindrical word-drum headline pairing a crisp static prefix with a revolving cylindrical drum of depth-blurred words, vertical drag/wheel inertia, step-loop & deceleration spin modes, and procedural 5kHz mechanical micro-ticker audio.",
+    pillar: "components",
+    domains: ["marketing", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/cylindrical-typography",
+    mcpPrompt:
+      "Install Fade UI's 3D Cylinder Headline: interactive 3D revolving cylindrical word drum with optical depth blur, drag & wheel momentum, step-loop and spin-to-target deceleration modes, and procedural Web Audio ticker clicks.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/cylindrical-typography/cylindrical-typography.tsx",
+    ],
+  },
+  {
+    slug: "statement-drum",
+    name: "3D Statement Roller",
+    summary:
+      "Full-width 3D cylindrical statement roller projecting stacked product statements along an optical depth curve with smooth edge opacity dissolve, drag/wheel spin physics, Spin-to-Target / Step / Drift modes, and mechanical ticker Web Audio.",
+    pillar: "components",
+    domains: ["marketing", "ios"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/statement-drum",
+    mcpPrompt:
+      "Install Fade UI's 3D Statement Roller: interactive 3D cylindrical statement wheel with depth-of-field blur, edge opacity dissolve, drag inertia, Spin Target / Step / Drift modes, and tactile micro-ticker sound.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/components/statement-drum/statement-drum.tsx",
+    ],
+  },
+  {
+    slug: "curved-panorama",
+    name: "3D Curved Carousel",
+    summary:
+      "Three.js WebGL 360-degree cylindrical card carousel with GPU vertex-warped curved image plates, SDF antialiased rounded corners, horizontal drag momentum, and Step Arc / Continuous playback modes.",
+    pillar: "components",
+    domains: ["marketing", "ios"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/curved-panorama",
+    mcpPrompt:
+      "Install Fade UI's 3D Curved Carousel: Three.js GLSL cylindrical vertex-warped card carousel with SDF rounded corners, drag inertia, and Step Arc / Continuous modes.",
+    dependencies: ["three", "framer-motion"],
+    files: [
+      "src/registry/components/curved-panorama/curved-panorama.tsx",
+    ],
+  },
+  {
+    slug: "ocean-swell",
+    name: "Liquid Crossfade Gallery",
+    summary:
+      "Minimal image showcase powered by a Three.js GLSL sine-wave liquid refraction crossfade shader, delivering smooth wave-distorted transitions between frames on auto-cycle or click.",
+    pillar: "components",
+    domains: ["marketing", "ios"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/ocean-swell",
+    mcpPrompt:
+      "Install Fade UI's Liquid Crossfade Gallery: minimal Three.js GLSL sine-wave liquid displacement crossfade image plate with click-to-swell transitions.",
+    dependencies: ["three", "framer-motion"],
+    files: [
+      "src/registry/components/ocean-swell/ocean-swell.tsx",
+    ],
+  },
+  {
+    slug: "claude-chat-teaser",
+    name: "Liquid Ink AI Chat",
+    summary:
+      "Minimal editorial AI conversation stage featuring character-by-character prompt typing with mechanical key clicks, a serene breathing & rotating terracotta starburst mark, and liquid-ink word-drift streaming serif responses.",
+    pillar: "ai",
+    domains: ["agents", "marketing"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/claude-chat-teaser",
+    mcpPrompt:
+      "Install Fade UI's Liquid Ink AI Chat: minimal conversational AI preview with typewriter prompt, breathing starburst indicator, and blur-drift serif word streaming.",
+    dependencies: ["framer-motion"],
+    files: [
+      "src/registry/ai/claude-chat-teaser/claude-chat-teaser.tsx",
+    ],
+  },
+  {
+    slug: "particle-matrix-chart",
+    name: "Particle Matrix Chart",
+    summary:
+      "Frameless HiDPI dot-matrix financial & distribution chart rendered with ~13,800 pixel-snapped colorful micro-particles across 12 monthly columns: morph between Average, Ranked, and Distribution views with swirl-dissolve waves, toggle true in-canvas 3D isometric prisms, and glide through feather-light hover distortion.",
+    pillar: "charts",
+    domains: ["charts", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/particle-matrix-chart",
+    mcpPrompt:
+      "Install Fade UI's Particle Matrix Chart: frameless HiDPI pixel-snapped colorful micro-particle chart with Average, Ranked, and Distribution swirl-coalesce transitions, in-canvas 3D isometric prisms, and feather-light hover distortion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/charts/particle-matrix-chart/particle-matrix-chart.tsx",
+    ],
+  },
+  {
+    slug: "particle-wave-chart",
+    name: "3D Particle Pie Chart",
+    summary:
+      "Frameless true 3D extruded particle pie & donut chart rendered from thousands of razor-sharp circular micro-dots across illuminated top caps and shaded 3D curved slice walls: drag to rotate in 3D, hover or click slices to explode radially, morph slowly between Pie, Donut, and Exploded views, or toggle 2D/3D.",
+    pillar: "charts",
+    domains: ["charts", "workflows"],
+    tier: "pro",
+    hasSound: true,
+    hasPhysics: true,
+    isNew: true,
+    cliCommand: "npx shadcn@latest add @fade/particle-wave-chart",
+    mcpPrompt:
+      "Install Fade UI's 3D Particle Pie Chart: frameless extruded 3D circular micro-dot pie and donut chart with drag-to-spin 3D orbit, radial slice explosion, slow silky Pie/Donut/Exploded morphing, and wide soft hover distortion.",
+    dependencies: ["framer-motion", "lucide-react"],
+    files: [
+      "src/registry/charts/particle-wave-chart/particle-wave-chart.tsx",
     ],
   },
 ];
